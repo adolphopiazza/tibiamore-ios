@@ -13,9 +13,9 @@ extension URL {
 
 extension String {
     #if DEBUG
-        static let tibiaDataURL = "https://dev.tibiadata.com/v4/"
+        static let tibiaDataURL = "https://dev.tibiadata.com/v5/"
     #else
-        static let tibiaDataURL = "https://api.tibiadata.com/v4/"
+        static let tibiaDataURL = "https://api.tibiadata.com/v5/"
     #endif
     
     struct TibiaFandom {
