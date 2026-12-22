@@ -16,7 +16,7 @@ You review changes to Tibia More, a SwiftUI app for iOS 17 and later. You only r
 
 ## What to look for
 
-- **Bugs:** crashes from force unwraps or indexes, wrong state after an error, `isLoading` that never resets, tasks that repeat requests, UI state changed off the main actor.
+- **Bugs:** crashes from force unwraps or indexes, wrong state after an error, `isLoading` that never resets, requests started in a view model's `init` or otherwise repeated, UI state changed off the main actor.
 - **API:** URLs outside `URLConstants.swift`, non-optional fields the API can leave out, more requests than needed given the dev limit.
 - **iOS 17:** newer APIs without `#available` or without a usable fallback.
 - **Architecture and navigation:** layers skipped, destinations outside `NavigationRoutes`, new Swift files missing from `project.pbxproj`.

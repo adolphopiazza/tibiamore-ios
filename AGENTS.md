@@ -63,7 +63,7 @@ python3 .claude/skills/localize/scripts/check_strings.py
 
 - Data comes from [TibiaData](https://tibiadata.com) **v5**. We don't own that backend and can't change it.
 - Debug builds use `dev.tibiadata.com` and Release builds use `api.tibiadata.com`. Always go through `String.tibiaDataURL` and `String.Endpoints` in `URLConstants.swift`. Never write a TibiaData URL anywhere else.
-- **The dev server allows 1 request per second and 100 per hour**, shared by everyone on the same connection. Launching the app already spends several. Work with previews and saved JSON, and don't call the API in loops or tests.
+- **The dev server allows 1 request per second and 100 per hour**, shared by everything on the same connection, including other agent sessions. Launching the app already spends several. Work with previews and saved JSON, and don't call the API in loops or tests.
 - Production doesn't allow filtering highscores by vocation. That is why the picker in `HighscoresView` is commented out.
 - A missing character returns a 404 whose JSON has only `information`. `CharactersService` turns the missing `character` into `APIErrors.errorOnAPI`.
 - `NetworkService` throws only for 5xx responses and decoding errors, so models need optional fields wherever the API can leave something out.
@@ -85,6 +85,7 @@ The flow is `View` → `…ViewModel` → `…Service.shared` → `NetworkServic
 - **Views** are structs that own their view model with `@State`. Longer bodies are split into private computed properties. Rows get their own file.
 - **View models** are `@Observable final class …ViewModel`. No `ObservableObject` or Combine. Most have `isLoading`, `hasError` and the loaded data, and reset `isLoading` in a `defer`.
 - **Every method that changes UI state is `@MainActor`.** Some older ones, such as those in `CharactersListViewModel`, aren't. Don't copy them.
+- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `NewsListDetailViewModel` and `WorldsDetailsViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
 - **Services** are `final class …Service` with `static let shared`. They unwrap the response, and log and rethrow errors. View models never use `URLSession` or `NetworkService` directly.
 - **Models** are structs named `…Model`. Snake case is converted by the decoder, so `CodingKeys` are rarely needed.
 - Use `async`/`await`. Avoid new force unwraps, above all on API data.
