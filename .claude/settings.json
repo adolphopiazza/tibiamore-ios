@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git fetch origin)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(xcodebuild -version)",
+      "Bash(xcodebuild -list *)",
+      "Bash(xcodebuild -showBuildSettings *)",
+      "Bash(xcodebuild build *)",
+      "Bash(xcodebuild test *)",
+      "Bash(xcrun simctl list *)",
+      "Bash(xcrun simctl boot *)",
+      "Bash(xcrun simctl bootstatus *)",
+      "Bash(xcrun simctl io * screenshot *)",
+      "Bash(.claude/skills/run-simulator/scripts/run_simulator.sh *)",
+      "Bash(python3 .claude/skills/localize/scripts/check_strings.py *)"
+    ],
+    "ask": [
+      "Bash(*upload_build.sh upload*)"
+    ],
+    "deny": [
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main*)",
+      "Bash(git push *refs/heads/main*)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git push *--all*)",
+      "Bash(*.appstoreconnect*)",
+      "Read(~/.appstoreconnect/**)",
+      "Edit(~/.appstoreconnect/**)",
+      "Read(//**/*.p8)",
+      "Read(//**/*.p12)",
+      "Read(//**/*.mobileprovision)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(*.env)"
+    ]
+  }
+}

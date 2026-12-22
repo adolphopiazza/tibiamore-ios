@@ -1,0 +1,134 @@
+# Tibia More: rules for AI agents
+
+Tibia More is a SwiftUI companion app for the game Tibia, live on the App Store. It was written by hand, and it should keep reading that way: match the code around you, keep changes small, and don't refactor code the task doesn't need.
+
+## Product
+
+- The app is free forever. No ads, subscriptions, in-app purchases, tracking, analytics or paid SDKs.
+- There are no third-party dependencies. Ask before adding one.
+- Tibia and its artwork belong to CipSoft. Don't add new CipSoft assets without asking.
+- `PrivacyInfo.xcprivacy` declares what the app accesses. Update it if you use another API that Apple requires a reason for.
+
+## Git and releases
+
+- `main` is exactly the app that is approved and live on the App Store.
+- `develop` is the next release. App Store builds are always made from it.
+- Never commit to `main` or `develop` directly, never force push, and never merge a pull request. The owner merges.
+
+The order never changes:
+
+1. Branch from `origin/develop` (`/start-work`).
+2. Open a pull request to `develop`.
+3. Upload the build from `develop` (`/upload-build`, started only by the owner).
+4. Wait until Apple approves it.
+5. Only then open the pull request from `develop` to `main` (`/release`).
+
+Branches are `feature/`, `bugfix/` or `chore/` plus a short name, with the ticket if there is one: `feature/TIBIAMORE-63-monk-support`. Commit messages start with `feat:`, `bugfix:` or `chore:`.
+
+## Secrets
+
+This repository is public. Never read, print, copy or commit signing keys, certificates, provisioning profiles, `.env` files or anything in `~/.appstoreconnect`. Never ask for their contents in chat. If you find one in the repository, stop and tell the owner without showing it.
+
+## Commands
+
+Run these from the repository root. `build/` is ignored by git.
+
+Build for the simulator. Add `-configuration Release` to check the production configuration too:
+
+```bash
+xcodebuild build -project "Tibia More.xcodeproj" -scheme "Tibia More" -destination "generic/platform=iOS Simulator" -derivedDataPath build/DerivedData -quiet
+```
+
+Run the unit tests:
+
+```bash
+xcodebuild test -project "Tibia More.xcodeproj" -scheme "Tibia More" -destination "platform=iOS Simulator,name=iPhone 17,OS=latest" -derivedDataPath build/DerivedData -only-testing:"Tibia MoreTests" -quiet
+```
+
+The tests are still Xcode templates, so passing them proves little. They install the app on the simulator they use, so the command avoids the iPhone 18 Pro that the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
+
+Build, install and open the app (`/run-simulator`). `--help` lists the options:
+
+```bash
+.claude/skills/run-simulator/scripts/run_simulator.sh
+```
+
+Check translations (`/localize`):
+
+```bash
+python3 .claude/skills/localize/scripts/check_strings.py
+```
+
+## TibiaData API
+
+- Data comes from [TibiaData](https://tibiadata.com) **v5**. We don't own that backend and can't change it.
+- Debug builds use `dev.tibiadata.com` and Release builds use `api.tibiadata.com`. Always go through `String.tibiaDataURL` and `String.Endpoints` in `URLConstants.swift`. Never write a TibiaData URL anywhere else.
+- **The dev server allows 1 request per second and 100 per hour**, shared by everyone on the same connection. Launching the app already spends several. Work with previews and saved JSON, and don't call the API in loops or tests.
+- Production doesn't allow filtering highscores by vocation. That is why the picker in `HighscoresView` is commented out.
+- A missing character returns a 404 whose JSON has only `information`. `CharactersService` turns the missing `character` into `APIErrors.errorOnAPI`.
+- `NetworkService` throws only for 5xx responses and decoding errors, so models need optional fields wherever the API can leave something out.
+- Wiki search uses TibiaWiki (Portuguese) or Tibia Fandom (English), chosen by `AppLanguage`.
+- Rashid's city is calculated on the device. Rashid's items and the spells come from the JSON files in `Networking/JSON`.
+
+## Architecture
+
+```
+Tibia More/
+  Common/       Tab bar, navigation routes, storage, string catalog
+  Features/     One folder per tab: News, Characters, Worlds, Utils, Wiki
+  Helpers/      Extensions and shared styles
+  Networking/   One folder per area: a service and its Models/
+```
+
+The flow is `View` → `…ViewModel` → `…Service.shared` → `NetworkService<T>`.
+
+- **Views** are structs that own their view model with `@State`. Longer bodies are split into private computed properties. Rows get their own file.
+- **View models** are `@Observable final class …ViewModel`. No `ObservableObject` or Combine. Most have `isLoading`, `hasError` and the loaded data, and reset `isLoading` in a `defer`.
+- **Every method that changes UI state is `@MainActor`.** Some older ones, such as those in `CharactersListViewModel`, aren't. Don't copy them.
+- **Services** are `final class …Service` with `static let shared`. They unwrap the response, and log and rethrow errors. View models never use `URLSession` or `NetworkService` directly.
+- **Models** are structs named `…Model`. Snake case is converted by the decoder, so `CodingKeys` are rarely needed.
+- Use `async`/`await`. Avoid new force unwraps, above all on API data.
+- Saved characters are names in `UserDefaults`, always through `DefaultStorage`. Never change its keys without migrating what users have saved.
+
+New Swift files must also be added to `project.pbxproj` (file reference, group and Sources phase), because the project doesn't use synchronized folders. If a new type "cannot be found in scope", that is usually why.
+
+## Navigation
+
+- Each tab owns a `NavigationPath` in `TabBarView` and passes it down as a `Binding`. Tapping the selected tab empties its path.
+- Every destination is a case in `NavigationRoutes`, inside the enum of its tab, and is handled by a `navigationDestination(for:)` at the root view of that tab.
+- Navigate by appending a route to the path. Don't add a nested `NavigationStack` or `NavigationLink(destination:)`.
+
+## UI
+
+- SwiftUI only. The existing UIKit uses are `SafariView`, the alert tint in `NewsListView`, and opening Settings and reading the version in `AboutView`. Don't add others without asking.
+- **iOS 17 is the minimum.** Wrap newer APIs in `#available` with a real fallback, as `BrowserWebView` (iOS 26) and `BrowserView` do.
+- The app runs on iPhone in portrait and on iPad in every orientation.
+- Every screen must work in light and dark mode. New views get a preview for each, as in `NewsListView`.
+- Use `Color.accentColor`, system colours and the styles in `Custom+Styles.swift` instead of fixed colours. Text uses `.fontDesign(.serif)`.
+- SF Symbol names go in `String.SFImages`. Other images use the generated asset symbols, such as `Image(.rashid)`.
+- Loading shows a `ProgressView` overlay. Errors and empty results show `ContentUnavailableView`.
+
+## Accessibility
+
+This applies to everything you add or change. Older screens don't always comply, so don't use them as the example.
+
+- Use `Button`, or `NavigationLink(value:)` with a route, for anything tappable. Not `onTapGesture`.
+- Give icon-only controls a text label, and hide decorative images from VoiceOver.
+- Use text styles such as `.title2`, not fixed sizes, and check the layout with large Dynamic Type.
+- Never show a status by colour alone. Add text, a shape or a label.
+
+## Languages
+
+- Supported now: English (source) and Brazilian Portuguese. Planned: German, Polish, Spanish and Italian. Leave room for longer text.
+- No hardcoded user-facing text. Every string goes in `Common/Localizable.xcstrings` in every supported language (`/localize`).
+- Plain `String` values are only translated when they are shown with `.localized`.
+- Tibia names stay as they are in the game: Rashid, characters, creatures, bosses, spells, items, cities and worlds.
+
+## Before you say it's done
+
+- [ ] Debug and Release both build, with no new warnings.
+- [ ] You opened the changed screens in the simulator, in light and dark mode. For newer APIs, also on an iOS version that uses the fallback.
+- [ ] `check_strings.py` reports nothing new.
+- [ ] New UI follows the accessibility rules.
+- [ ] The diff has only what the task needs, and no secrets.
+- [ ] You said plainly what you didn't test.
