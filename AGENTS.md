@@ -45,7 +45,7 @@ Run the unit tests:
 xcodebuild test -project "Tibia More.xcodeproj" -scheme "Tibia More" -destination "platform=iOS Simulator,name=iPhone 17,OS=latest" -derivedDataPath build/DerivedData -only-testing:"Tibia MoreTests" -quiet
 ```
 
-The tests are still Xcode templates, so passing them proves little. They install the app on the simulator they use, so the command avoids the iPhone 18 Pro that the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
+The tests are still Xcode templates, so passing them proves little. The command avoids the iPhone 18 Pro, which the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
 
 Build, install and open the app (`/run-simulator`). `--help` lists the options:
 
