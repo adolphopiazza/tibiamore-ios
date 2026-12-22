@@ -21,11 +21,8 @@ Only the user starts this. Run each step from the repository root, in this order
 
 If a step fails, show the error lines the script printed. If validation says that the version already exists or is too low, the version needs a bump first (`/release`).
 
-## The key
+## Signing
 
-- The settings and the key live in `~/.appstoreconnect`, outside this public repository. Only the script reads them.
-- Never open, list, print, copy or ask for them, and never add debugging output such as `set -x` to the script. The logs in `build/upload` already have the values removed.
-- If the script says that the settings are missing or wrong, tell the user which item it named. They fix it themselves:
-  1. Create a team key in App Store Connect, under Users and Access > Integrations, with the lowest role that works. Start with App Manager.
-  2. Copy `.claude/skills/upload-build/templates/tibiamore.env.example` to `~/.appstoreconnect/tibiamore.env` and fill it in there.
-  3. Run `chmod 600` on both files.
+- The script uses the Apple account signed in to Xcode, which signs with Apple's cloud-managed distribution certificate. There is no API key or settings file.
+- Don't add an API key. Apple refuses cloud signing to keys without that permission, and this repository is public.
+- If it fails with "No Accounts", "No signing certificate" or "Cloud signing permission error", ask the user to open Xcode > Settings > Accounts and check that the account for the project's team is signed in. They sign in themselves.

@@ -1,9 +1,8 @@
 #!/bin/bash
 # Archives Tibia More from develop and sends it to App Store Connect.
 #
-# This repository is public. The App Store Connect key stays outside it, and this
-# script never prints the key, its ID, the issuer ID or its path. xcodebuild echoes
-# its own arguments, so everything it writes goes through redact() first.
+# Signing and uploading use the Apple account signed in to Xcode, so there is no
+# App Store Connect key to keep. Don't add one: this repository is public.
 
 set -euo pipefail
 
@@ -11,14 +10,13 @@ usage() {
     cat <<'EOF'
 Usage: upload_build.sh STEP
 
-  check       Check the branch, the working tree and the key. Changes nothing
+  check       Check the branch and the working tree. Changes nothing
   archive     Check, then make the Release archive in build/upload
   validate    Check, then validate the archive with Apple, without uploading
   upload --confirm "VERSION COMMIT"
               Check, then upload the validated archive to App Store Connect
 
-The key settings are read from ~/.appstoreconnect/tibiamore.env.
-Set TIBIAMORE_ASC_ENV to use another file. It must also be outside the repository.
+Uses the Apple account in Xcode > Settings > Accounts.
 
 Exit codes: 1 a check or step failed, 2 wrong usage
 EOF
@@ -40,92 +38,11 @@ SKILL_DIR=$(cd "$(dirname "$0")/.." && pwd -P)
 ROOT=$(git -C "$SKILL_DIR" rev-parse --show-toplevel)
 cd "$ROOT"
 
-ENV_FILE="${TIBIAMORE_ASC_ENV:-$HOME/.appstoreconnect/tibiamore.env}"
 OUTPUT="build/upload"
 ARCHIVE="$OUTPUT/Tibia More.xcarchive"
-KEY_ID=""
-ISSUER_ID=""
-KEY_PATH=""
 
 PROBLEMS=()
 problem() { PROBLEMS+=("$1"); }
-
-# Hides the key settings in anything read from standard input.
-redact() {
-    local line
-    while IFS= read -r line || [ -n "$line" ]; do
-        if [ -n "$KEY_PATH" ]; then line="${line//"$KEY_PATH"/[key path]}"; fi
-        if [ -n "$KEY_ID" ]; then line="${line//"$KEY_ID"/[key ID]}"; fi
-        if [ -n "$ISSUER_ID" ]; then line="${line//"$ISSUER_ID"/[issuer ID]}"; fi
-        printf '%s\n' "$line"
-    done
-}
-
-lowercase() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
-
-# True when the path, or the file it links to, is in this checkout or any other worktree.
-is_inside_repository() {
-    local candidate folder
-    for candidate in "$1" "$(realpath "$1")"; do
-        candidate="$(realpath "$(dirname "$candidate")")/$(basename "$candidate")"
-        while IFS= read -r folder; do
-            if [ ! -d "$folder" ]; then continue; fi
-            folder=$(realpath "$folder")
-            case "$(lowercase "$candidate")" in
-                "$(lowercase "$folder")"/*) return 0 ;;
-            esac
-        done < <(git worktree list --porcelain | sed -n 's/^worktree //p')
-    done
-    return 1
-}
-
-warn_if_readable_by_others() {
-    case "$(stat -L -f %Lp "$1")" in
-        *00) ;;
-        *) echo "warning: other users of this Mac can read $2. Run chmod 600 on it." >&2 ;;
-    esac
-}
-
-# Reads NAME=value from the env file without running it as shell code.
-env_value() {
-    local value
-    value=$(sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$ENV_FILE" | tail -n 1 | tr -d '\r')
-    value="${value%"${value##*[![:space:]]}"}"
-    value="${value#[\"\']}"
-    printf '%s' "${value%[\"\']}"
-}
-
-check_key() {
-    if [ ! -f "$ENV_FILE" ]; then
-        problem "The App Store Connect settings file doesn't exist. Create it from templates/tibiamore.env.example."
-        return
-    fi
-    if is_inside_repository "$ENV_FILE"; then
-        problem "The App Store Connect settings file is inside the repository, which is public. Move it out."
-        return
-    fi
-    warn_if_readable_by_others "$ENV_FILE" "the settings file"
-
-    KEY_ID=$(env_value ASC_KEY_ID)
-    ISSUER_ID=$(env_value ASC_ISSUER_ID)
-    KEY_PATH=$(env_value ASC_KEY_PATH)
-    KEY_PATH="${KEY_PATH/#\~/$HOME}"
-    KEY_PATH="${KEY_PATH/#\$HOME/$HOME}"
-
-    if [ -z "$KEY_ID" ]; then problem "ASC_KEY_ID is empty in the settings file."; fi
-    if [ -z "$ISSUER_ID" ]; then problem "ASC_ISSUER_ID is empty in the settings file."; fi
-    if [ -z "$KEY_PATH" ]; then
-        problem "ASC_KEY_PATH is empty in the settings file."
-    elif [ "${KEY_PATH#/}" = "$KEY_PATH" ]; then
-        problem "ASC_KEY_PATH must be a full path."
-    elif [ ! -f "$KEY_PATH" ]; then
-        problem "The key file named in ASC_KEY_PATH doesn't exist."
-    elif is_inside_repository "$KEY_PATH"; then
-        problem "The key is inside the repository, which is public. Move it out, and revoke it if it was ever pushed."
-    else
-        warn_if_readable_by_others "$KEY_PATH" "the key"
-    fi
-}
 
 check_secrets_in_checkout() {
     local found
@@ -167,17 +84,15 @@ summary() {
     echo "Branch:  ${BRANCH:-detached HEAD}"
 }
 
-# Runs xcodebuild with the key and keeps a redacted log.
+# Runs xcodebuild with the account signed in to Xcode and keeps a log.
 run_xcodebuild() {
     local log="$1"
     shift
-    if ! xcodebuild "$@" -allowProvisioningUpdates \
-        -authenticationKeyPath "$KEY_PATH" \
-        -authenticationKeyID "$KEY_ID" \
-        -authenticationKeyIssuerID "$ISSUER_ID" 2>&1 | redact > "$log"; then
+    if ! xcodebuild "$@" -allowProvisioningUpdates > "$log" 2>&1; then
         echo "error: xcodebuild failed." >&2
         if grep -qiE '(^|[: ])error: ' "$log"; then
-            grep -iE '(^|[: ])error: ' "$log" | awk '!seen[$0]++' >&2
+            # The line after an error explains it.
+            grep -iE -A 1 '(^|[: ])error: ' "$log" | grep -v '^--$' | awk '!seen[$0]++' >&2
         else
             tail -n 30 "$log" >&2
         fi
@@ -195,7 +110,6 @@ require_marker() {
 
 check_git
 check_secrets_in_checkout
-check_key
 read_version
 summary
 
