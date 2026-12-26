@@ -13,7 +13,8 @@ Tibia More is a SwiftUI companion app for the game Tibia, live on the App Store.
 
 - `main` is exactly the app that is approved and live on the App Store.
 - `develop` is the next release. App Store builds are always made from it.
-- Never commit to `main` or `develop` directly, never force push, and never merge a pull request. The owner merges.
+- `feature/version-2` holds the 2.0 redesign until it is finished. See "Version 2.0" below.
+- Never commit to `main`, `develop` or `feature/version-2` directly, never force push, and never merge a pull request. The owner merges.
 
 The order never changes:
 
@@ -24,6 +25,15 @@ The order never changes:
 5. Only then open the pull request from `develop` to `main` (`/release`).
 
 Branches are `feature/`, `bugfix/` or `chore/` plus a short name, with the ticket if there is one: `feature/TIBIAMORE-63-monk-support`. Commit messages start with `feat:`, `bugfix:` or `chore:`.
+
+### Version 2.0
+
+2.0 is built apart, so `develop` can keep shipping fixes. It replaces steps 1 and 2 above:
+
+- Branch from `origin/feature/version-2`, name it `feature/v2-` plus a short name, and open the pull request to `feature/version-2`.
+- `feature/version-2` goes into `develop` once, when all of 2.0 is ready. The other steps then follow as usual.
+- To bring a fix over from `develop`, branch from `origin/feature/version-2`, merge `origin/develop` into that branch and open a pull request to `feature/version-2`. Don't open one from `develop` itself, because resolving its conflicts on GitHub would commit 2.0 code to `develop`. The owner merges these with a merge commit, not a squash.
+- `project.pbxproj` conflicts if `develop` added files. Keep the 2.0 version, which finds the files by itself, and carry over only changed build settings, such as the version.
 
 ## Secrets
 
@@ -45,7 +55,7 @@ Run the unit tests:
 xcodebuild test -project "Tibia More.xcodeproj" -scheme "Tibia More" -destination "platform=iOS Simulator,name=iPhone 17,OS=latest" -derivedDataPath build/DerivedData -only-testing:"Tibia MoreTests" -quiet
 ```
 
-The tests are still Xcode templates, so passing them proves little. The command avoids the iPhone 18 Pro, which the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
+There are few tests so far, so passing them proves little. The command avoids the iPhone 18 Pro, which the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
 
 Build, install and open the app (`/run-simulator`). `--help` lists the options:
 
@@ -75,6 +85,7 @@ python3 .claude/skills/localize/scripts/check_strings.py
 ```
 Tibia More/
   Common/       Tab bar, navigation routes, storage, string catalog
+    Design/     2.0 look: fonts, text styles, vocations and shared components
   Features/     One folder per tab: News, Characters, Worlds, Utils, Wiki
   Helpers/      Extensions and shared styles
   Networking/   One folder per area: a service and its Models/
@@ -91,7 +102,7 @@ The flow is `View` → `…ViewModel` → `…Service.shared` → `NetworkServic
 - Use `async`/`await`. Avoid new force unwraps, above all on API data.
 - Saved characters are names in `UserDefaults`, always through `DefaultStorage`. Never change its keys without migrating what users have saved.
 
-New Swift files must also be added to `project.pbxproj` (file reference, group and Sources phase), because the project doesn't use synchronized folders. If a new type "cannot be found in scope", that is usually why.
+The project uses synchronized folders: files inside `Tibia More`, `Tibia MoreTests` and `Tibia MoreUITests` belong to that target without editing `project.pbxproj`. So don't leave notes or scratch files there, because they end up in the app. `Tibia-More-Info.plist` has only the keys Xcode can't generate, such as the list of fonts.
 
 ## Navigation
 
@@ -105,7 +116,11 @@ New Swift files must also be added to `project.pbxproj` (file reference, group a
 - **iOS 17 is the minimum.** Wrap newer APIs in `#available` with a real fallback, as `BrowserWebView` (iOS 26) and `BrowserView` do.
 - The app runs on iPhone in portrait and on iPad in every orientation.
 - Every screen must work in light and dark mode. New views get a preview for each, as in `NewsListView`.
-- Use `Color.accentColor`, system colours and the styles in `Custom+Styles.swift` instead of fixed colours. Text uses `.fontDesign(.serif)`.
+- Two looks exist until 2.0 is finished. A screen uses one or the other, never both:
+  - **Screens not redesigned yet:** `Color.accentColor`, system colours and `.fontDesign(.serif)`.
+  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`. Use a component before writing a new one.
+- `.appFont` handles Dynamic Type, Bold Text and number style. Don't use `Font.custom`. Grenze, the title font, is for titles, names and big numbers only.
+- `themeRed`, `themeBlue`, `themeGreen` and `themeBrown` are backgrounds for `themeCream` text, and are the same in light and dark mode. `themeGold` and `themeTrim` aren't for text on light backgrounds. `themeAccent` and `themeGoldText` are.
 - SF Symbol names go in `String.SFImages`. Other images use the generated asset symbols, such as `Image(.rashid)`.
 - Loading shows a `ProgressView` overlay. Errors and empty results show `ContentUnavailableView`.
 
