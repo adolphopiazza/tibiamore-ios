@@ -6,6 +6,7 @@
 import SwiftUI
 
 /// VoiceOver reads the vocation's name. Hide the shield from it when the name is also written beside it.
+/// `isSelected` only changes the border, so a picker must also make the selected name bold.
 struct VocationShield: View {
     
     /// `nil` is a character that has no vocation yet.
@@ -37,8 +38,8 @@ struct VocationShield: View {
         }
         .frame(width: width, height: width * ShieldShape.ratio)
         .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: vocation?.name ?? ""))
-        .accessibilityHidden(vocation == nil)
+        .accessibilityLabel(vocation.map { Text(verbatim: $0.name) } ?? Text("None"))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
     
     private var icon: Image {

@@ -6,6 +6,7 @@
 import SwiftUI
 
 /// A number that can be typed, or changed with the minus and plus buttons. Holding a button repeats it.
+/// The number pad has no Return key, so the screen must offer a way to close it, such as `scrollDismissesKeyboard`.
 struct StepperField: View {
     
     let title: LocalizedStringKey
@@ -14,6 +15,7 @@ struct StepperField: View {
     var step: Int = 1
     
     @State private var text: String = ""
+    @State private var valueBeforeTyping: Int?
     @FocusState private var isFocused: Bool
     
     var body: some View {
@@ -57,6 +59,7 @@ struct StepperField: View {
         }
         .onChange(of: isFocused) {
             // Starts empty, so that a new number replaces the old one, which stays behind it as the prompt.
+            valueBeforeTyping = isFocused ? value : nil
             text = isFocused ? "" : formattedValue
         }
     }
@@ -84,12 +87,14 @@ struct StepperField: View {
             Label(title, systemImage: systemImage)
                 .labelStyle(.iconOnly)
                 .fontWeight(.bold)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1) // Larger ones don't fit the circle
                 .foregroundStyle(.themeAccent)
                 .frame(width: 44, height: 44)
                 .background(.themeTile, in: .circle)
         }
         .buttonStyle(.plain)
         .buttonRepeatBehavior(.enabled)
+        .accessibilityValue(Text(verbatim: formattedValue))
     }
     
     private func readText() {
@@ -98,6 +103,7 @@ struct StepperField: View {
         let digits = text.filter(\.isWholeNumber)
         
         guard let number = Int(digits) else {
+            value = valueBeforeTyping ?? value
             text = ""
             return
         }
@@ -124,7 +130,7 @@ private struct StepperFieldPreview: View {
                 StepperField(title: "Level", value: .constant(200), range: 10...200)
             }
             
-            StepperField(title: "Experience", value: $experience, range: 0...100_000_000, step: 100_000)
+            StepperField(title: "Level", value: $experience, range: 0...100_000_000, step: 100_000)
         }
         .padding()
         .frame(maxHeight: .infinity)

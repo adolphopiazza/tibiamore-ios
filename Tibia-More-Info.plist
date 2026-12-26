@@ -5,6 +5,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Grenze-SemiBold.ttf</string>
+		<string>Grenze-Bold.ttf</string>
 		<string>AlegreyaSans-Medium.ttf</string>
 		<string>AlegreyaSans-Bold.ttf</string>
 		<string>AlegreyaSans-ExtraBold.ttf</string>

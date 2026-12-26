@@ -66,12 +66,12 @@ private struct ArchedWindowPreview: View {
         .background(.themeBackground)
     }
     
-    private func window(title: LocalizedStringKey, name: String, color: Color) -> some View {
+    private func window(title: String, name: String, color: Color) -> some View {
         ArchedWindow(color: color) {
             VStack(spacing: 0) {
                 Spacer(minLength: 64)
                 
-                Text(title)
+                Text(verbatim: title)
                     .appFont(.secondary)
                 
                 Text(verbatim: name)

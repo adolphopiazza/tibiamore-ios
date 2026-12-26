@@ -76,7 +76,7 @@ enum AppFont: CaseIterable {
     /// The font's PostScript name. `isBoldText` is the Bold Text setting, which custom fonts have to follow themselves.
     func name(isBoldText: Bool = false) -> String {
         if isTitle {
-            return "Grenze-SemiBold"
+            return isBoldText ? "Grenze-Bold" : "Grenze-SemiBold"
         }
         
         switch self {
