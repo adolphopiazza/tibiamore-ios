@@ -32,6 +32,7 @@
 		382A29BE2B1EA97500961FE2 /* Tibia More.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Tibia More.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		382A29CE2B1EA97600961FE2 /* Tibia MoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tibia MoreTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		382A29D82B1EA97600961FE2 /* Tibia MoreUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tibia MoreUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		38E2A0012D1E0A0100F00D01 /* Tibia-More-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Tibia-More-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -81,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				381F0E772C1F476200CD26F4 /* PrivacyInfo.xcprivacy */,
+				38E2A0012D1E0A0100F00D01 /* Tibia-More-Info.plist */,
 				382A29C02B1EA97500961FE2 /* Tibia More */,
 				382A29D12B1EA97600961FE2 /* Tibia MoreTests */,
 				382A29DB2B1EA97600961FE2 /* Tibia MoreUITests */,
@@ -404,6 +406,7 @@
 				DEVELOPMENT_TEAM = H574TJ3JKS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Tibia-More-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Tibia More";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -435,6 +438,7 @@
 				DEVELOPMENT_TEAM = H574TJ3JKS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Tibia-More-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Tibia More";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

@@ -55,6 +55,9 @@ extension String {
         static let wand = "wand.and.rays"
         static let book = "book"
         static let xCircleFill = "x.circle.fill"
+        static let person = "person"
+        static let minus = "minus"
+        static let plus = "plus"
     }
     
 }
