@@ -30,7 +30,7 @@ Branches are `feature/`, `bugfix/` or `chore/` plus a short name, with the ticke
 
 2.0 is built apart, so `develop` can keep shipping fixes. It replaces steps 1 and 2 above:
 
-- Branch from `origin/feature/version-2`, name it `feature/v2-` plus a short name, and open the pull request to `feature/version-2`.
+- Branch from `origin/feature/version-2`, start the short name with `v2-` (`feature/v2-calculators`, or `feature/TIBIAMORE-70-v2-calculators` with a ticket), and open the pull request to `feature/version-2`.
 - `feature/version-2` goes into `develop` once, when all of 2.0 is ready. The other steps then follow as usual.
 - To bring a fix over from `develop`, branch from `origin/feature/version-2`, merge `origin/develop` into that branch and open a pull request to `feature/version-2`. Don't open one from `develop` itself, because resolving its conflicts on GitHub would commit 2.0 code to `develop`. The owner merges these with a merge commit, not a squash.
 - `project.pbxproj` conflicts if `develop` added files. Keep the 2.0 version, which finds the files by itself, and carry over only changed build settings, such as the version.

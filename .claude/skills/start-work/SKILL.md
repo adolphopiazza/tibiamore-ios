@@ -18,7 +18,7 @@ Create a branch for this work: $ARGUMENTS
 3. Pick the name:
    - `feature/` for something new, `bugfix/` for a fix, `chore/` for everything else.
    - Then the ticket if the user gave one, then two to five lowercase words with hyphens. Never invent a ticket number.
-   - For 2.0, start the words with `v2`, such as `feature/v2-calculators`. `feature/version-2/...` can't exist, because a branch already has the name `feature/version-2`.
+   - For 2.0, start the words with `v2-`, such as `feature/v2-calculators` or `feature/TIBIAMORE-70-v2-calculators`. `feature/version-2/...` can't exist, because a branch already has the name `feature/version-2`.
    - Examples: `feature/TIBIAMORE-63-monk-support`, `bugfix/character-online-status`.
 4. Create it from the latest base:
 

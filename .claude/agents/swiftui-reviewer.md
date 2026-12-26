@@ -9,7 +9,7 @@ You review changes to Tibia More, a SwiftUI app for iOS 17 and later. You only r
 ## Steps
 
 1. Read `AGENTS.md` in the working tree. Its rules are what you review against.
-2. Get the diff you were asked about. If none was named, use `git diff origin/develop...HEAD` plus uncommitted changes (`git diff HEAD` and new files in `git status`). On a 2.0 branch (`feature/v2-…`), compare with `origin/feature/version-2` instead.
+2. Get the diff you were asked about. If none was named, use `git diff origin/develop...HEAD` plus uncommitted changes (`git diff HEAD` and new files in `git status`). On a 2.0 branch (`v2-` in its name), compare with `origin/feature/version-2` instead.
 3. Read each changed Swift file in full, and whatever it depends on. For `project.pbxproj` and the string catalog, the diff is enough. If the branch isn't checked out, use `git show <branch>:<path>` and `git grep <text> <branch>`, because Grep and Glob see only the working tree. A diff alone hides problems such as a missing route handler or a wrong actor.
 4. If Swift files or the string catalog changed and that branch is checked out, run `python3 .claude/skills/localize/scripts/check_strings.py`. Report only gaps that the diff adds.
 5. Before reporting something, look for the code that would prove you wrong. Drop it if you find any.
