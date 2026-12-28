@@ -54,7 +54,8 @@ struct SpecificWorldInfoModel: Decodable {
     let battleyeDate: String
     let gameWorldType: String
     let tournamentWorldType: String
-    let onlinePlayers: [OnlinePlayersModel]
+    /// Missing when nobody is online.
+    let onlinePlayers: [OnlinePlayersModel]?
 }
 
 struct OnlinePlayersModel: Decodable {

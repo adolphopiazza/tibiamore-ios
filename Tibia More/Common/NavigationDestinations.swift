@@ -42,7 +42,7 @@ extension View {
             .navigationDestination(for: NavigationRoutes.Worlds.self, destination: { route in
                 switch route {
                 case .details(let world):
-                    WorldsDetailsView(viewModel: WorldsDetailsViewModel(world: world))
+                    WorldsDetailsView(world: world)
                 }
             })
     }
@@ -56,7 +56,7 @@ extension View {
                 case .go(let destination):
                     switch destination {
                     case .worlds:
-                        WorldsListView(navigationPath: navigationPath)
+                        WorldsListView()
                     case .rashid:
                         RashidView(navigationPath: navigationPath)
                     case .creatures:

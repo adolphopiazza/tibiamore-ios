@@ -88,6 +88,9 @@ extension String {
         static let star = "star"
         static let starFill = "star.fill"
         static let lock = "lock"
+        static let flag = "flag"
+        static let chartBar = "chart.bar"
+        static let checkmarkShield = "checkmark.shield"
     }
     
 }

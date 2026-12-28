@@ -13,7 +13,7 @@ struct CharacterOthersView: View {
     
     var body: some View {
         if !characters.isEmpty {
-            CharacterSection("Character.Section.Others") {
+            ThemeSection("Character.Section.Others") {
                 VStack(spacing: 0) {
                     ForEach(Array(characters.enumerated()), id: \.offset) { index, character in
                         if index > 0 {

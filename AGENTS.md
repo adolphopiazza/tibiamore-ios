@@ -100,7 +100,7 @@ The flow is `View` → `…ViewModel` → `…Service.shared` → `NetworkServic
 - **Views** are structs that own their view model with `@State`. Longer bodies are split into private computed properties. Rows get their own file.
 - **View models** are `@Observable final class …ViewModel`. No `ObservableObject` or Combine. Most have `isLoading`, `hasError` and the loaded data, and reset `isLoading` in a `defer`.
 - **Every method that changes UI state is `@MainActor`.** Without it, a screen can stay stuck on loading or crash.
-- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `WorldsDetailsViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
+- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `HighscoresViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
 - **Services** are `final class …Service` with `static let shared`. They unwrap the response, and log and rethrow errors. View models never use `URLSession` or `NetworkService` directly.
 - **Models** are structs named `…Model`. Snake case is converted by the decoder, so `CodingKeys` are rarely needed.
 - Use `async`/`await`. Avoid new force unwraps, above all on API data.

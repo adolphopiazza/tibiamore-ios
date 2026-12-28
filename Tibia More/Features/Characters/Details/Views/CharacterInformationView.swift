@@ -10,7 +10,7 @@ struct CharacterInformationView: View {
     let character: CharacterInfoModel
     
     var body: some View {
-        CharacterSection("Character.Section.Information") {
+        ThemeSection("Character.Section.Information") {
             VStack(spacing: 8) {
                 FieldRow(spacing: 8) {
                     InfoTile(title: "World", value: character.world.map { Text(verbatim: $0) } ?? Text("World.NoFound"), systemImage: .SFImages.globe)
@@ -95,28 +95,6 @@ extension CharacterInfoModel {
     var lastLoginText: Text {
         guard let lastLogin, !lastLogin.isEmpty else { return Text("Last.Login.NoFound") }
         return Text(verbatim: lastLogin.formatDate(with: .yyyyMMddTHHmmssZ))
-    }
-    
-}
-
-/// A title and what it is about, on the character's screen.
-struct CharacterSection<Content: View>: View {
-    
-    let title: LocalizedStringKey
-    let content: Content
-    
-    init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
-        self.title = title
-        self.content = content()
-    }
-    
-    var body: some View {
-        VStack(spacing: 9) {
-            SectionTitle(title)
-                .padding(.horizontal, 4)
-            
-            content
-        }
     }
     
 }

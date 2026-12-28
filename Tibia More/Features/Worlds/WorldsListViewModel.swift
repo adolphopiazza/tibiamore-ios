@@ -2,34 +2,33 @@
 //  WorldsListViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 06/01/24.
-//
 
-import SwiftUI
+import Foundation
 
 @Observable
 final class WorldsListViewModel {
     
-    let viewTitle: String = "TabBar.Worlds"
+    private(set) var worlds: CardState<WorldsInfoModel> = .loading
+    var searchText: String = ""
     
-    var isLoading: Bool = true // The view starts loading as soon as it appears
-    var hasError: Bool = false
-    var model: WorldsInfoModel?
+    var isSearching: Bool {
+        return !searchText.trimmingCharacters(in: .whitespaces).isEmpty
+    }
     
-    @MainActor func fetch(isRefreshing: Bool = false) async {
-        defer {
-            self.isLoading = false
+    /// Usually without a request, because the Today and Utils screens have just loaded the same worlds.
+    /// When a reload fails, it keeps the worlds it already has.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        if case .failed = worlds {
+            worlds = .loading
         }
         
-        self.isLoading = true
-        
         do {
-            let result = try await WorldsService.shared.fetch(isRefreshing: isRefreshing)
-            self.model = result
-            self.hasError = false
+            worlds = .loaded(try await WorldsService.shared.fetch(isRefreshing: isRefreshing))
         } catch {
-            print("some error on worlds list view model: \(error)")
-            self.hasError = true
+            print("Some error: \(error)")
+            if case .loaded = worlds { return }
+            worlds = .failed
         }
     }
     

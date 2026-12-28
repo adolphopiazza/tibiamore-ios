@@ -2,48 +2,33 @@
 //  WorldsDetailsViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 07/01/24.
-//
 
-import SwiftUI
+import Foundation
 
 @Observable
 final class WorldsDetailsViewModel {
     
-    var isLoading: Bool = false
-    var model: SpecificWorldInfoModel?
-    let world: String
+    private(set) var world: CardState<SpecificWorldInfoModel> = .loading
     
-    var opacity: Double {
-        if isLoading {
-            return 0
-        }
-        
-        if !isLoading && model == nil {
-            return 0
-        }
-        
-        return 1
+    private let name: String
+    
+    init(name: String) {
+        self.name = name
     }
     
-    init(world: String) {
-        self.world = world
-        
-        Task {
-            await fetch(world)
+    /// When a reload fails, it keeps the world it already has.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        if case .failed = world {
+            world = .loading
         }
-    }
-    
-    @MainActor func fetch(_ world: String, isRefreshing: Bool = false) async {
-        self.isLoading = true
         
         do {
-            let result = try await WorldsService.shared.fetch(world: world, isRefreshing: isRefreshing)
-            self.model = result
-            self.isLoading = false
+            world = .loaded(try await WorldsService.shared.fetch(world: name, isRefreshing: isRefreshing))
         } catch {
-            print("some error on worlds details view model: \(error)")
-            self.isLoading = false
+            print("Some error: \(error)")
+            if case .loaded = world { return }
+            world = .failed
         }
     }
     
