@@ -26,71 +26,64 @@ struct WorldsListView: View {
     }
     
     var body: some View {
-        NavigationStack(path: $navigationPath) {
-            Form {
-                if !worldsFiltered.isEmpty {
-                    Section("About") {
-                        if let playersOnline = viewModel.model?.playersOnline {
-                            LabeledContent("Players.Online", value: String(playersOnline))
-                        }
-                        
-                        if let recordPlayers = viewModel.model?.recordPlayers {
-                            LabeledContent("Record.Players", value: String(recordPlayers))
-                        }
-                        
-                        if let recordDate = viewModel.model?.recordDate.formatDate(with: .yyyyMMddTHHmmssZ) {
-                            LabeledContent("Record.Date", value: recordDate)
-                        }
+        Form {
+            if !worldsFiltered.isEmpty {
+                Section("About") {
+                    if let playersOnline = viewModel.model?.playersOnline {
+                        LabeledContent("Players.Online", value: String(playersOnline))
                     }
-                    .opacity(viewModel.hasError ? 0 : 1)
-                }
-                
-                Section("TabBar.Worlds") {
-                    List(worldsFiltered, id: \.name) { world in
-                        WorldsListViewRow(model: world)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                navigationPath.append(NavigationRoutes.Worlds.details(of: world.name))
-                            }
+                    
+                    if let recordPlayers = viewModel.model?.recordPlayers {
+                        LabeledContent("Record.Players", value: String(recordPlayers))
+                    }
+                    
+                    if let recordDate = viewModel.model?.recordDate.formatDate(with: .yyyyMMddTHHmmssZ) {
+                        LabeledContent("Record.Date", value: recordDate)
                     }
                 }
                 .opacity(viewModel.hasError ? 0 : 1)
             }
-            .fontDesign(.serif)
-            .navigationTitle(viewModel.viewTitle.localized)
-            .refreshable {
-                viewModel.model = nil
-                await viewModel.fetch()
+            
+            Section("TabBar.Worlds") {
+                List(worldsFiltered, id: \.name) { world in
+                    Button {
+                        navigationPath.append(NavigationRoutes.Worlds.details(of: world.name))
+                    } label: {
+                        WorldsListViewRow(model: world)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
             }
-            .searchable(text: $searchText)
-            .navigationDestination(for: NavigationRoutes.Worlds.self, destination: { route in
-                switch route {
-                case .details(let world):
-                    WorldsDetailsView(viewModel: WorldsDetailsViewModel(world: world), 
-                                      navigationPath: $navigationPath)
-                case .characterDetails(let model):
-                    CharacterSearchDetailsView(navigationPath: $navigationPath,
-                                               viewModel: CharacterSearchDetailsViewModel(model: model,
-                                                                                          isFromWorlds: true))
-                }
-            })
-            .opacity(viewModel.isLoading ? 0 : 1)
-            .overlay {
-                if viewModel.isLoading {
-                    ProgressView()
-                }
-                
-                if viewModel.hasError && !viewModel.isLoading {
-                    ContentUnavailableView("Networking.Error.Title",
-                                           systemImage: .SFImages.networkSlash,
-                                           description: Text("Networking.Error.Description"))
-                }
-                
-                if worldsFiltered.isEmpty && !viewModel.hasError && !viewModel.isLoading {
-                    ContentUnavailableView("World.NoFound",
-                                           systemImage: .SFImages.globe,
-                                           description: Text("World.ErrorDescription"))
-                }
+            .opacity(viewModel.hasError ? 0 : 1)
+        }
+        .fontDesign(.serif)
+        .navigationTitle(viewModel.viewTitle.localized)
+        .task {
+            guard viewModel.model == nil else { return }
+            await viewModel.fetch()
+        }
+        .refreshable {
+            viewModel.model = nil
+            await viewModel.fetch()
+        }
+        .searchable(text: $searchText)
+        .opacity(viewModel.isLoading ? 0 : 1)
+        .overlay {
+            if viewModel.isLoading {
+                ProgressView()
+            }
+            
+            if viewModel.hasError && !viewModel.isLoading {
+                ContentUnavailableView("Networking.Error.Title",
+                                       systemImage: .SFImages.networkSlash,
+                                       description: Text("Networking.Error.Description"))
+            }
+            
+            if worldsFiltered.isEmpty && !viewModel.hasError && !viewModel.isLoading {
+                ContentUnavailableView("World.NoFound",
+                                       systemImage: .SFImages.globe,
+                                       description: Text("World.ErrorDescription"))
             }
         }
     }
@@ -98,5 +91,7 @@ struct WorldsListView: View {
 }
 
 #Preview {
-    WorldsListView(navigationPath: Binding.constant(NavigationPath()))
+    NavigationStack {
+        WorldsListView(navigationPath: Binding.constant(NavigationPath()))
+    }
 }

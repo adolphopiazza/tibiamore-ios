@@ -11,6 +11,7 @@ final class DefaultStorage {
     
     enum Keys: String {
         case character = "SavedCharactersList"
+        case coinPrice = "TibiaCoinPrice"
     }
     
     static let shared = DefaultStorage()
@@ -21,6 +22,10 @@ final class DefaultStorage {
     
     func retrieveArray(key: DefaultStorage.Keys) -> [String]? {
         return userDefaults.array(forKey: key.rawValue) as? [String]
+    }
+    
+    func retrieveInt(key: DefaultStorage.Keys) -> Int? {
+        return userDefaults.object(forKey: key.rawValue) as? Int
     }
     
     func save(key: DefaultStorage.Keys, value: Any) {
