@@ -55,7 +55,7 @@ Run the unit tests:
 xcodebuild test -project "Tibia More.xcodeproj" -scheme "Tibia More" -destination "platform=iOS Simulator,name=iPhone 17,OS=latest" -derivedDataPath build/DerivedData -only-testing:"Tibia MoreTests" -quiet
 ```
 
-There are few tests so far, so passing them proves little. The command avoids the iPhone 18 Pro, which the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
+They cover the calculator formulas well and little else, so passing them says nothing about the screens. The command avoids the iPhone 18 Pro, which the owner tests on. Don't run `Tibia MoreUITests` routinely: they launch the app many times, and each launch spends API requests.
 
 Build, install and open the app (`/run-simulator`). `--help` lists the options:
 
