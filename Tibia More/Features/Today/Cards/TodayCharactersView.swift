@@ -12,6 +12,7 @@ struct TodayCharactersView: View {
     
     let characters: [CharacterEntry]
     let showAll: () -> Void
+    let search: () -> Void
     let retry: (String) async -> Void
     
     private var columns: [GridItem] {
@@ -54,7 +55,7 @@ struct TodayCharactersView: View {
             Text("Today.NoCharacters")
                 .appFont(.body)
             
-            NavigationLink("Character.Search", value: NavigationRoutes.Characters.search)
+            Button("Character.Search", action: search)
                 .buttonStyle(ThemePrimaryButtonStyle())
         }
         .themeCard()
@@ -108,9 +109,9 @@ private struct TodayCharactersPreview: View {
                 .init(name: "Kharsek"),
                 .init(name: "Sir Balthazar Nightwhisper", state: .failed),
                 .init(name: "Bubble", state: .failed, isMissing: true)
-            ], showAll: {}, retry: { _ in })
+            ], showAll: {}, search: {}, retry: { _ in })
             
-            TodayCharactersView(characters: [], showAll: {}, retry: { _ in })
+            TodayCharactersView(characters: [], showAll: {}, search: {}, retry: { _ in })
         }
         .padding()
         .foregroundStyle(.themeText)

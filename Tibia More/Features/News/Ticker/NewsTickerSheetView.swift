@@ -14,7 +14,6 @@ struct NewsTickerSheetView: View {
     let openLink: (URL) -> Void
     
     @State private var viewModel: NewsDetailsViewModel
-    @State private var contentHeight: CGFloat = 240
     
     init(news: NewsInformationModel, openLink: @escaping (URL) -> Void) {
         self.news = news
@@ -23,19 +22,12 @@ struct NewsTickerSheetView: View {
     }
     
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                header
-                
-                TodayCard(state: viewModel.news, retry: viewModel.load) { news in
-                    NewsContentView(blocks: news.blocks)
-                        .themeCard()
-                }
+        ThemeSheet(title: "News.Ticker", subtitle: Text(verbatim: news.date.formatDate(with: .yyyyMMdd))) {
+            TodayCard(state: viewModel.news, retry: viewModel.load) { news in
+                NewsContentView(blocks: news.blocks)
+                    .themeCard()
             }
-            .padding(16)
-            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }, action: { contentHeight = $0 })
         }
-        .foregroundStyle(.themeText)
         .environment(\.openURL, OpenURLAction { url in
             dismiss()
             openLink(url)
@@ -44,34 +36,6 @@ struct NewsTickerSheetView: View {
         .task {
             await viewModel.load()
         }
-        .presentationDetents([.height(contentHeight)]) // Most of them are short. A long one scrolls.
-        .presentationDragIndicator(.visible)
-        .presentationBackground(.themeBackground)
-    }
-    
-    private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 0) {
-                SectionTitle("News.Ticker")
-                
-                Text(verbatim: news.date.formatDate(with: .yyyyMMdd))
-                    .appFont(.secondary)
-                    .foregroundStyle(.themeSecondaryText)
-            }
-            
-            Button {
-                dismiss()
-            } label: {
-                Label("App.Close", systemImage: .SFImages.xmark)
-                    .labelStyle(.iconOnly)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(.themeAccent)
-                    .frame(width: 44, height: 44)
-                    .background(.themeTile, in: .circle)
-            }
-        }
-        .padding(.top, 8)
-        .padding(.leading, 4)
     }
     
 }

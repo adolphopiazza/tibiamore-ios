@@ -28,8 +28,7 @@ enum NavigationRoutes {
     }
     
     enum Characters: Hashable {
-        case search
-        /// After saving a character found in the search, its screen closes together with the search.
+        /// After saving a character found in the search, its screen closes.
         case details(of: String, isFromSearch: Bool = false)
     }
     

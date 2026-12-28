@@ -1,19 +1,35 @@
 //
-//  CharactersSearchView.swift
+//  CharacterSearchSheetView.swift
 //  Tibia More
 //
 
 import SwiftUI
 
-struct CharactersSearchView: View {
+extension View {
     
-    @State private var viewModel = CharactersSearchViewModel()
+    /// Searches in a bottom sheet, and opens the character that was found.
+    func characterSearchSheet(isPresented: Binding<Bool>, navigationPath: Binding<NavigationPath>) -> some View {
+        sheet(isPresented: isPresented) {
+            CharacterSearchSheetView { name in
+                guard isPresented.wrappedValue else { return } // The player closed it just before the answer
+                isPresented.wrappedValue = false
+                navigationPath.wrappedValue.append(NavigationRoutes.Characters.details(of: name, isFromSearch: true))
+            }
+        }
+    }
+    
+}
+
+struct CharacterSearchSheetView: View {
+    
+    let open: (String) -> Void
+    
+    @State private var viewModel = CharacterSearchSheetViewModel()
     @State private var search: Task<Void, Never>?
     @FocusState private var isFocused: Bool
-    @Binding var navigationPath: NavigationPath
     
     var body: some View {
-        ThemeScreen(title: "Character.Search.Find") {
+        ThemeSheet(title: "Character.Search.Find") {
             VStack(spacing: 16) {
                 TextField("Character.Search.Name",
                           text: $viewModel.characterName,
@@ -52,7 +68,7 @@ struct CharactersSearchView: View {
             .themeCard()
         }
         .onAppear {
-            isFocused = viewModel.characterName.isEmpty
+            isFocused = true
         }
         .onDisappear {
             search?.cancel()
@@ -63,7 +79,7 @@ struct CharactersSearchView: View {
         guard !viewModel.isLoading else { return }
         
         search = Task {
-            // The player may have left the screen in the meantime
+            // The player may have closed the sheet in the meantime
             let name = await viewModel.search()
             guard !Task.isCancelled else { return }
             
@@ -74,22 +90,27 @@ struct CharactersSearchView: View {
                 return
             }
             
-            navigationPath.append(NavigationRoutes.Characters.details(of: name, isFromSearch: true))
+            open(name)
         }
     }
     
 }
 
-#Preview("Light Mode") {
-    NavigationStack {
-        CharactersSearchView(navigationPath: Binding.constant(NavigationPath()))
+private struct CharacterSearchSheetPreview: View {
+    var body: some View {
+        Color.themeBackground
+            .sheet(isPresented: .constant(true)) {
+                CharacterSearchSheetView { _ in }
+            }
     }
-    .preferredColorScheme(.light)
+}
+
+#Preview("Light Mode") {
+    CharacterSearchSheetPreview()
+        .preferredColorScheme(.light)
 }
 
 #Preview("Dark Mode") {
-    NavigationStack {
-        CharactersSearchView(navigationPath: Binding.constant(NavigationPath()))
-    }
-    .preferredColorScheme(.dark)
+    CharacterSearchSheetPreview()
+        .preferredColorScheme(.dark)
 }

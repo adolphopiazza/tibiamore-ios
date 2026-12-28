@@ -52,11 +52,12 @@ struct CharacterDetailsView: View {
                 }
             }
         }
-        .alert("Character.Detail.Remove", isPresented: $isRemoving, actions: {
-            Button("App.Yes", role: .destructive, action: remove)
-        }, message: {
-            Text("Error.Undone")
-        })
+        .themeAlert("Character.Detail.Remove",
+                    message: "Error.Undone",
+                    systemImage: .SFImages.trash,
+                    confirmTitle: "App.Remove",
+                    isPresented: $isRemoving,
+                    confirm: remove)
     }
     
     private func card(for character: CharacterModel) -> some View {
@@ -84,13 +85,16 @@ struct CharacterDetailsView: View {
         viewModel.save()
         
         if isFromSearch {
-            navigationPath.removeLast(min(2, navigationPath.count)) // This screen and the search
+            goBack()
         }
     }
     
     private func remove() {
         viewModel.remove()
-        
+        goBack()
+    }
+    
+    private func goBack() {
         if !navigationPath.isEmpty {
             navigationPath.removeLast()
         }

@@ -9,15 +9,18 @@ struct CharactersListView: View {
     
     @State private var viewModel = CharactersListViewModel()
     @State private var isClearing: Bool = false
+    @State private var isSearching: Bool = false
     @Binding var navigationPath: NavigationPath
     
     var body: some View {
         NavigationStack(path: $navigationPath) {
             ThemeScreen(title: "Characters.ViewTitle", isRoot: true) {
                 if let selected = viewModel.selected {
-                    CharacterPickerView(characters: viewModel.savedCharacters.list, selectedName: selected.name) { name in
+                    CharacterPickerView(characters: viewModel.savedCharacters.list, selectedName: selected.name, select: { name in
                         viewModel.selectedName = name
-                    }
+                    }, add: {
+                        isSearching = true
+                    })
                     
                     card(for: selected)
                 } else {
@@ -31,7 +34,7 @@ struct CharactersListView: View {
                 }
                 
                 ThemeIconButton(title: "Character.Search", systemImage: .SFImages.magnifyingglass) {
-                    navigationPath.append(NavigationRoutes.Characters.search)
+                    isSearching = true
                 }
             }
             .task {
@@ -40,13 +43,14 @@ struct CharactersListView: View {
             .refreshable {
                 await viewModel.load(isRefreshing: true)
             }
-            .alert("Characters.Clear", isPresented: $isClearing, actions: {
-                Button("App.Yes", role: .destructive) {
-                    viewModel.clear()
-                }
-            }, message: {
-                Text("Error.Undone")
-            })
+            .themeAlert("Characters.Clear",
+                        message: "Error.Undone",
+                        systemImage: .SFImages.trash,
+                        confirmTitle: "Characters.ClearAll",
+                        isPresented: $isClearing) {
+                viewModel.clear()
+            }
+            .characterSearchSheet(isPresented: $isSearching, navigationPath: $navigationPath)
             .charactersDestinations(navigationPath: $navigationPath)
         }
     }
@@ -105,8 +109,10 @@ struct CharactersListView: View {
                 .appFont(.body)
                 .foregroundStyle(.themeSecondaryText)
             
-            NavigationLink("Character.Search", value: NavigationRoutes.Characters.search)
-                .buttonStyle(ThemePrimaryButtonStyle())
+            Button("Character.Search") {
+                isSearching = true
+            }
+            .buttonStyle(ThemePrimaryButtonStyle())
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)

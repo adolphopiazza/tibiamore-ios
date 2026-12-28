@@ -25,8 +25,29 @@ struct ThemePrimaryButtonStyle: ButtonStyle {
     
 }
 
+/// For the button beside a primary one.
+struct ThemeSecondaryButtonStyle: ButtonStyle {
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .appFont(.button)
+            .foregroundStyle(.themeText)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(.themeTile, in: .rect(cornerRadius: 23))
+            .opacity(configuration.isPressed ? 0.8 : 1)
+    }
+    
+}
+
 #Preview {
-    Button("App.Done", action: {})
-        .buttonStyle(ThemePrimaryButtonStyle())
-        .padding()
+    VStack {
+        Button("App.Done", action: {})
+            .buttonStyle(ThemePrimaryButtonStyle())
+        
+        Button("App.Cancel", action: {})
+            .buttonStyle(ThemeSecondaryButtonStyle())
+    }
+    .padding()
 }

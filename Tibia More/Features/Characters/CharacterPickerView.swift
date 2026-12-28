@@ -12,6 +12,7 @@ struct CharacterPickerView: View {
     let characters: [CharacterEntry]
     let selectedName: String?
     let select: (String) -> Void
+    let add: () -> Void
     
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
@@ -66,7 +67,7 @@ struct CharacterPickerView: View {
             .accessibilityAddTraits(isSelected ? .isSelected : [])
         }
         
-        NavigationLink(value: NavigationRoutes.Characters.search) {
+        Button(action: add) {
             addShield
         }
         .buttonStyle(.plain)
@@ -124,10 +125,10 @@ private struct CharacterPickerPreview: View {
                 CharacterEntry(name: "Kharsek"),
                 .preview,
                 CharacterEntry(name: "Bubble", state: .failed, isMissing: true)
-            ], selectedName: selectedName) { selectedName = $0 }
+            ], selectedName: selectedName, select: { selectedName = $0 }, add: {})
             
             CharacterPickerView(characters: (1...12).map { CharacterEntry(name: "Knight \($0)", state: .failed) },
-                                selectedName: selectedName) { selectedName = $0 }
+                                selectedName: selectedName, select: { selectedName = $0 }, add: {})
         }
         .padding()
         .foregroundStyle(.themeText)

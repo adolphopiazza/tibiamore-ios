@@ -31,8 +31,6 @@ extension View {
         self
             .navigationDestination(for: NavigationRoutes.Characters.self) { route in
                 switch route {
-                case .search:
-                    CharactersSearchView(navigationPath: navigationPath)
                 case .details(let name, let isFromSearch):
                     CharacterDetailsView(name: name, isFromSearch: isFromSearch, navigationPath: navigationPath)
                 }

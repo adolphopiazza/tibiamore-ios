@@ -1,12 +1,12 @@
 //
-//  CharactersSearchViewModel.swift
+//  CharacterSearchSheetViewModel.swift
 //  Tibia More
 //
 
 import Foundation
 
 @Observable
-final class CharactersSearchViewModel {
+final class CharacterSearchSheetViewModel {
     
     var characterName: String = "" {
         didSet { error = nil }
