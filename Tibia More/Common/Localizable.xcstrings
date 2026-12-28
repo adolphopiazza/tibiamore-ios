@@ -286,6 +286,40 @@
         }
       }
     },
+    "Calculators.ChangeCharacter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change character"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar personagem"
+          }
+        }
+      }
+    },
+    "Calculators.CharacterError %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ couldn't be loaded."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar %@."
+          }
+        }
+      }
+    },
     "Calculators.Coins.Description" : {
       "extractionState" : "manual",
       "localizations" : {

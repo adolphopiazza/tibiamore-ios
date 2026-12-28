@@ -286,6 +286,15 @@ final class CalculatorTests: XCTestCase {
         XCTAssertEqual(5_000_000.formattedKK, "5\u{00A0}kk")
     }
 
+    func testCalculatorsStartWithTheChosenCharacter() {
+        let names = ["Kharsek", "Mira Dawnleaf"]
+        
+        XCTAssertEqual(CalculatorsViewModel.selection(saved: nil, in: names), "Kharsek")
+        XCTAssertEqual(CalculatorsViewModel.selection(saved: "Mira Dawnleaf", in: names), "Mira Dawnleaf")
+        XCTAssertEqual(CalculatorsViewModel.selection(saved: "Old Tobren", in: names), "Kharsek")
+        XCTAssertNil(CalculatorsViewModel.selection(saved: "Kharsek", in: []))
+    }
+    
     // MARK: - Helpers
 
     private func weapons(_ vocation: Vocation, _ skill: Skill, _ from: Int, _ to: Int) -> Int? {
@@ -307,5 +316,5 @@ final class CalculatorTests: XCTestCase {
                              loyaltyPercent: loyaltyPercent)
         return try XCTUnwrap(OfflineTraining(goal: goal, isDoubleEvent: isDoubleEvent)).hours
     }
-
+    
 }

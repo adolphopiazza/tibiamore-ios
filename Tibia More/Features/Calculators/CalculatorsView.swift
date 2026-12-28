@@ -30,11 +30,7 @@ struct CalculatorsView: View {
                     }
                 }
                 
-                if let character = viewModel.character {
-                    link(to: .experience) {
-                        CharacterSharingView(character: character)
-                    }
-                }
+                sharingCard
             }
             .task {
                 await viewModel.loadCharacter()
@@ -56,6 +52,36 @@ struct CalculatorsView: View {
                     }
                 }
             }
+        }
+    }
+    
+    /// With more than one character it always shows, so that the player can pick another one if this one can't be loaded.
+    @ViewBuilder
+    private var sharingCard: some View {
+        if viewModel.character != nil || viewModel.names.count > 1 {
+            VStack(spacing: 12) {
+                if let character = viewModel.character {
+                    link(to: .experience) {
+                        CharacterSharingView(character: character)
+                    }
+                } else if viewModel.hasError {
+                    Text("Calculators.CharacterError \(viewModel.selectedName ?? "")")
+                        .appFont(.body)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                }
+                
+                if viewModel.names.count > 1 {
+                    Divider()
+                    
+                    CharacterMenu(names: viewModel.names, selectedName: viewModel.selectedName) { name in
+                        Task { await viewModel.select(name: name) }
+                    }
+                }
+            }
+            .themeCard(padding: 14)
         }
     }
     

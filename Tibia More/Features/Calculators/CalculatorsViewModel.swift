@@ -14,35 +14,67 @@ final class CalculatorsViewModel {
         let vocation: Vocation?
     }
     
-    /// The first one that the player saved. Its level and vocation are where the calculators start.
-    private(set) var character: Character?
+    /// The characters that the player saved.
+    private(set) var names: [String] = []
+    private(set) var selectedName: String?
+    private(set) var hasError = false
     
-    private var loadedName: String?
+    private var characters: [String: Character] = [:]
+    private var missingNames: Set<String> = []
     
-    /// Makes one request, and only when the first saved character has changed.
+    /// The calculators start at its level and vocation.
+    var character: Character? {
+        return selectedName.flatMap { characters[$0] }
+    }
+    
+    /// Makes one request, and only when the selected character isn't loaded yet.
     @MainActor
     func loadCharacter() async {
-        guard let name = DefaultStorage.shared.retrieveArray(key: .character)?.first else {
-            character = nil
-            loadedName = nil
+        names = DefaultStorage.shared.retrieveArray(key: .character) ?? []
+        selectedName = Self.selection(saved: DefaultStorage.shared.retrieveString(key: .calculatorsCharacter), in: names)
+        await fetchSelected()
+    }
+    
+    @MainActor
+    func select(name: String) async {
+        selectedName = name
+        DefaultStorage.shared.save(key: .calculatorsCharacter, value: name)
+        await fetchSelected()
+    }
+    
+    /// The first character, until the player picks another one or when that one is no longer saved.
+    static func selection(saved: String?, in names: [String]) -> String? {
+        guard let saved, names.contains(saved) else { return names.first }
+        return saved
+    }
+    
+    @MainActor
+    private func fetchSelected() async {
+        hasError = false
+        guard let name = selectedName, characters[name] == nil else { return }
+        
+        guard !missingNames.contains(name) else {
+            hasError = true
             return
         }
         
-        guard name != loadedName else { return }
-        character = nil
-        
         do {
             let info = try await CharactersService.shared.fetch(name: name).character
-            loadedName = name
             
             if let level = info.level {
-                character = Character(name: info.name ?? name, level: level, vocation: info.vocation.flatMap { Vocation(name: $0) })
+                characters[name] = Character(name: info.name ?? name, level: level, vocation: info.vocation.flatMap { Vocation(name: $0) })
+            } else {
+                missingNames.insert(name)
             }
         } catch APIErrors.errorOnAPI {
-            loadedName = name // The character no longer exists, so don't ask again
+            missingNames.insert(name) // The character no longer exists, so don't ask again
         } catch {
-            // The calculators also work without a character, so there is nothing to show.
             print("Some error: \(error)")
+        }
+        
+        // The player may have picked another one in the meantime
+        if name == selectedName {
+            hasError = characters[name] == nil
         }
     }
     

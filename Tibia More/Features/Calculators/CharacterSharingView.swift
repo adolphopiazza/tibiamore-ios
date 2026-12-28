@@ -35,19 +35,58 @@ struct CharacterSharingView: View {
                 .foregroundStyle(.themeAccent)
                 .accessibilityHidden(true)
         }
-        .themeCard(padding: 14)
-        .contentShape(.rect(cornerRadius: 20))
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
+    }
+    
+}
+
+/// Changes the character whose level and vocation the calculators use.
+struct CharacterMenu: View {
+    
+    let names: [String]
+    let selectedName: String?
+    let select: (String) -> Void
+    
+    var body: some View {
+        Menu {
+            Picker("Calculators.ChangeCharacter", selection: Binding(get: { selectedName ?? "" }, set: select)) {
+                ForEach(names, id: \.self) { name in
+                    Text(verbatim: name)
+                }
+            }
+        } label: {
+            HStack {
+                Text("Calculators.ChangeCharacter")
+                    .appFont(.bodyBold)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                Image(systemName: .SFImages.chevronDown)
+                    .fontWeight(.semibold)
+            }
+            .foregroundStyle(.themeAccent)
+            .frame(minHeight: 32)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Calculators.ChangeCharacter")
+        .accessibilityValue(Text(verbatim: selectedName ?? ""))
     }
     
 }
 
 private struct CharacterSharingPreview: View {
     var body: some View {
-        CharacterSharingView(character: CalculatorsViewModel.Character(name: "Kharsek", level: 1_808, vocation: .knight))
-            .padding()
-            .frame(maxHeight: .infinity)
-            .background(.themeBackground)
+        VStack(spacing: 12) {
+            CharacterSharingView(character: CalculatorsViewModel.Character(name: "Kharsek", level: 1_808, vocation: .knight))
+            Divider()
+            CharacterMenu(names: ["Kharsek", "Mira Dawnleaf"], selectedName: "Kharsek") { _ in }
+        }
+        .themeCard(padding: 14)
+        .padding()
+        .frame(maxHeight: .infinity)
+        .background(.themeBackground)
     }
 }
 
