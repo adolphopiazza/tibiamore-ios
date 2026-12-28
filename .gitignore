@@ -1,2 +1,18 @@
 */xcuserdata/*
 */xcshareddata/*
+
+# Build output
+build/
+*.xcarchive
+*.ipa
+
+# Signing keys, certificates, profiles and credentials. This repo is public.
+*.p8
+*.p12
+*.mobileprovision
+.env*
+*.env
+
+# Personal Claude Code files
+.claude/settings.local.json
+.claude/worktrees/
