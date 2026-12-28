@@ -2,76 +2,131 @@
 //  CharactersListView.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 04/12/23.
-//
 
 import SwiftUI
 
 struct CharactersListView: View {
     
-    @State private var viewModel: CharactersListViewModel = CharactersListViewModel()
-    @State private var clearAll: Bool = false
+    @State private var viewModel = CharactersListViewModel()
+    @State private var isClearing: Bool = false
+    @State private var isSearching: Bool = false
     @Binding var navigationPath: NavigationPath
     
     var body: some View {
         NavigationStack(path: $navigationPath) {
-            List(viewModel.characters, id: \.self) { character in
-                CharactersListRowView(model: character.character, isOnline: character.isOnline ?? false)
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        navigationPath.append(NavigationRoutes.Characters.details(with: character))
+            ThemeScreen(title: "Characters.ViewTitle", isRoot: true) {
+                if let selected = viewModel.selected {
+                    CharacterPickerView(characters: viewModel.savedCharacters.list, selectedName: selected.name, select: { name in
+                        viewModel.selectedName = name
+                    }, add: {
+                        isSearching = true
+                    })
+                    
+                    card(for: selected)
+                } else {
+                    empty
+                }
+            } actions: {
+                if viewModel.selected != nil {
+                    ThemeIconButton(title: "Characters.ClearAll", systemImage: .SFImages.trash) {
+                        isClearing = true
                     }
+                }
+                
+                ThemeIconButton(title: "Character.Search", systemImage: .SFImages.magnifyingglass) {
+                    isSearching = true
+                }
             }
-            .disabled(viewModel.isLoading)
-            .opacity(viewModel.isLoading ? 0.5 : 1)
-            .navigationTitle(viewModel.viewTitle.localized)
             .task {
-                await viewModel.checkUserDefaults()
+                await viewModel.load()
             }
             .refreshable {
-                await viewModel.checkUserDefaults(isRefreshing: true)
+                await viewModel.load(isRefreshing: true)
             }
-            .alert("Characters.Clear", isPresented: $clearAll, actions: {
-                Button("App.Yes", role: .destructive) {
-                    viewModel.clear()
-                }
-            }, message: {
-                Text("Error.Undone")
-            })
-            .overlay {
-                if !viewModel.isLoading && viewModel.characters.isEmpty {
-                    ContentUnavailableView("Characters.NoFound",
-                                           systemImage: .SFImages.person2Slash,
-                                           description: Text("Character.TapToSearch"))
-                }
-                
-                if viewModel.isLoading {
-                    ProgressView {
-                        Text("Character.Loading")
-                    }
-                }
+            .themeAlert("Characters.Clear",
+                        message: "Error.Undone",
+                        systemImage: .SFImages.trash,
+                        confirmTitle: "Characters.ClearAll",
+                        isPresented: $isClearing) {
+                viewModel.clear()
             }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Character.Search", systemImage: .SFImages.magnifyingglass) {
-                        navigationPath.append(NavigationRoutes.Characters.search)
-                    }
-                }
-                
-                if !viewModel.characters.isEmpty {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button("Characters.ClearAll", systemImage: .SFImages.trash) {
-                            self.clearAll = true
-                        }
-                    }
-                }
-            }
+            .characterSearchSheet(isPresented: $isSearching, navigationPath: $navigationPath)
             .charactersDestinations(navigationPath: $navigationPath)
         }
     }
     
+    @ViewBuilder
+    private func card(for character: CharacterEntry) -> some View {
+        if character.isMissing {
+            MissingCharacterView(name: character.name) {
+                viewModel.remove(name: character.name)
+            }
+        } else {
+            TodayCard(state: character.state, retry: {
+                await viewModel.savedCharacters.loadCharacter(name: character.name)
+            }) { model in
+                CharacterCardView(character: model) {
+                    facts(of: model.character)
+                    
+                    NavigationLink("Characters.View", value: NavigationRoutes.Characters.details(of: character.name))
+                        .buttonStyle(ThemePrimaryButtonStyle())
+                }
+            }
+        }
+    }
+    
+    private func facts(of character: CharacterInfoModel) -> some View {
+        VStack(spacing: 8) {
+            FieldRow(spacing: 8) {
+                InfoTile(title: "World", value: character.world.map { Text(verbatim: $0) } ?? Text("World.NoFound"), systemImage: .SFImages.globe)
+                InfoTile(title: "Account", value: Text((character.accountStatus ?? "Account.Status.NoFound").localized), systemImage: .SFImages.crown)
+            }
+            
+            FieldRow(spacing: 8) {
+                InfoTile(title: "Sex", value: Text((character.sex ?? "Sex.NoFound").localized), systemImage: .SFImages.person)
+                InfoTile(title: "Last.Seen", value: character.lastLoginText, systemImage: .SFImages.clock)
+            }
+        }
+    }
+    
+    private var empty: some View {
+        VStack(spacing: 12) {
+            ShieldShape()
+                .stroke(.themeSecondaryText, style: StrokeStyle(lineWidth: 2.5, dash: [7, 6]))
+                .frame(width: 96, height: 96 * ShieldShape.ratio)
+                .overlay {
+                    Image(systemName: .SFImages.person2)
+                        .font(.largeTitle)
+                        .dynamicTypeSize(.large)
+                        .foregroundStyle(.themeAccent)
+                }
+                .accessibilityHidden(true)
+            
+            Text("Characters.NoFound")
+                .appFont(.sectionTitle)
+            
+            Text("Today.NoCharacters")
+                .appFont(.body)
+                .foregroundStyle(.themeSecondaryText)
+            
+            Button("Character.Search") {
+                isSearching = true
+            }
+            .buttonStyle(ThemePrimaryButtonStyle())
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .themeCard(padding: 20)
+    }
+    
 }
 
-#Preview {
+#Preview("Light Mode") {
     CharactersListView(navigationPath: Binding.constant(NavigationPath()))
+        .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    CharactersListView(navigationPath: Binding.constant(NavigationPath()))
+        .preferredColorScheme(.dark)
 }

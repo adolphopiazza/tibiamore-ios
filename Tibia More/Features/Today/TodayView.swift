@@ -14,6 +14,7 @@ struct TodayView: View {
     let showCharacters: () -> Void
     
     @State private var viewModel = TodayViewModel()
+    @State private var isSearching: Bool = false
     @State private var headerHeight: CGFloat = 112
     /// Where the header is on the screen, to know what is behind the clock.
     @State private var headerTop: CGFloat = .infinity
@@ -56,9 +57,10 @@ struct TodayView: View {
                 await viewModel.load()
                 await viewModel.keepBoostedUpToDate()
             }
+            .characterSearchSheet(isPresented: $isSearching, navigationPath: $navigationPath)
             .newsDestinations(navigationPath: $navigationPath)
             .charactersDestinations(navigationPath: $navigationPath)
-            .worldsDestinations(navigationPath: $navigationPath)
+            .worldsDestinations()
             .utilsDestinations(navigationPath: $navigationPath)
         }
     }
@@ -112,9 +114,11 @@ struct TodayView: View {
                 }
             }
             
-            TodayCharactersView(characters: viewModel.characters, showAll: showCharacters) { name in
-                await viewModel.loadCharacter(name: name)
-            }
+            TodayCharactersView(characters: viewModel.savedCharacters.list, showAll: showCharacters, search: {
+                isSearching = true
+            }, retry: { name in
+                await viewModel.savedCharacters.loadCharacter(name: name)
+            })
             
             TodayCard(state: viewModel.worlds, retry: viewModel.loadWorlds) { worlds in
                 NavigationLink(value: NavigationRoutes.Utils.go(to: .worlds)) {

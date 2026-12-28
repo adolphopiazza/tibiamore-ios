@@ -49,7 +49,6 @@ extension String {
     
     struct SFImages {
         static let person3 = "person.3"
-        static let person2Slash = "person.2.slash"
         static let globe = "globe"
         static let xmarkIcloud = "xmark.icloud"
         static let infoCircle = "info.circle"
@@ -79,6 +78,16 @@ extension String {
         static let scroll = "scroll"
         static let xmark = "xmark"
         static let playFill = "play.fill"
+        static let mapPin = "mappin.and.ellipse"
+        static let clock = "clock"
+        static let house = "house"
+        static let heart = "heart"
+        static let trophy = "trophy"
+        static let calendar = "calendar"
+        static let exclamationmarkTriangle = "exclamationmark.triangle"
+        static let star = "star"
+        static let starFill = "star.fill"
+        static let lock = "lock"
     }
     
 }

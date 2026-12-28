@@ -9,13 +9,24 @@ import SwiftUI
 struct InfoTile: View {
     
     let title: LocalizedStringKey
-    let value: String
+    let value: Text
+    let detail: Text?
     let systemImage: String
+    
+    @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 24
+    
+    init(title: LocalizedStringKey, value: Text, detail: Text? = nil, systemImage: String) {
+        self.title = title
+        self.value = value
+        self.detail = detail
+        self.systemImage = systemImage
+    }
     
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: systemImage)
                 .foregroundStyle(.themeAccent)
+                .frame(width: iconWidth)
                 .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: 0) {
@@ -23,9 +34,15 @@ struct InfoTile: View {
                     .appFont(.small)
                     .foregroundStyle(.themeSecondaryText)
                 
-                Text(value.localized)
+                value
                     .appFont(.bodyBold)
                     .foregroundStyle(.themeText)
+                
+                if let detail {
+                    detail
+                        .appFont(.secondary)
+                        .foregroundStyle(.themeSecondaryText)
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -40,8 +57,8 @@ struct InfoTile: View {
 private struct InfoTilePreview: View {
     var body: some View {
         HStack(spacing: 8) {
-            InfoTile(title: "World", value: "Gladera", systemImage: .SFImages.globe)
-            InfoTile(title: "Account.Status", value: "Premium Account", systemImage: .SFImages.person3)
+            InfoTile(title: "World", value: Text(verbatim: "Gladera"), systemImage: .SFImages.globe)
+            InfoTile(title: "Account.Status", value: Text("Premium Account"), detail: Text(verbatim: "11 Jun 2004"), systemImage: .SFImages.person3)
         }
         .fixedSize(horizontal: false, vertical: true)
         .themeCard()

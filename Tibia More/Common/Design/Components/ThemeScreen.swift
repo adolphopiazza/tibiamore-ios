@@ -6,22 +6,30 @@
 import SwiftUI
 
 /// A scrolling screen in the app's colours. Its title uses the app's font, which the system's own titles can't.
-struct ThemeScreen<Content: View>: View {
+struct ThemeScreen<Content: View, Actions: View>: View {
     
     let title: LocalizedStringKey
     /// The first screen of a tab has a large title and no navigation bar.
     var isRoot: Bool = false
     @ViewBuilder let content: Content
+    /// Buttons beside the large title. Other screens use the toolbar.
+    @ViewBuilder let actions: Actions
     
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
                 if isRoot {
-                    Text(title)
-                        .appFont(.screenTitle)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 4)
-                        .accessibilityAddTraits(.isHeader)
+                    HStack(spacing: 8) {
+                        Text(title)
+                            .appFont(.screenTitle)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityAddTraits(.isHeader)
+                        
+                        actions
+                    }
+                    .padding(.horizontal, 4)
                 }
                 
                 content
@@ -61,12 +69,45 @@ struct ThemeScreen<Content: View>: View {
     
 }
 
+extension ThemeScreen where Actions == EmptyView {
+    
+    init(title: LocalizedStringKey, isRoot: Bool = false, @ViewBuilder content: () -> Content) {
+        self.init(title: title, isRoot: isRoot, content: content, actions: { EmptyView() })
+    }
+    
+}
+
+/// A round button with only an icon, for `ThemeScreen`'s actions.
+struct ThemeIconButton: View {
+    
+    let title: LocalizedStringKey
+    let systemImage: String
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .labelStyle(.iconOnly)
+                .font(.body.weight(.medium))
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .foregroundStyle(.themeAccent)
+                .frame(width: 44, height: 44)
+                .background(.themeCard, in: .circle)
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+    }
+    
+}
+
 private struct ThemeScreenPreview: View {
     var body: some View {
         TabView {
             ThemeScreen(title: "TabBar.Calculators", isRoot: true) {
                 Text("News.Ticker")
                     .themeCard()
+            } actions: {
+                ThemeIconButton(title: "Character.Search", systemImage: .SFImages.magnifyingglass) {}
             }
             
             NavigationStack {

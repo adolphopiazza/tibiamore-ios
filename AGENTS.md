@@ -122,7 +122,7 @@ The project uses synchronized folders: files inside `Tibia More`, `Tibia MoreTes
 - Every screen must work in light and dark mode. New views get a preview for each, as in `TodayView`.
 - Two looks exist until 2.0 is finished. A screen uses one or the other, never both:
   - **Screens not redesigned yet:** `Color.accentColor`, system colours and `.fontDesign(.serif)`.
-  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`, inside a `ThemeScreen` (only `TodayView` has its own, for the castle). Use a component before writing a new one.
+  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`, inside a `ThemeScreen` (only `TodayView` has its own, for the castle). Bottom sheets use `ThemeSheet`, and questions before deleting something use `.themeAlert(…)` instead of the system's `.alert`. Use a component before writing a new one.
 - `.appFont` handles Dynamic Type, Bold Text and number style. Don't use `Font.custom`. Grenze, the title font, is for titles, names and big numbers only.
 - `themeRed`, `themeBlue`, `themeGreen` and `themeBrown` are backgrounds for `themeCream` text, and are the same in light and dark mode. `themeGold` and `themeTrim` aren't for text on light backgrounds. `themeAccent` and `themeGoldText` are.
 - SF Symbol names go in `String.SFImages`. Other images use the generated asset symbols, such as `Image(.rashid)`.
