@@ -8,79 +8,92 @@
 import SwiftUI
 
 struct RashidView: View {
-    
-    @State private var viewModel = RashidViewModel()
-    @Binding var navigationPath: NavigationPath
-    
     var body: some View {
-        Form {
-            VStack(alignment: .center) {
+        ThemeScreen(title: "Rashid") {
+            // The city changes at the server save
+            TimelineView(.everyMinute) { context in
+                let today = RashidLocation(date: context.date)
+                
+                VStack(spacing: 20) {
+                    window(for: today)
+                    
+                    NavigationLink("Rashid.Items", value: NavigationRoutes.Utils.Rashid.items)
+                        .buttonStyle(ThemePrimaryButtonStyle())
+                    
+                    schedule(today: today)
+                    about
+                }
+            }
+        }
+    }
+    
+    private func window(for today: RashidLocation) -> some View {
+        ArchedWindow(color: .themeBlue) {
+            VStack(spacing: 0) {
                 Image(.rashid)
                     .resizable()
-                    .frame(width: 200, height: 200, alignment: .center)
+                    .scaledToFit()
+                    .frame(height: 150)
+                    .accessibilityHidden(true)
                 
-                Text("Rashid.Description")
-                    .font(.title3)
-                    .multilineTextAlignment(.center)
+                Text("Rashid.Location")
+                    .appFont(.body)
+                    .padding(.top, 8)
+                
+                Text(verbatim: today.city)
+                    .appFont(.cardTitle)
             }
-            
-            Section("Today") {
-                LabeledContent("Rashid.Location") {
-                    Text(viewModel.rashidCity)
-                        .font(.headline)
-                }
-                
-                Button(action: {
-                    navigationPath.append(NavigationRoutes.Utils.Rashid.items)
-                }, label: {
-                    HStack {
-                        Spacer()
+        }
+        .frame(maxWidth: 280)
+        .accessibilityElement(children: .combine)
+    }
+    
+    private func schedule(today: RashidLocation) -> some View {
+        ThemeSection("Schedule") {
+            ThemeList(RashidLocation.week, id: \.self) { location in
+                ThemeRow {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(location.day)
+                            .appFont(location == today ? .bodyBold : .body)
                         
-                        Text("Rashid.Items")
-                        
-                        Spacer()
+                        if location == today {
+                            Text("TabBar.Today")
+                                .appFont(.secondaryBold)
+                                .foregroundStyle(.themeAccent)
+                        }
                     }
-                })
-            }
-            
-            Section("Schedule") {
-                ForEach(viewModel.rashidLocations, id: \.rawValue) { location in
-                    LabeledContent(location.day, value: location.city)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    
+                    Text(verbatim: location.city)
+                        .appFont(.bodyBold)
+                        .multilineTextAlignment(.trailing)
                 }
             }
-        }
-        .opacity(viewModel.opacity)
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.viewTitle)
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
-            }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash,
-                                       description: Text("Error.TapRightIcon"))
-            }
-        }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Note", systemImage: .SFImages.infoCircle) {
-                    viewModel.isShowingInfo = true
-                }
-            }
-        }
-        .alert("About", isPresented: $viewModel.isShowingInfo) {
-            Button("OK", action: {})
-        } message: {
-            Text("Rashid.Alert")
         }
     }
     
+    private var about: some View {
+        ThemeSection("About") {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Rashid.Description")
+                Text("Rashid.Alert")
+            }
+            .appFont(.body)
+            .themeCard()
+        }
+    }
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        RashidView(navigationPath: Binding.constant(NavigationPath()))
+        RashidView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        RashidView()
+    }
+    .preferredColorScheme(.dark)
 }

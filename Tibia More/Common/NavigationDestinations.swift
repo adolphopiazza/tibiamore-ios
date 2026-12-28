@@ -52,25 +52,25 @@ extension View {
             .navigationDestination(for: NavigationRoutes.Utils.self) { route in
                 switch route {
                 case .about:
-                    AboutView(navigationPath: navigationPath)
+                    AboutView()
                 case .go(let destination):
                     switch destination {
                     case .worlds:
                         WorldsListView()
                     case .rashid:
-                        RashidView(navigationPath: navigationPath)
+                        RashidView()
                     case .creatures:
-                        CreaturesView(navigationPath: navigationPath)
+                        CreaturesView()
                     case .fansites:
-                        FansitesView(navigationPath: navigationPath)
+                        FansitesView()
                     case .guilds:
-                        GuildsView(navigationPath: navigationPath)
+                        GuildsView()
                     case .spells:
                         SpellsView()
                     case .boostedBoss:
                         BoostedBossView()
                     case .boostedCreature:
-                        BoostedCreatureView()
+                        CreaturesDetailView()
                     case .highscores:
                         HighscoresView()
                     case .killStatistics:
@@ -87,13 +87,13 @@ extension View {
             .navigationDestination(for: NavigationRoutes.Utils.Creatures.self) { route in
                 switch route {
                 case .details(let race):
-                    CreaturesDetailView(viewModel: CreaturesDetailViewModel(creatureRace: race))
+                    CreaturesDetailView(race: race)
                 }
             }
             .navigationDestination(for: NavigationRoutes.Utils.Fansites.self) { route in
                 switch route {
                 case .details(let model):
-                    FansitesDetailView(navigationPath: navigationPath, model: model)
+                    FansitesDetailView(model: model)
                 case .browser(let url, let name):
                     if #available(iOS 26.0, *) {
                         BrowserWebView(navigationPath: navigationPath, url: url, title: name)
@@ -105,7 +105,7 @@ extension View {
             .navigationDestination(for: NavigationRoutes.Utils.Guilds.self) { route in
                 switch route {
                 case .details(let name):
-                    GuildDetailsView(viewModel: GuildDetailsViewModel(name: name))
+                    GuildDetailsView(name: name)
                 }
             }
             .navigationDestination(for: NavigationRoutes.Utils.About.self) { route in

@@ -22,6 +22,13 @@ struct InfoTile: View {
         self.systemImage = systemImage
     }
     
+    /// Answers yes or no.
+    init(title: LocalizedStringKey, isTrue: Bool) {
+        self.init(title: title,
+                  value: Text(isTrue ? "App.Yes" : "App.No"),
+                  systemImage: isTrue ? .SFImages.checkmarkCircle : .SFImages.xmarkCircle)
+    }
+    
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: systemImage)

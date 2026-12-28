@@ -50,6 +50,21 @@ struct SearchField: View {
     
 }
 
+/// When a search or a filter leaves nothing to show.
+struct NoResultsView: View {
+    
+    var title: LocalizedStringKey = "Wiki.NoResults"
+    var systemImage: String = .SFImages.magnifyingglass
+    
+    var body: some View {
+        ContentUnavailableView {
+            Label(title, systemImage: systemImage)
+                .appFont(.sectionTitle)
+        }
+    }
+    
+}
+
 private struct SearchFieldPreview: View {
     var body: some View {
         VStack {

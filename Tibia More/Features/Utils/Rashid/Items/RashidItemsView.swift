@@ -9,40 +9,54 @@ import SwiftUI
 
 struct RashidItemsView: View {
     
-    @State private var searchItem: String = ""
-    @State private var rashidItems: [RashidModel] = []
+    @State private var searchText: String = ""
+    @State private var items: [RashidModel] = []
     
     private var filteredItems: [RashidModel] {
-        if searchItem.isEmpty {
-            return rashidItems
-        }
-        
-        return rashidItems.filter({ $0.item.lowercased().contains(searchItem.lowercased()) })
+        return items.matching(searchText, in: \.item)
     }
     
     var body: some View {
-        List(filteredItems, id: \.item) { item in
-            VStack {
-                LabeledContent("Item", value: item.item)
-                LabeledContent("Value", value: item.value)
+        ThemeScreen(title: "Rashid.Items.Desc") {
+            SearchField(title: "Rashid.Items.Search", text: $searchText)
+            
+            if !filteredItems.isEmpty {
+                ThemeList(filteredItems, id: \.item) { item in
+                    ThemeRow {
+                        Text(verbatim: item.item)
+                            .appFont(.bodyBold)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        
+                        Text(verbatim: "\(Int(item.value)?.formatted() ?? item.value) gp")
+                            .appFont(.body)
+                            .foregroundStyle(.themeGoldText)
+                    }
+                }
+            } else if !items.isEmpty {
+                NoResultsView()
             }
         }
-        .fontDesign(.serif)
-        .navigationTitle("Rashid.Items.Desc")
-        .searchable(text: $searchItem)
         .task {
             do {
-                let items = try await UtilsService.shared.fetchRashidItems()
-                rashidItems = items
+                items = try await UtilsService.shared.fetchRashidItems()
             } catch {
                 print("Some error on RashidItemsView: \(error)")
             }
         }
     }
+    
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
         RashidItemsView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        RashidItemsView()
+    }
+    .preferredColorScheme(.dark)
 }

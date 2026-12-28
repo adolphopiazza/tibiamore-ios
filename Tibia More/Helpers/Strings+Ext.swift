@@ -55,8 +55,6 @@ extension String {
         static let magnifyingglass = "magnifyingglass"
         static let trash = "trash"
         static let chevronRight = "chevron.right"
-        static let networkSlash = "network.slash"
-        static let arrowClockwise = "arrow.clockwise"
         static let wand = "wand.and.rays"
         static let book = "book"
         static let xCircleFill = "x.circle.fill"
@@ -91,6 +89,10 @@ extension String {
         static let flag = "flag"
         static let chartBar = "chart.bar"
         static let checkmarkShield = "checkmark.shield"
+        static let checkmarkCircle = "checkmark.circle"
+        static let xmarkCircle = "xmark.circle"
+        static let bolt = "bolt"
+        static let bubbleLeft = "bubble.left"
     }
     
 }

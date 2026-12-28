@@ -1,484 +1,472 @@
 [
     {
+        "spellId": "animatedeadrune",
+        "name": "Animate Dead Rune",
+        "imageUrl": "https://static.tibia.com/images/library/animatedeadrune.png",
         "spellInformation": {
-            "premiumOnly": true,
-            "level": 27,
             "formula": "adana mort",
-            "price": 1200,
+            "level": 27,
+            "premiumOnly": true,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
             ]
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/animatedeadrune.png",
-        "spellId": "animatedeadrune",
-        "name": "Animate Dead Rune"
+        }
     },
     {
         "spellId": "annihilation",
+        "name": "Annihilation",
+        "imageUrl": "https://static.tibia.com/images/library/annihilation.png",
         "spellInformation": {
-            "level": 110,
             "formula": "exori gran ico",
+            "level": 110,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "price": 20000,
-            "premiumOnly": true
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/annihilation.png",
-        "name": "Annihilation"
+            ]
+        }
     },
     {
+        "spellId": "apprenticestrike",
+        "name": "Apprentice's Strike",
+        "imageUrl": "https://static.tibia.com/images/library/apprenticestrike.png",
         "spellInformation": {
+            "formula": "exori min flam",
+            "level": 6,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "formula": "exori min flam",
-            "price": 0,
-            "level": 8
-        },
-        "name": "Apprentice's Strike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/apprenticestrike.png",
-        "spellId": "apprenticestrike"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/arrowcall.png",
+        "spellId": "arrowcall",
+        "name": "Arrow Call",
+        "imageUrl": "https://static.tibia.com/images/library/arrowcall.png",
         "spellInformation": {
+            "formula": "exevo infir con",
+            "level": 1,
             "premiumOnly": false,
             "vocation": [
                 "Paladin"
-            ],
-            "level": 1,
-            "price": 0,
-            "formula": "exevo infir con"
-        },
-        "spellId": "arrowcall",
-        "name": "Arrow Call"
+            ]
+        }
     },
     {
+        "spellId": "exposeweakness",
+        "name": "Aura of Exposed Weakness",
+        "imageUrl": "https://static.tibia.com/images/library/exposeweakness.png",
         "spellInformation": {
+            "formula": "exori moe tempo",
+            "level": 175,
+            "premiumOnly": true,
             "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "premiumOnly": false,
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "sapstrength",
+        "name": "Aura of Sapped Strength",
+        "imageUrl": "https://static.tibia.com/images/library/sapstrength.png",
+        "spellInformation": {
+            "formula": "exori kor tempo",
+            "level": 175,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "avalancherune",
+        "name": "Avalanche Rune",
+        "imageUrl": "https://static.tibia.com/images/library/avalancherune.png",
+        "spellInformation": {
             "formula": "adori mas frigo",
             "level": 30,
-            "price": 1200
-        },
-        "spellId": "avalancherune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/avalancherune.png",
-        "name": "Avalanche Rune"
+            "premiumOnly": false,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
+        "spellId": "avatarofbalance",
         "name": "Avatar of Balance",
+        "imageUrl": "https://static.tibia.com/images/library/avatarofbalance.png",
         "spellInformation": {
-            "premiumOnly": true,
             "formula": "uteta res tio",
-            "level": 0,
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "price": 0
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/avatarofbalance.png",
-        "spellId": "avatarofbalance"
+            ]
+        }
     },
     {
-        "name": "Avatar of Light",
         "spellId": "avataroflight",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/avataroflight.png",
+        "name": "Avatar of Light",
+        "imageUrl": "https://static.tibia.com/images/library/avataroflight.png",
         "spellInformation": {
+            "formula": "uteta res sac",
+            "level": 300,
             "premiumOnly": true,
-            "price": 0,
             "vocation": [
                 "Paladin"
-            ],
-            "formula": "uteta res sac",
-            "level": 0
+            ]
         }
     },
     {
         "spellId": "avatarofnature",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/avatarofnature.png",
         "name": "Avatar of Nature",
+        "imageUrl": "https://static.tibia.com/images/library/avatarofnature.png",
         "spellInformation": {
             "formula": "uteta res dru",
-            "level": 0,
-            "price": 0,
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Druid"
-            ],
-            "premiumOnly": true
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/avatarofsteel.png",
+        "spellId": "avatarofsteel",
+        "name": "Avatar of Steel",
+        "imageUrl": "https://static.tibia.com/images/library/avatarofsteel.png",
         "spellInformation": {
+            "formula": "uteta res eq",
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "level": 0,
-            "price": 0,
-            "formula": "uteta res eq",
-            "premiumOnly": true
-        },
-        "name": "Avatar of Steel",
-        "spellId": "avatarofsteel"
+            ]
+        }
     },
     {
         "spellId": "avatarofstorm",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/avatarofstorm.png",
+        "name": "Avatar of Storm",
+        "imageUrl": "https://static.tibia.com/images/library/avatarofstorm.png",
         "spellInformation": {
             "formula": "uteta res ven",
-            "level": 0,
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 0,
-            "premiumOnly": true
-        },
-        "name": "Avatar of Storm"
+            ]
+        }
     },
     {
+        "spellId": "balancedbrawl",
+        "name": "Balanced Brawl",
+        "imageUrl": "https://static.tibia.com/images/library/balancedbrawl.png",
         "spellInformation": {
             "formula": "exori mas res",
-            "price": 250000,
+            "level": 175,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "level": 175,
-            "premiumOnly": true
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/balancedbrawl.png",
-        "name": "Balanced Brawl",
-        "spellId": "balancedbrawl"
+            ]
+        }
     },
     {
+        "spellId": "berserk",
+        "name": "Berserk",
+        "imageUrl": "https://static.tibia.com/images/library/berserk.png",
         "spellInformation": {
+            "formula": "exori",
+            "level": 35,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "formula": "exori",
-            "premiumOnly": true,
-            "level": 35,
-            "price": 2500
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/berserk.png",
-        "name": "Berserk",
-        "spellId": "berserk"
+            ]
+        }
     },
     {
         "spellId": "bloodrage",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/bloodrage.png",
         "name": "Blood Rage",
+        "imageUrl": "https://static.tibia.com/images/library/bloodrage.png",
         "spellInformation": {
             "formula": "utito tempo",
-            "level": 60,
+            "level": 20,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "premiumOnly": true,
-            "price": 8000
+            ]
         }
     },
     {
         "spellId": "bruisebane",
         "name": "Bruise Bane",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/bruisebane.png",
+        "imageUrl": "https://static.tibia.com/images/library/bruisebane.png",
         "spellInformation": {
-            "price": 0,
-            "level": 1,
             "formula": "exura infir ico",
+            "level": 1,
+            "premiumOnly": false,
             "vocation": [
                 "Knight"
-            ],
-            "premiumOnly": false
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/brutalstrike.png",
+        "spellId": "brutalstrike",
         "name": "Brutal Strike",
+        "imageUrl": "https://static.tibia.com/images/library/brutalstrike.png",
         "spellInformation": {
-            "price": 1000,
+            "formula": "exori ico",
+            "level": 16,
             "premiumOnly": false,
             "vocation": [
                 "Knight"
-            ],
-            "level": 16,
-            "formula": "exori ico"
-        },
-        "spellId": "brutalstrike"
+            ]
+        }
     },
     {
-        "spellInformation": {
-            "price": 0,
-            "level": 1,
-            "vocation": [
-                "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "formula": "exori infir vis"
-        },
         "spellId": "buzz",
         "name": "Buzz",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/buzz.png"
+        "imageUrl": "https://static.tibia.com/images/library/buzz.png",
+        "spellInformation": {
+            "formula": "exori infir vis",
+            "level": 1,
+            "premiumOnly": false,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
     },
     {
+        "spellId": "cancelinvisibility",
+        "name": "Cancel Invisibility",
+        "imageUrl": "https://static.tibia.com/images/library/cancelinvisibility.png",
         "spellInformation": {
             "formula": "exana ina",
             "level": 26,
             "premiumOnly": true,
-            "price": 1600,
             "vocation": [
                 "Paladin"
             ]
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/cancelinvisibility.png",
-        "spellId": "cancelinvisibility",
-        "name": "Cancel Invisibility"
+        }
     },
     {
+        "spellId": "cancelmagicshield",
+        "name": "Cancel Magic Shield",
+        "imageUrl": "https://static.tibia.com/images/library/cancelmagicshield.png",
         "spellInformation": {
+            "formula": "exana vita",
+            "level": 14,
             "premiumOnly": true,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "level": 14,
-            "price": 450,
-            "formula": "exana vita"
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/cancelmagicshield.png",
-        "spellId": "cancelmagicshield",
-        "name": "Cancel Magic Shield"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/chainedpenance.png",
-        "spellInformation": {
-            "formula": "exori med pug",
-            "premiumOnly": true,
-            "level": 70,
-            "vocation": [
-                "Monk"
-            ],
-            "price": 8000
-        },
-        "name": "Chained Penance",
-        "spellId": "chainedpenance"
-    },
-    {
-        "spellId": "challenge",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/challenge.png",
-        "name": "Challenge",
-        "spellInformation": {
-            "vocation": [
-                "Knight"
-            ],
-            "premiumOnly": true,
-            "level": 20,
-            "formula": "exeta res",
-            "price": 2000
+            ]
         }
     },
     {
+        "spellId": "chainedpenance",
+        "name": "Chained Penance",
+        "imageUrl": "https://static.tibia.com/images/library/chainedpenance.png",
         "spellInformation": {
+            "formula": "exori med pug",
+            "level": 70,
+            "premiumOnly": true,
             "vocation": [
-                "Druid",
                 "Monk"
-            ],
-            "price": 1300,
-            "premiumOnly": false,
-            "formula": "adevo ina",
-            "level": 27
-        },
-        "spellId": "chameleonrune",
-        "name": "Chameleon Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/chameleonrune.png"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/charge.png",
+        "spellId": "challenge",
+        "name": "Challenge",
+        "imageUrl": "https://static.tibia.com/images/library/challenge.png",
         "spellInformation": {
+            "formula": "exeta res",
+            "level": 20,
             "premiumOnly": true,
-            "formula": "utani tempo hur",
-            "price": 1300,
             "vocation": [
                 "Knight"
-            ],
-            "level": 25
-        },
+            ]
+        }
+    },
+    {
+        "spellId": "chameleonrune",
+        "name": "Chameleon Rune",
+        "imageUrl": "https://static.tibia.com/images/library/chameleonrune.png",
+        "spellInformation": {
+            "formula": "adevo ina",
+            "level": 27,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "charge",
         "name": "Charge",
-        "spellId": "charge"
+        "imageUrl": "https://static.tibia.com/images/library/charge.png",
+        "spellInformation": {
+            "formula": "utani tempo hur",
+            "level": 25,
+            "premiumOnly": true,
+            "vocation": [
+                "Knight"
+            ]
+        }
     },
     {
         "spellId": "chillout",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/chillout.png",
         "name": "Chill Out",
+        "imageUrl": "https://static.tibia.com/images/library/chillout.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "exevo infir frigo hur",
+            "level": 1,
+            "premiumOnly": false,
             "vocation": [
                 "Druid"
-            ],
-            "price": 0,
-            "level": 1
+            ]
         }
     },
     {
         "spellId": "chivalrouschallenge",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/chivalrouschallenge.png",
         "name": "Chivalrous Challenge",
+        "imageUrl": "https://static.tibia.com/images/library/chivalrouschallenge.png",
         "spellInformation": {
-            "premiumOnly": true,
+            "formula": "exeta amp res",
             "level": 150,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "price": 250000,
-            "formula": "exeta amp res"
+            ]
         }
     },
     {
+        "spellId": "conjurearrow",
+        "name": "Conjure Arrow",
+        "imageUrl": "https://static.tibia.com/images/library/conjurearrow.png",
         "spellInformation": {
+            "formula": "exevo con",
+            "level": 13,
+            "premiumOnly": false,
             "vocation": [
                 "Paladin"
-            ],
-            "level": 13,
-            "formula": "exevo con",
-            "premiumOnly": false,
-            "price": 450
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/conjurearrow.png",
-        "spellId": "conjurearrow",
-        "name": "Conjure Arrow"
+            ]
+        }
     },
     {
         "spellId": "conjureexplosivearrow",
+        "name": "Conjure Explosive Arrow",
+        "imageUrl": "https://static.tibia.com/images/library/conjureexplosivearrow.png",
         "spellInformation": {
-            "price": 1000,
+            "formula": "exevo con flam",
             "level": 25,
+            "premiumOnly": false,
             "vocation": [
                 "Paladin"
-            ],
-            "premiumOnly": false,
-            "formula": "exevo con flam"
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/conjureexplosivearrow.png",
-        "name": "Conjure Explosive Arrow"
-    },
-    {
-        "name": "Conjure Wand of Darkness",
-        "spellInformation": {
-            "price": 5000,
-            "formula": "exevo gran mort",
-            "premiumOnly": true,
-            "vocation": [
-                "Sorcerer"
-            ],
-            "level": 41
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/conjurewandofdarkness.png",
-        "spellId": "conjurewandofdarkness"
-    },
-    {
-        "name": "Convince Creature Rune",
-        "spellInformation": {
-            "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "premiumOnly": false,
-            "formula": "adeta sio",
-            "price": 800,
-            "level": 16
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/convincecreaturerune.png",
-        "spellId": "convincecreaturerune"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/creatureillusion.png",
-        "name": "Creature Illusion",
-        "spellInformation": {
-            "vocation": [
-                "Druid",
-                "Sorcerer"
-            ],
-            "price": 1000,
-            "premiumOnly": false,
-            "formula": "utevo res ina 'creature'",
-            "level": 23
-        },
-        "spellId": "creatureillusion"
-    },
-    {
-        "spellId": "curebleeding",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/curebleeding.png",
-        "name": "Cure Bleeding",
-        "spellInformation": {
-            "formula": "exana kor",
-            "price": 2500,
-            "vocation": [
-                "Knight",
-                "Druid"
-            ],
-            "level": 45,
-            "premiumOnly": true
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/cureburning.png",
-        "name": "Cure Burning",
+        "spellId": "conjurewandofdarkness",
+        "name": "Conjure Wand of Darkness",
+        "imageUrl": "https://static.tibia.com/images/library/conjurewandofdarkness.png",
         "spellInformation": {
-            "formula": "exana flam",
-            "premiumOnly": true,
-            "level": 30,
-            "vocation": [
-                "Druid"
-            ],
-            "price": 2000
-        },
-        "spellId": "cureburning"
-    },
-    {
-        "name": "Cure Curse",
-        "spellInformation": {
+            "formula": "exevo gran mort",
+            "level": 41,
             "premiumOnly": true,
             "vocation": [
-                "Paladin"
-            ],
-            "formula": "exana mort",
-            "level": 80,
-            "price": 6000
-        },
-        "spellId": "curecurse",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/curecurse.png"
+                "Sorcerer"
+            ]
+        }
     },
     {
-        "name": "Cure Electrification",
+        "spellId": "convincecreaturerune",
+        "name": "Convince Creature Rune",
+        "imageUrl": "https://static.tibia.com/images/library/convincecreaturerune.png",
         "spellInformation": {
-            "price": 1000,
-            "premiumOnly": true,
-            "formula": "exana vis",
-            "level": 22,
+            "formula": "adeta sio",
+            "level": 16,
+            "premiumOnly": false,
             "vocation": [
                 "Druid"
             ]
-        },
+        }
+    },
+    {
+        "spellId": "creatureillusion",
+        "name": "Creature Illusion",
+        "imageUrl": "https://static.tibia.com/images/library/creatureillusion.png",
+        "spellInformation": {
+            "formula": "utevo res ina \"creature\"",
+            "level": 23,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid",
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "curebleeding",
+        "name": "Cure Bleeding",
+        "imageUrl": "https://static.tibia.com/images/library/curebleeding.png",
+        "spellInformation": {
+            "formula": "exana kor",
+            "level": 45,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid",
+                "Knight"
+            ]
+        }
+    },
+    {
+        "spellId": "cureburning",
+        "name": "Cure Burning",
+        "imageUrl": "https://static.tibia.com/images/library/cureburning.png",
+        "spellInformation": {
+            "formula": "exana flam",
+            "level": 30,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "curecurse",
+        "name": "Cure Curse",
+        "imageUrl": "https://static.tibia.com/images/library/curecurse.png",
+        "spellInformation": {
+            "formula": "exana mort",
+            "level": 80,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
         "spellId": "cureelectrification",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/cureelectrification.png"
+        "name": "Cure Electrification",
+        "imageUrl": "https://static.tibia.com/images/library/cureelectrification.png",
+        "spellInformation": {
+            "formula": "exana vis",
+            "level": 22,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
         "spellId": "curepoison",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/curepoison.png",
         "name": "Cure Poison",
+        "imageUrl": "https://static.tibia.com/images/library/curepoison.png",
         "spellInformation": {
             "formula": "exana pox",
-            "premiumOnly": false,
             "level": 10,
-            "price": 150,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Knight",
@@ -491,172 +479,198 @@
     {
         "spellId": "curepoisonrune",
         "name": "Cure Poison Rune",
+        "imageUrl": "https://static.tibia.com/images/library/curepoisonrune.png",
         "spellInformation": {
-            "premiumOnly": false,
-            "vocation": [
-                "Druid",
-                "Monk"
-            ],
             "formula": "adana pox",
             "level": 15,
-            "price": 600
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/curepoisonrune.png"
+            "premiumOnly": false,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
         "spellId": "curse",
+        "name": "Curse",
+        "imageUrl": "https://static.tibia.com/images/library/curse.png",
         "spellInformation": {
-            "price": 6000,
             "formula": "utori mort",
+            "level": 75,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
+            ]
+        }
+    },
+    {
+        "spellId": "deathecho",
+        "name": "Death Echo",
+        "imageUrl": "https://static.tibia.com/images/library/deathecho.png",
+        "spellInformation": {
+            "formula": "exevo mort ora",
+            "level": 120,
             "premiumOnly": true,
-            "level": 75
-        },
-        "name": "Curse",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/curse.png"
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
     },
     {
         "spellId": "deathstrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/deathstrike.png",
         "name": "Death Strike",
+        "imageUrl": "https://static.tibia.com/images/library/deathstrike.png",
         "spellInformation": {
+            "formula": "exori mort",
+            "level": 16,
             "premiumOnly": false,
             "vocation": [
                 "Sorcerer"
-            ],
-            "level": 16,
-            "price": 800,
-            "formula": "exori mort"
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/destroyfieldrune.png",
         "spellId": "destroyfieldrune",
         "name": "Destroy Field Rune",
+        "imageUrl": "https://static.tibia.com/images/library/destroyfieldrune.png",
         "spellInformation": {
+            "formula": "adito grav",
+            "level": 17,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "level": 17,
-            "price": 700,
-            "formula": "adito grav",
-            "premiumOnly": false
+            ]
         }
     },
     {
+        "spellId": "devastatingknockout",
         "name": "Devastating Knockout",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/devastatingknockout.png",
+        "imageUrl": "https://static.tibia.com/images/library/devastatingknockout.png",
         "spellInformation": {
-            "price": 20000,
             "formula": "exori gran nia",
+            "level": 125,
             "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "level": 125
-        },
-        "spellId": "devastatingknockout"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/disintegraterune.png",
         "spellId": "disintegraterune",
+        "name": "Disintegrate Rune",
+        "imageUrl": "https://static.tibia.com/images/library/disintegraterune.png",
         "spellInformation": {
             "formula": "adito tera",
+            "level": 21,
+            "premiumOnly": true,
             "vocation": [
                 "Druid",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "level": 21,
-            "premiumOnly": true,
-            "price": 900
-        },
-        "name": "Disintegrate Rune"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/divinecaldera.png",
-        "spellId": "divinecaldera",
-        "spellInformation": {
-            "vocation": [
-                "Paladin"
-            ],
-            "price": 3000,
-            "formula": "exevo mas san",
-            "level": 50,
-            "premiumOnly": true
-        },
-        "name": "Divine Caldera"
-    },
-    {
-        "spellInformation": {
-            "formula": "exana amp res",
-            "premiumOnly": true,
-            "level": 250,
-            "price": 250000,
-            "vocation": [
-                "Paladin"
             ]
-        },
-        "spellId": "divinedazzle",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/divinedazzle.png",
-        "name": "Divine Dazzle"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/divineempowerment.png",
-        "name": "Divine Empowerment",
-        "spellId": "divineempowerment",
-        "spellInformation": {
-            "level": 0,
-            "formula": "utevo grav san",
-            "vocation": [
-                "Paladin"
-            ],
-            "price": 0,
-            "premiumOnly": true
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/divinegrenade.png",
+        "spellId": "divinebarrage",
+        "name": "Divine Barrage",
+        "imageUrl": "https://static.tibia.com/images/library/divinebarrage.png",
         "spellInformation": {
-            "formula": "exevo tempo mas san",
-            "price": 0,
+            "formula": "exori dir san",
+            "level": 70,
             "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "level": 0
-        },
-        "name": "Divine Grenade",
-        "spellId": "divinegrenade"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/divinehealing.png",
+        "spellId": "divinecaldera",
+        "name": "Divine Caldera",
+        "imageUrl": "https://static.tibia.com/images/library/divinecaldera.png",
         "spellInformation": {
-            "price": 3000,
+            "formula": "exevo mas san",
+            "level": 50,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "divinedazzle",
+        "name": "Divine Dazzle",
+        "imageUrl": "https://static.tibia.com/images/library/divinedazzle.png",
+        "spellInformation": {
+            "formula": "exana amp res",
+            "level": 250,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "divinedefiance",
+        "name": "Divine Defiance",
+        "imageUrl": "https://static.tibia.com/images/library/divinedefiance.png",
+        "spellInformation": {
+            "formula": "utori hur",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "divineempowerment",
+        "name": "Divine Empowerment",
+        "imageUrl": "https://static.tibia.com/images/library/divineempowerment.png",
+        "spellInformation": {
+            "formula": "utevo grav san",
+            "level": 300,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "divinegrenade",
+        "name": "Divine Grenade",
+        "imageUrl": "https://static.tibia.com/images/library/divinegrenade.png",
+        "spellInformation": {
+            "formula": "exevo tempo mas san",
+            "level": 300,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "divinehealing",
+        "name": "Divine Healing",
+        "imageUrl": "https://static.tibia.com/images/library/divinehealing.png",
+        "spellInformation": {
             "formula": "exura san",
+            "level": 35,
             "premiumOnly": false,
             "vocation": [
                 "Paladin"
-            ],
-            "level": 35
-        },
-        "spellId": "divinehealing",
-        "name": "Divine Healing"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/divinemissile.png",
         "spellId": "divinemissile",
         "name": "Divine Missile",
+        "imageUrl": "https://static.tibia.com/images/library/divinemissile.png",
         "spellInformation": {
             "formula": "exori san",
             "level": 40,
-            "price": 1800,
             "premiumOnly": true,
             "vocation": [
                 "Paladin"
@@ -665,305 +679,276 @@
     },
     {
         "spellId": "doublejab",
+        "name": "Double Jab",
+        "imageUrl": "https://static.tibia.com/images/library/doublejab.png",
         "spellInformation": {
+            "formula": "exori pug",
             "level": 14,
+            "premiumOnly": false,
             "vocation": [
                 "Monk"
-            ],
-            "price": 1000,
-            "formula": "exori pug",
-            "premiumOnly": false
-        },
-        "name": "Double Jab",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/doublejab.png"
+            ]
+        }
     },
     {
         "spellId": "electrify",
+        "name": "Electrify",
+        "imageUrl": "https://static.tibia.com/images/library/electrify.png",
         "spellInformation": {
             "formula": "utori vis",
-            "vocation": [
-                "Sorcerer"
-            ],
             "level": 34,
-            "price": 2500,
-            "premiumOnly": true
-        },
-        "name": "Electrify",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/electrify.png"
-    },
-    {
-        "spellInformation": {
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 4000,
-            "level": 32,
-            "formula": "utori mas sio",
-            "premiumOnly": true
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/enchantparty.png",
-        "name": "Enchant Party",
-        "spellId": "enchantparty"
+            ]
+        }
     },
     {
+        "spellId": "elementalsynthesis",
+        "name": "Elemental Synthesis",
+        "imageUrl": "https://static.tibia.com/images/library/elementalsynthesis.png",
         "spellInformation": {
+            "formula": "utito dru",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "enchantparty",
+        "name": "Enchant Party",
+        "imageUrl": "https://static.tibia.com/images/library/enchantparty.png",
+        "spellInformation": {
+            "formula": "utori mas sio",
+            "level": 32,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "enchantspear",
+        "name": "Enchant Spear",
+        "imageUrl": "https://static.tibia.com/images/library/enchantspear.png",
+        "spellInformation": {
+            "formula": "exeta con",
             "level": 45,
             "premiumOnly": true,
-            "price": 2000,
-            "formula": "exeta con",
             "vocation": [
                 "Paladin"
             ]
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/enchantspear.png",
-        "name": "Enchant Spear",
-        "spellId": "enchantspear"
+        }
     },
     {
+        "spellId": "energybeam",
         "name": "Energy Beam",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/energybeam.png",
+        "imageUrl": "https://static.tibia.com/images/library/energybeam.png",
         "spellInformation": {
-            "price": 1000,
+            "formula": "exevo vis lux",
             "level": 23,
+            "premiumOnly": false,
             "vocation": [
                 "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "formula": "exevo vis lux"
-        },
-        "spellId": "energybeam"
+            ]
+        }
     },
     {
-        "spellInformation": {
-            "vocation": [
-                "Monk",
-                "Sorcerer"
-            ],
-            "premiumOnly": true,
-            "price": 2300,
-            "level": 37,
-            "formula": "adevo mas vis"
-        },
         "spellId": "energybombrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/energybombrune.png",
-        "name": "Energy Bomb Rune"
+        "name": "Energy Bomb Rune",
+        "imageUrl": "https://static.tibia.com/images/library/energybombrune.png",
+        "spellInformation": {
+            "formula": "adevo mas vis",
+            "level": 37,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
     },
     {
         "spellId": "energyfieldrune",
         "name": "Energy Field Rune",
+        "imageUrl": "https://static.tibia.com/images/library/energyfieldrune.png",
         "spellInformation": {
-            "vocation": [
-                "Druid",
-                "Monk",
-                "Sorcerer"
-            ],
             "formula": "adevo grav vis",
-            "premiumOnly": false,
             "level": 18,
-            "price": 700
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/energyfieldrune.png"
-    },
-    {
-        "spellInformation": {
-            "level": 12,
-            "price": 800,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "formula": "exori vis"
-        },
-        "spellId": "energystrike",
-        "name": "Energy Strike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/energystrike.png"
-    },
-    {
-        "spellId": "energywallrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/energywallrune.png",
-        "name": "Energy Wall Rune",
-        "spellInformation": {
-            "vocation": [
-                "Druid",
-                "Monk",
-                "Sorcerer"
-            ],
-            "price": 2500,
-            "level": 41,
-            "premiumOnly": false,
-            "formula": "adevo mas grav vis"
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/energywave.png",
+        "spellId": "energystrike",
+        "name": "Energy Strike",
+        "imageUrl": "https://static.tibia.com/images/library/energystrike.png",
+        "spellInformation": {
+            "formula": "exori vis",
+            "level": 12,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid",
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "energywallrune",
+        "name": "Energy Wall Rune",
+        "imageUrl": "https://static.tibia.com/images/library/energywallrune.png",
+        "spellInformation": {
+            "formula": "adevo mas grav vis",
+            "level": 41,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid",
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "energywave",
+        "name": "Energy Wave",
+        "imageUrl": "https://static.tibia.com/images/library/energywave.png",
         "spellInformation": {
             "formula": "exevo vis hur",
             "level": 38,
+            "premiumOnly": false,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 2500,
-            "premiumOnly": false
-        },
-        "spellId": "energywave",
-        "name": "Energy Wave"
+            ]
+        }
     },
     {
-        "name": "Enlighten Party",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/enlightenparty.png",
         "spellId": "enlightenparty",
+        "name": "Enlighten Party",
+        "imageUrl": "https://static.tibia.com/images/library/enlightenparty.png",
         "spellInformation": {
+            "formula": "utevo mas sio",
             "level": 32,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "formula": "utevo mas sio",
-            "price": 4000,
-            "premiumOnly": true
+            ]
         }
     },
     {
         "spellId": "envenom",
+        "name": "Envenom",
+        "imageUrl": "https://static.tibia.com/images/library/envenom.png",
         "spellInformation": {
-            "price": 6000,
             "formula": "utori pox",
-            "premiumOnly": true,
-            "vocation": [
-                "Druid"
-            ],
-            "level": 50
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/envenom.png",
-        "name": "Envenom"
-    },
-    {
-        "spellId": "eternalwinter",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/eternalwinter.png",
-        "spellInformation": {
-            "level": 60,
-            "formula": "exevo gran mas frigo",
-            "price": 8000,
+            "level": 50,
             "premiumOnly": true,
             "vocation": [
                 "Druid"
             ]
-        },
-        "name": "Eternal Winter"
+        }
     },
     {
-        "name": "Ethereal Spear",
+        "spellId": "eternalwinter",
+        "name": "Eternal Winter",
+        "imageUrl": "https://static.tibia.com/images/library/eternalwinter.png",
         "spellInformation": {
-            "price": 1100,
+            "formula": "exevo gran mas frigo",
+            "level": 60,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "etherealbarrage",
+        "name": "Ethereal Barrage",
+        "imageUrl": "https://static.tibia.com/images/library/etherealbarrage.png",
+        "spellInformation": {
+            "formula": "exori dir moe",
+            "level": 60,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "etherealspear",
+        "name": "Ethereal Spear",
+        "imageUrl": "https://static.tibia.com/images/library/etherealspear.png",
+        "spellInformation": {
             "formula": "exori con",
             "level": 23,
             "premiumOnly": false,
             "vocation": [
                 "Paladin"
             ]
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/etherealspear.png",
-        "spellId": "etherealspear"
+        }
     },
     {
         "spellId": "executionersthrow",
+        "name": "Executioner's Throw",
+        "imageUrl": "https://static.tibia.com/images/library/executionersthrow.png",
         "spellInformation": {
+            "formula": "exori amp kor",
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "formula": "exori amp kor",
-            "premiumOnly": true,
-            "price": 0,
-            "level": 0
-        },
-        "name": "Executioner's Throw",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/executionersthrow.png"
+            ]
+        }
     },
     {
         "spellId": "explosionrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/explosionrune.png",
+        "name": "Explosion Rune",
+        "imageUrl": "https://static.tibia.com/images/library/explosionrune.png",
         "spellInformation": {
-            "premiumOnly": false,
+            "formula": "adevo mas hur",
             "level": 31,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
-            ],
-            "formula": "adevo mas hur",
-            "price": 1800
-        },
-        "name": "Explosion Rune"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/exposeweakness.png",
-        "name": "Expose Weakness",
-        "spellInformation": {
-            "vocation": [
-                "Sorcerer"
-            ],
-            "formula": "exori moe",
-            "price": 400000,
-            "premiumOnly": true,
-            "level": 275
-        },
-        "spellId": "exposeweakness"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/fairwoundcleansing.png",
         "spellId": "fairwoundcleansing",
         "name": "Fair Wound Cleansing",
+        "imageUrl": "https://static.tibia.com/images/library/fairwoundcleansing.png",
         "spellInformation": {
-            "price": 500000,
+            "formula": "exura med ico",
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "premiumOnly": true,
-            "formula": "exura med ico",
-            "level": 300
+            ]
         }
     },
     {
         "spellId": "fierceberserk",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/fierceberserk.png",
         "name": "Fierce Berserk",
+        "imageUrl": "https://static.tibia.com/images/library/fierceberserk.png",
         "spellInformation": {
-            "price": 7500,
+            "formula": "exori gran",
+            "level": 90,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "premiumOnly": true,
-            "formula": "exori gran",
-            "level": 90
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/findfiend.png",
         "spellId": "findfiend",
         "name": "Find Fiend",
+        "imageUrl": "https://static.tibia.com/images/library/findfiend.png",
         "spellInformation": {
             "formula": "exiva moe res",
-            "vocation": [
-                "Druid",
-                "Knight",
-                "Monk",
-                "Paladin",
-                "Sorcerer"
-            ],
             "level": 25,
-            "price": 1000,
-            "premiumOnly": false
-        }
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/findperson.png",
-        "spellId": "findperson",
-        "name": "Find Person",
-        "spellInformation": {
-            "price": 80,
-            "formula": "exiva 'name'",
             "premiumOnly": false,
-            "level": 8,
             "vocation": [
                 "Druid",
                 "Knight",
@@ -974,120 +959,125 @@
         }
     },
     {
-        "name": "Fire Bomb Rune",
+        "spellId": "findperson",
+        "name": "Find Person",
+        "imageUrl": "https://static.tibia.com/images/library/findperson.png",
         "spellInformation": {
-            "level": 27,
-            "price": 1500,
+            "formula": "exiva \"name\"",
+            "level": 8,
             "premiumOnly": false,
             "vocation": [
                 "Druid",
+                "Knight",
                 "Monk",
+                "Paladin",
                 "Sorcerer"
-            ],
-            "formula": "adevo mas flam"
-        },
-        "spellId": "firebombrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/firebombrune.png"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/firefieldrune.png",
+        "spellId": "firebombrune",
+        "name": "Fire Bomb Rune",
+        "imageUrl": "https://static.tibia.com/images/library/firebombrune.png",
+        "spellInformation": {
+            "formula": "adevo mas flam",
+            "level": 27,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid",
+                "Sorcerer"
+            ]
+        }
+    },
+    {
         "spellId": "firefieldrune",
         "name": "Fire Field Rune",
+        "imageUrl": "https://static.tibia.com/images/library/firefieldrune.png",
         "spellInformation": {
-            "price": 500,
-            "level": 15,
-            "vocation": [
-                "Druid",
-                "Monk",
-                "Sorcerer"
-            ],
             "formula": "adevo grav flam",
-            "premiumOnly": false
-        }
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/firewallrune.png",
-        "name": "Fire Wall Rune",
-        "spellId": "firewallrune",
-        "spellInformation": {
+            "level": 15,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
-            ],
-            "price": 2000,
-            "formula": "adevo mas grav flam",
-            "premiumOnly": false,
-            "level": 33
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/firewave.png",
-        "name": "Fire Wave",
+        "spellId": "firewallrune",
+        "name": "Fire Wall Rune",
+        "imageUrl": "https://static.tibia.com/images/library/firewallrune.png",
         "spellInformation": {
+            "formula": "adevo mas grav flam",
+            "level": 33,
             "premiumOnly": false,
-            "price": 850,
             "vocation": [
+                "Druid",
                 "Sorcerer"
-            ],
-            "level": 18,
-            "formula": "exevo flam hur"
-        },
-        "spellId": "firewave"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/fireballrune.png",
-        "name": "Fireball Rune",
+        "spellId": "firewave",
+        "name": "Fire Wave",
+        "imageUrl": "https://static.tibia.com/images/library/firewave.png",
         "spellInformation": {
+            "formula": "exevo flam hur",
+            "level": 18,
+            "premiumOnly": false,
             "vocation": [
-                "Monk",
                 "Sorcerer"
-            ],
-            "price": 1600,
+            ]
+        }
+    },
+    {
+        "spellId": "fireballrune",
+        "name": "Fireball Rune",
+        "imageUrl": "https://static.tibia.com/images/library/fireballrune.png",
+        "spellInformation": {
+            "formula": "adori flam",
             "level": 27,
             "premiumOnly": true,
-            "formula": "adori flam"
-        },
-        "spellId": "fireballrune"
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
     },
     {
+        "spellId": "flamestrike",
+        "name": "Flame Strike",
+        "imageUrl": "https://static.tibia.com/images/library/flamestrike.png",
         "spellInformation": {
             "formula": "exori flam",
+            "level": 8,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "level": 14,
-            "price": 800
-        },
-        "name": "Flame Strike",
-        "spellId": "flamestrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/flamestrike.png"
+            ]
+        }
     },
     {
+        "spellId": "flurryofblows",
+        "name": "Flurry of Blows",
+        "imageUrl": "https://static.tibia.com/images/library/flurryofblows.png",
         "spellInformation": {
+            "formula": "exori mas pug",
+            "level": 35,
             "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "level": 35,
-            "formula": "exori mas pug",
-            "price": 1500
-        },
-        "spellId": "flurryofblows",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/flurryofblows.png",
-        "name": "Flurry of Blows"
+            ]
+        }
     },
     {
-        "name": "Focus Harmony",
         "spellId": "focusharmony",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/focusharmony.png",
+        "name": "Focus Harmony",
+        "imageUrl": "https://static.tibia.com/images/library/focusharmony.png",
         "spellInformation": {
-            "price": 0,
-            "premiumOnly": true,
-            "level": 275,
             "formula": "utevo nia",
+            "level": 275,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
             ]
@@ -1095,557 +1085,556 @@
     },
     {
         "spellId": "focusserenity",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/focusserenity.png",
         "name": "Focus Serenity",
+        "imageUrl": "https://static.tibia.com/images/library/focusserenity.png",
         "spellInformation": {
             "formula": "utamo tio",
+            "level": 150,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "level": 150,
-            "price": 125000,
-            "premiumOnly": true
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/food.png",
         "spellId": "food",
         "name": "Food",
+        "imageUrl": "https://static.tibia.com/images/library/food.png",
         "spellInformation": {
             "formula": "exevo pan",
-            "premiumOnly": false,
             "level": 14,
-            "price": 300,
+            "premiumOnly": false,
             "vocation": [
                 "Druid"
             ]
         }
     },
     {
-        "name": "Forceful Uppercut",
         "spellId": "forcefuluppercut",
+        "name": "Forceful Uppercut",
+        "imageUrl": "https://static.tibia.com/images/library/forcefuluppercut.png",
         "spellInformation": {
-            "price": 0,
+            "formula": "exori gran pug",
             "level": 110,
             "premiumOnly": true,
-            "formula": "exori gran pug",
             "vocation": [
                 "Monk"
             ]
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/forcefuluppercut.png"
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/frontsweep.png",
-        "name": "Front Sweep",
+        "spellId": "forkedglacier",
+        "name": "Forked Glacier",
+        "imageUrl": "https://static.tibia.com/images/library/forkedglacier.png",
+        "spellInformation": {
+            "formula": "exevo fur frigo",
+            "level": 90,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "forkedthorns",
+        "name": "Forked Thorns",
+        "imageUrl": "https://static.tibia.com/images/library/forkedthorns.png",
+        "spellInformation": {
+            "formula": "exevo fur tera",
+            "level": 80,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
         "spellId": "frontsweep",
+        "name": "Front Sweep",
+        "imageUrl": "https://static.tibia.com/images/library/frontsweep.png",
         "spellInformation": {
             "formula": "exori min",
-            "price": 4000,
-            "premiumOnly": true,
             "level": 70,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
             ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greatdeathbeam.png",
+        "spellId": "greatdeathbeam",
+        "name": "Great Death Beam",
+        "imageUrl": "https://static.tibia.com/images/library/greatdeathbeam.png",
         "spellInformation": {
-            "level": 0,
+            "formula": "exevo max mort",
+            "level": 66,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "formula": "exevo max mort",
-            "price": 0,
-            "premiumOnly": true
-        },
-        "spellId": "greatdeathbeam",
-        "name": "Great Death Beam"
+            ]
+        }
     },
     {
         "spellId": "greatenergybeam",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greatenergybeam.png",
+        "name": "Great Energy Beam",
+        "imageUrl": "https://static.tibia.com/images/library/greatenergybeam.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "exevo gran vis lux",
             "level": 29,
+            "premiumOnly": false,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 1800
-        },
-        "name": "Great Energy Beam"
+            ]
+        }
     },
     {
-        "spellInformation": {
-            "vocation": [
-                "Sorcerer"
-            ],
-            "price": 25000,
-            "formula": "exevo gran flam hur",
-            "premiumOnly": true,
-            "level": 38
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greatfirewave.png",
         "spellId": "greatfirewave",
-        "name": "Great Fire Wave"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greatfireballrune.png",
-        "spellId": "greatfireballrune",
+        "name": "Great Fire Wave",
+        "imageUrl": "https://static.tibia.com/images/library/greatfirewave.png",
         "spellInformation": {
-            "level": 30,
-            "formula": "adori mas flam",
+            "formula": "exevo gran flam hur",
+            "level": 38,
+            "premiumOnly": true,
             "vocation": [
-                "Monk",
                 "Sorcerer"
-            ],
-            "price": 1200,
-            "premiumOnly": false
-        },
-        "name": "Great Fireball Rune"
+            ]
+        }
     },
     {
+        "spellId": "greatfireballrune",
+        "name": "Great Fireball Rune",
+        "imageUrl": "https://static.tibia.com/images/library/greatfireballrune.png",
+        "spellInformation": {
+            "formula": "adori mas flam",
+            "level": 30,
+            "premiumOnly": false,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "greatlight",
         "name": "Great Light",
+        "imageUrl": "https://static.tibia.com/images/library/greatlight.png",
         "spellInformation": {
             "formula": "utevo gran lux",
             "level": 13,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Knight",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "price": 500
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greatlight.png",
-        "spellId": "greatlight"
+            ]
+        }
     },
     {
         "spellId": "greaterflurryofblows",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greaterflurryofblows.png",
+        "name": "Greater Flurry of Blows",
+        "imageUrl": "https://static.tibia.com/images/library/greaterflurryofblows.png",
         "spellInformation": {
+            "formula": "exori gran mas pug",
             "level": 90,
             "premiumOnly": true,
-            "formula": "exori gran mas pug",
             "vocation": [
                 "Monk"
-            ],
-            "price": 11000
-        },
-        "name": "Greater Flurry of Blows"
-    },
-    {
-        "name": "Greater Tiger Clash",
-        "spellInformation": {
-            "premiumOnly": true,
-            "level": 18,
-            "formula": "exori nia",
-            "vocation": [
-                "Monk"
-            ],
-            "price": 6000
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/greatertigerclash.png",
-        "spellId": "greatertigerclash"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/groundshaker.png",
-        "spellId": "groundshaker",
-        "name": "Groundshaker",
-        "spellInformation": {
-            "level": 33,
-            "price": 1500,
-            "premiumOnly": true,
-            "vocation": [
-                "Knight"
-            ],
-            "formula": "exori mas"
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/haste.png",
-        "spellId": "haste",
+        "spellId": "greatertigerclash",
+        "name": "Greater Tiger Clash",
+        "imageUrl": "https://static.tibia.com/images/library/greatertigerclash.png",
         "spellInformation": {
-            "price": 600,
+            "formula": "exori nia",
+            "level": 18,
+            "premiumOnly": true,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "groundshaker",
+        "name": "Groundshaker",
+        "imageUrl": "https://static.tibia.com/images/library/groundshaker.png",
+        "spellInformation": {
+            "formula": "exori mas",
+            "level": 33,
+            "premiumOnly": true,
+            "vocation": [
+                "Knight"
+            ]
+        }
+    },
+    {
+        "spellId": "haste",
+        "name": "Haste",
+        "imageUrl": "https://static.tibia.com/images/library/haste.png",
+        "spellInformation": {
+            "formula": "utani hur",
+            "level": 14,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Knight",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "premiumOnly": false,
-            "level": 14,
-            "formula": "utani hur"
-        },
-        "name": "Haste"
-    },
-    {
-        "spellInformation": {
-            "price": 800,
-            "vocation": [
-                "Druid"
-            ],
-            "level": 18,
-            "formula": "exura sio 'name'",
-            "premiumOnly": true
-        },
-        "name": "Heal Friend",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/healfriend.png",
-        "spellId": "healfriend"
-    },
-    {
-        "name": "Heal Party",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/healparty.png",
-        "spellId": "healparty",
-        "spellInformation": {
-            "formula": "utura mas sio",
-            "premiumOnly": true,
-            "vocation": [
-                "Druid"
-            ],
-            "level": 32,
-            "price": 4000
+            ]
         }
     },
     {
-        "name": "Heavy Magic Missile Rune",
+        "spellId": "healfriend",
+        "name": "Heal Friend",
+        "imageUrl": "https://static.tibia.com/images/library/healfriend.png",
         "spellInformation": {
+            "formula": "exura sio \"name\"",
+            "level": 18,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "healparty",
+        "name": "Heal Party",
+        "imageUrl": "https://static.tibia.com/images/library/healparty.png",
+        "spellInformation": {
+            "formula": "utura mas sio",
+            "level": 32,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "heavymagicmissilerune",
+        "name": "Heavy Magic Missile Rune",
+        "imageUrl": "https://static.tibia.com/images/library/heavymagicmissilerune.png",
+        "spellInformation": {
+            "formula": "adori vis",
+            "level": 25,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
-            ],
-            "price": 1500,
-            "premiumOnly": false,
-            "formula": "adori vis",
-            "level": 25
-        },
-        "spellId": "heavymagicmissilerune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/heavymagicmissilerune.png"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/hellscore.png",
+        "spellId": "hellscore",
+        "name": "Hell's Core",
+        "imageUrl": "https://static.tibia.com/images/library/hellscore.png",
         "spellInformation": {
+            "formula": "exevo gran mas flam",
             "level": 60,
             "premiumOnly": true,
-            "formula": "exevo gran mas flam",
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 8000
-        },
-        "spellId": "hellscore",
-        "name": "Hell's Core"
+            ]
+        }
     },
     {
-        "name": "Holy Flash",
         "spellId": "holyflash",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/holyflash.png",
+        "name": "Holy Flash",
+        "imageUrl": "https://static.tibia.com/images/library/holyflash.png",
         "spellInformation": {
             "formula": "utori san",
             "level": 70,
             "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "price": 7500
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/holymissilerune.png",
+        "spellId": "holymissilerune",
         "name": "Holy Missile Rune",
+        "imageUrl": "https://static.tibia.com/images/library/holymissilerune.png",
         "spellInformation": {
-            "level": 27,
             "formula": "adori san",
-            "price": 1600,
+            "level": 27,
+            "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "premiumOnly": true
-        },
-        "spellId": "holymissilerune"
+            ]
+        }
     },
     {
-        "spellInformation": {
-            "premiumOnly": true,
-            "formula": "exevo ulus frigo",
-            "vocation": [
-                "Druid"
-            ],
-            "price": 0,
-            "level": 0
-        },
         "spellId": "iceburst",
         "name": "Ice Burst",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/iceburst.png"
+        "imageUrl": "https://static.tibia.com/images/library/iceburst.png",
+        "spellInformation": {
+            "formula": "exevo ulus frigo",
+            "level": 300,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
         "spellId": "icestrike",
         "name": "Ice Strike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/icestrike.png",
+        "imageUrl": "https://static.tibia.com/images/library/icestrike.png",
         "spellInformation": {
-            "level": 15,
             "formula": "exori frigo",
+            "level": 8,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "price": 800,
-            "premiumOnly": false
+            ]
         }
     },
     {
+        "spellId": "icewave",
         "name": "Ice Wave",
+        "imageUrl": "https://static.tibia.com/images/library/icewave.png",
         "spellInformation": {
             "formula": "exevo frigo hur",
+            "level": 18,
             "premiumOnly": false,
             "vocation": [
                 "Druid"
-            ],
-            "price": 850,
-            "level": 18
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/icewave.png",
-        "spellId": "icewave"
+            ]
+        }
     },
     {
-        "spellInformation": {
-            "price": 1700,
-            "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "premiumOnly": true,
-            "formula": "adori frigo",
-            "level": 28
-        },
         "spellId": "iciclerune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/iciclerune.png",
-        "name": "Icicle Rune"
+        "name": "Icicle Rune",
+        "imageUrl": "https://static.tibia.com/images/library/iciclerune.png",
+        "spellInformation": {
+            "formula": "adori frigo",
+            "level": 28,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ignite.png",
-        "name": "Ignite",
         "spellId": "ignite",
+        "name": "Ignite",
+        "imageUrl": "https://static.tibia.com/images/library/ignite.png",
         "spellInformation": {
-            "premiumOnly": true,
             "formula": "utori flam",
             "level": 26,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 1500
+            ]
         }
     },
     {
         "spellId": "inflictwound",
+        "name": "Inflict Wound",
+        "imageUrl": "https://static.tibia.com/images/library/inflictwound.png",
         "spellInformation": {
-            "premiumOnly": true,
-            "level": 40,
-            "price": 2500,
             "formula": "utori kor",
+            "level": 40,
+            "premiumOnly": true,
             "vocation": [
                 "Knight",
                 "Monk"
             ]
-        },
-        "name": "Inflict Wound",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/inflictwound.png"
+        }
     },
     {
+        "spellId": "intensehealing",
         "name": "Intense Healing",
+        "imageUrl": "https://static.tibia.com/images/library/intensehealing.png",
         "spellInformation": {
+            "formula": "exura gran",
+            "level": 20,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "price": 350,
-            "formula": "exura gran",
-            "level": 20,
-            "premiumOnly": false
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/intensehealing.png",
-        "spellId": "intensehealing"
+            ]
+        }
     },
     {
+        "spellId": "intensehealingrune",
         "name": "Intense Healing Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/intensehealingrune.png",
+        "imageUrl": "https://static.tibia.com/images/library/intensehealingrune.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "adura gran",
+            "level": 15,
+            "premiumOnly": false,
             "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "price": 600,
-            "level": 15
-        },
-        "spellId": "intensehealingrune"
+                "Druid"
+            ]
+        }
     },
     {
+        "spellId": "intenserecovery",
+        "name": "Intense Recovery",
+        "imageUrl": "https://static.tibia.com/images/library/intenserecovery.png",
         "spellInformation": {
             "formula": "utura gran",
-            "price": 10000,
             "level": 100,
             "premiumOnly": true,
             "vocation": [
                 "Knight",
                 "Paladin"
             ]
-        },
-        "spellId": "intenserecovery",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/intenserecovery.png",
-        "name": "Intense Recovery"
+        }
     },
     {
-        "spellInformation": {
-            "formula": "exura gran ico",
-            "price": 6000,
-            "vocation": [
-                "Knight"
-            ],
-            "premiumOnly": true,
-            "level": 80
-        },
         "spellId": "intensewoundcleansing",
         "name": "Intense Wound Cleansing",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/intensewoundcleansing.png"
+        "imageUrl": "https://static.tibia.com/images/library/intensewoundcleansing.png",
+        "spellInformation": {
+            "formula": "exura gran ico",
+            "level": 80,
+            "premiumOnly": true,
+            "vocation": [
+                "Knight"
+            ]
+        }
     },
     {
+        "spellId": "invisible",
         "name": "Invisible",
+        "imageUrl": "https://static.tibia.com/images/library/invisible.png",
         "spellInformation": {
-            "price": 2000,
             "formula": "utana vid",
+            "level": 35,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "level": 35,
-            "premiumOnly": false
-        },
-        "spellId": "invisible",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/invisible.png"
+            ]
+        }
     },
     {
         "spellId": "lesseretherealspear",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/lesseretherealspear.png",
+        "name": "Lesser Ethereal Spear",
+        "imageUrl": "https://static.tibia.com/images/library/lesseretherealspear.png",
         "spellInformation": {
-            "level": 0,
-            "premiumOnly": false,
             "formula": "exori infir con",
+            "level": 1,
+            "premiumOnly": false,
             "vocation": [
                 "Paladin"
-            ],
-            "price": 0
-        },
-        "name": "Lesser Ethereal Spear"
+            ]
+        }
     },
     {
-        "spellInformation": {
-            "formula": "exori infir min",
-            "price": 0,
-            "level": 0,
-            "vocation": [
-                "Knight"
-            ],
-            "premiumOnly": false
-        },
         "spellId": "lesserfrontsweep",
         "name": "Lesser Front Sweep",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/lesserfrontsweep.png"
+        "imageUrl": "https://static.tibia.com/images/library/lesserfrontsweep.png",
+        "spellInformation": {
+            "formula": "exori infir min",
+            "level": 1,
+            "premiumOnly": false,
+            "vocation": [
+                "Knight"
+            ]
+        }
     },
     {
+        "spellId": "lessermysticrepulse",
+        "name": "Lesser Mystic Repulse",
+        "imageUrl": "https://static.tibia.com/images/library/lessermysticrepulse.png",
         "spellInformation": {
+            "formula": "exori infir amp pug",
+            "level": 6,
             "premiumOnly": false,
-            "formula": "exani hur 'up|down'",
             "vocation": [
-                "Druid",
-                "Knight",
-                "Monk",
-                "Paladin",
-                "Sorcerer"
-            ],
-            "level": 12,
-            "price": 500
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/levitate.png",
+                "Monk"
+            ]
+        }
+    },
+    {
         "spellId": "levitate",
-        "name": "Levitate"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/light.png",
+        "name": "Levitate",
+        "imageUrl": "https://static.tibia.com/images/library/levitate.png",
         "spellInformation": {
+            "formula": "exani hur \"up|down\"",
+            "level": 12,
             "premiumOnly": false,
-            "formula": "utevo lux",
             "vocation": [
                 "Druid",
                 "Knight",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "price": 0,
-            "level": 8
-        },
+            ]
+        }
+    },
+    {
         "spellId": "light",
-        "name": "Light"
+        "name": "Light",
+        "imageUrl": "https://static.tibia.com/images/library/light.png",
+        "spellInformation": {
+            "formula": "utevo lux",
+            "level": 8,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid",
+                "Knight",
+                "Monk",
+                "Paladin",
+                "Sorcerer"
+            ]
+        }
     },
     {
         "spellId": "lighthealing",
         "name": "Light Healing",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/lighthealing.png",
+        "imageUrl": "https://static.tibia.com/images/library/lighthealing.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "exura",
             "level": 8,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "price": 0
+            ]
         }
     },
     {
+        "spellId": "lightmagicmissilerune",
+        "name": "Light Magic Missile Rune",
+        "imageUrl": "https://static.tibia.com/images/library/lightmagicmissilerune.png",
         "spellInformation": {
-            "price": 500,
-            "level": 15,
             "formula": "adori min vis",
+            "level": 15,
             "premiumOnly": false,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
             ]
-        },
-        "name": "Light Magic Missile Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/lightmagicmissilerune.png",
-        "spellId": "lightmagicmissilerune"
+        }
     },
     {
+        "spellId": "lightning",
         "name": "Lightning",
+        "imageUrl": "https://static.tibia.com/images/library/lightning.png",
         "spellInformation": {
-            "price": 5000,
-            "level": 55,
             "formula": "exori amp vis",
+            "level": 55,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "premiumOnly": true
-        },
-        "spellId": "lightning",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/lightning.png"
+            ]
+        }
     },
     {
+        "spellId": "magicpatch",
         "name": "Magic Patch",
+        "imageUrl": "https://static.tibia.com/images/library/magicpatch.png",
         "spellInformation": {
             "formula": "exura infir",
             "level": 1,
@@ -1655,20 +1644,16 @@
                 "Monk",
                 "Paladin",
                 "Sorcerer"
-            ],
-            "price": 0
-        },
-        "spellId": "magicpatch",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/magicpatch.png"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/magicrope.png",
-        "name": "Magic Rope",
         "spellId": "magicrope",
+        "name": "Magic Rope",
+        "imageUrl": "https://static.tibia.com/images/library/magicrope.png",
         "spellInformation": {
             "formula": "exani tera",
             "level": 9,
-            "price": 200,
             "premiumOnly": false,
             "vocation": [
                 "Druid",
@@ -1680,720 +1665,778 @@
         }
     },
     {
+        "spellId": "magicshield",
         "name": "Magic Shield",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/magicshield.png",
+        "imageUrl": "https://static.tibia.com/images/library/magicshield.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "utamo vita",
+            "level": 14,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "price": 450,
-            "level": 14
-        },
-        "spellId": "magicshield"
-    },
-    {
-        "spellId": "magicwallrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/magicwallrune.png",
-        "spellInformation": {
-            "premiumOnly": true,
-            "formula": "adevo grav tera",
-            "level": 32,
-            "vocation": [
-                "Monk",
-                "Sorcerer"
-            ],
-            "price": 2100
-        },
-        "name": "Magic Wall Rune"
-    },
-    {
-        "spellInformation": {
-            "formula": "exura gran mas res",
-            "level": 36,
-            "vocation": [
-                "Druid"
-            ],
-            "price": 2200,
-            "premiumOnly": true
-        },
-        "name": "Mass Healing",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/masshealing.png",
-        "spellId": "masshealing"
-    },
-    {
-        "spellId": "massspiritmend",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/massspiritmend.png",
-        "spellInformation": {
-            "price": 20000,
-            "level": 150,
-            "formula": "exura mas nia",
-            "premiumOnly": true,
-            "vocation": [
-                "Monk"
             ]
-        },
-        "name": "Mass Spirit Mend"
-    },
-    {
-        "name": "Mentor Other",
-        "spellId": "mentorother",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/mentorother.png",
-        "spellInformation": {
-            "level": 150,
-            "vocation": [
-                "Monk"
-            ],
-            "formula": "uteta tio 'name'",
-            "premiumOnly": true,
-            "price": 175000
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/mudattack.png",
-        "name": "Mud Attack",
+        "spellId": "magicwallrune",
+        "name": "Magic Wall Rune",
+        "imageUrl": "https://static.tibia.com/images/library/magicwallrune.png",
         "spellInformation": {
+            "formula": "adevo grav tera",
+            "level": 32,
+            "premiumOnly": true,
             "vocation": [
-                "Druid"
-            ],
-            "premiumOnly": false,
-            "level": 1,
-            "price": 0,
-            "formula": "exori infir tera"
-        },
-        "spellId": "mudattack"
+                "Sorcerer"
+            ]
+        }
     },
     {
+        "spellId": "masshealing",
+        "name": "Mass Healing",
+        "imageUrl": "https://static.tibia.com/images/library/masshealing.png",
         "spellInformation": {
+            "formula": "exura gran mas res",
+            "level": 36,
             "premiumOnly": true,
-            "formula": "exori amp pug",
-            "level": 30,
-            "vocation": [
-                "Monk"
-            ],
-            "price": 0
-        },
-        "name": "Mystic Repulse",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/mysticrepulse.png",
-        "spellId": "mysticrepulse"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/naturesembrace.png",
-        "spellInformation": {
-            "price": 500000,
-            "formula": "exura gran sio 'name'",
-            "premiumOnly": true,
-            "level": 275,
             "vocation": [
                 "Druid"
             ]
-        },
+        }
+    },
+    {
+        "spellId": "massspiritmend",
+        "name": "Mass Spirit Mend",
+        "imageUrl": "https://static.tibia.com/images/library/massspiritmend.png",
+        "spellInformation": {
+            "formula": "exura mas nia",
+            "level": 150,
+            "premiumOnly": true,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "masterofdecay",
+        "name": "Master of Decay",
+        "imageUrl": "https://static.tibia.com/images/library/masterofdecay.png",
+        "spellInformation": {
+            "formula": "uteta mort",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "masterofflames",
+        "name": "Master of Flames",
+        "imageUrl": "https://static.tibia.com/images/library/masterofflames.png",
+        "spellInformation": {
+            "formula": "uteta flam",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "masterofthunder",
+        "name": "Master of Thunder",
+        "imageUrl": "https://static.tibia.com/images/library/masterofthunder.png",
+        "spellInformation": {
+            "formula": "uteta vis",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "mudattack",
+        "name": "Mud Attack",
+        "imageUrl": "https://static.tibia.com/images/library/mudattack.png",
+        "spellInformation": {
+            "formula": "exori infir tera",
+            "level": 1,
+            "premiumOnly": false,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "mysticrepulse",
+        "name": "Mystic Repulse",
+        "imageUrl": "https://static.tibia.com/images/library/mysticrepulse.png",
+        "spellInformation": {
+            "formula": "exori amp pug",
+            "level": 30,
+            "premiumOnly": true,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "naturesembrace",
         "name": "Nature's Embrace",
-        "spellId": "naturesembrace"
+        "imageUrl": "https://static.tibia.com/images/library/naturesembrace.png",
+        "spellInformation": {
+            "formula": "exura gran sio \"name\"",
+            "level": 275,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
         "spellId": "paralyserune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/paralyserune.png",
         "name": "Paralyse Rune",
+        "imageUrl": "https://static.tibia.com/images/library/paralyserune.png",
         "spellInformation": {
-            "premiumOnly": true,
             "formula": "adana ani",
+            "level": 54,
+            "premiumOnly": true,
             "vocation": [
                 "Druid"
-            ],
-            "price": 1900,
-            "level": 54
+            ]
         }
     },
     {
         "spellId": "physicalstrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/physicalstrike.png",
         "name": "Physical Strike",
+        "imageUrl": "https://static.tibia.com/images/library/physicalstrike.png",
         "spellInformation": {
-            "price": 800,
-            "vocation": [
-                "Druid"
-            ],
             "formula": "exori moe ico",
             "level": 16,
-            "premiumOnly": false
+            "premiumOnly": false,
+            "vocation": [
+                "Druid"
+            ]
         }
     },
     {
-        "spellInformation": {
-            "formula": "adevo mas pox",
-            "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "premiumOnly": true,
-            "price": 1000,
-            "level": 25
-        },
         "spellId": "poisonbombrune",
         "name": "Poison Bomb Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/poisonbombrune.png"
+        "imageUrl": "https://static.tibia.com/images/library/poisonbombrune.png",
+        "spellInformation": {
+            "formula": "adevo mas pox",
+            "level": 25,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
     },
     {
+        "spellId": "poisonfieldrune",
         "name": "Poison Field Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/poisonfieldrune.png",
+        "imageUrl": "https://static.tibia.com/images/library/poisonfieldrune.png",
         "spellInformation": {
-            "vocation": [
-                "Druid",
-                "Monk",
-                "Sorcerer"
-            ],
+            "formula": "adevo grav pox",
             "level": 14,
             "premiumOnly": false,
-            "price": 300,
-            "formula": "adevo grav pox"
-        },
-        "spellId": "poisonfieldrune"
+            "vocation": [
+                "Druid",
+                "Sorcerer"
+            ]
+        }
     },
     {
         "spellId": "poisonwallrune",
         "name": "Poison Wall Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/poisonwallrune.png",
+        "imageUrl": "https://static.tibia.com/images/library/poisonwallrune.png",
         "spellInformation": {
             "formula": "adevo mas grav pox",
-            "premiumOnly": false,
             "level": 29,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
-            ],
-            "price": 1600
+            ]
         }
     },
     {
+        "spellId": "protectparty",
+        "name": "Protect Party",
+        "imageUrl": "https://static.tibia.com/images/library/protectparty.png",
         "spellInformation": {
             "formula": "utamo mas sio",
+            "level": 32,
+            "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "price": 4000,
-            "level": 32,
-            "premiumOnly": true
-        },
-        "name": "Protect Party",
-        "spellId": "protectparty",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/protectparty.png"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/protector.png",
-        "spellId": "protector",
-        "name": "Protector",
-        "spellInformation": {
-            "vocation": [
-                "Knight"
-            ],
-            "price": 6000,
-            "premiumOnly": true,
-            "formula": "utamo tempo",
-            "level": 55
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/rageoftheskies.png",
+        "spellId": "protector",
+        "name": "Protector",
+        "imageUrl": "https://static.tibia.com/images/library/protector.png",
         "spellInformation": {
-            "level": 55,
-            "vocation": [
-                "Sorcerer"
-            ],
-            "price": 6000,
+            "formula": "utamo tempo",
+            "level": 20,
             "premiumOnly": true,
-            "formula": "exevo gran mas vis"
-        },
-        "name": "Rage of the Skies",
-        "spellId": "rageoftheskies"
+            "vocation": [
+                "Knight"
+            ]
+        }
     },
     {
-        "name": "Recovery",
+        "spellId": "rageoftheskies",
+        "name": "Rage of the Skies",
+        "imageUrl": "https://static.tibia.com/images/library/rageoftheskies.png",
         "spellInformation": {
+            "formula": "exevo gran mas vis",
+            "level": 55,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "recovery",
+        "name": "Recovery",
+        "imageUrl": "https://static.tibia.com/images/library/recovery.png",
+        "spellInformation": {
+            "formula": "utura",
             "level": 50,
+            "premiumOnly": true,
             "vocation": [
                 "Knight",
                 "Paladin"
-            ],
-            "price": 4000,
-            "formula": "utura",
-            "premiumOnly": true
-        },
-        "spellId": "recovery",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/recovery.png"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/restoration.png",
         "spellId": "restoration",
+        "name": "Restoration",
+        "imageUrl": "https://static.tibia.com/images/library/restoration.png",
         "spellInformation": {
-            "price": 500000,
-            "premiumOnly": true,
-            "level": 300,
             "formula": "exura max vita",
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Druid",
                 "Sorcerer"
             ]
-        },
-        "name": "Restoration"
+        }
     },
     {
         "spellId": "restorebalance",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/restorebalance.png",
         "name": "Restore Balance",
+        "imageUrl": "https://static.tibia.com/images/library/restorebalance.png",
         "spellInformation": {
-            "formula": "exura tio sio 'name'",
+            "formula": "exura tio sio \"name\"",
             "level": 18,
             "premiumOnly": true,
-            "price": 800,
             "vocation": [
                 "Monk"
             ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/salvation.png",
-        "name": "Salvation",
         "spellId": "salvation",
+        "name": "Salvation",
+        "imageUrl": "https://static.tibia.com/images/library/salvation.png",
         "spellInformation": {
+            "formula": "exura gran san",
+            "level": 60,
             "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "price": 8000,
-            "formula": "exura gran san",
-            "level": 60
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/sapstrength.png",
-        "spellId": "sapstrength",
-        "name": "Sap Strength",
-        "spellInformation": {
-            "level": 175,
-            "vocation": [
-                "Sorcerer"
-            ],
-            "formula": "exori kor",
-            "price": 200000,
-            "premiumOnly": true
-        }
-    },
-    {
+        "spellId": "scorch",
         "name": "Scorch",
+        "imageUrl": "https://static.tibia.com/images/library/scorch.png",
         "spellInformation": {
             "formula": "exevo infir flam hur",
             "level": 1,
-            "price": 0,
+            "premiumOnly": false,
             "vocation": [
                 "Sorcerer"
-            ],
-            "premiumOnly": false
-        },
-        "spellId": "scorch",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/scorch.png"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/sharpshooter.png",
-        "name": "Sharpshooter",
-        "spellId": "sharpshooter",
-        "spellInformation": {
-            "formula": "utito tempo san",
-            "price": 8000,
-            "vocation": [
-                "Paladin"
-            ],
-            "premiumOnly": true,
-            "level": 60
+            ]
         }
     },
     {
+        "spellId": "sharedconservation",
+        "name": "Shared Conservation",
+        "imageUrl": "https://static.tibia.com/images/library/sharedconservation.png",
         "spellInformation": {
-            "price": 1800,
+            "formula": "utura sio",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "sharpshooter",
+        "name": "Sharpshooter",
+        "imageUrl": "https://static.tibia.com/images/library/sharpshooter.png",
+        "spellInformation": {
+            "formula": "utori con",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "shieldbash",
+        "name": "Shield Bash",
+        "imageUrl": "https://static.tibia.com/images/library/shieldbash.png",
+        "spellInformation": {
+            "formula": "exori ico scu",
+            "level": 18,
+            "premiumOnly": true,
+            "vocation": [
+                "Knight"
+            ]
+        }
+    },
+    {
+        "spellId": "shieldslam",
+        "name": "Shield Slam",
+        "imageUrl": "https://static.tibia.com/images/library/shieldslam.png",
+        "spellInformation": {
+            "formula": "exori scu",
+            "level": 30,
+            "premiumOnly": true,
+            "vocation": [
+                "Knight"
+            ]
+        }
+    },
+    {
+        "spellId": "soulfirerune",
+        "name": "Soulfire Rune",
+        "imageUrl": "https://static.tibia.com/images/library/soulfirerune.png",
+        "spellInformation": {
             "formula": "adevo res flam",
+            "level": 27,
+            "premiumOnly": true,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
-            ],
-            "level": 27,
-            "premiumOnly": true
-        },
-        "name": "Soulfire Rune",
-        "spellId": "soulfirerune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/soulfirerune.png"
+            ]
+        }
     },
     {
         "spellId": "spiritmend",
+        "name": "Spirit Mend",
+        "imageUrl": "https://static.tibia.com/images/library/spiritmend.png",
         "spellInformation": {
+            "formula": "exura gran tio",
+            "level": 80,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "formula": "exura gran tio",
-            "price": 9000,
-            "level": 80,
-            "premiumOnly": true
-        },
-        "name": "Spirit Mend",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/spiritmend.png"
+            ]
+        }
     },
     {
-        "name": "Spiritual Outburst",
         "spellId": "spiritualoutburst",
+        "name": "Spiritual Outburst",
+        "imageUrl": "https://static.tibia.com/images/library/spiritualoutburst.png",
         "spellInformation": {
             "formula": "exori gran mas nia",
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "level": 0,
-            "price": 0,
-            "premiumOnly": true
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/spiritualoutburst.png"
+            ]
+        }
     },
     {
+        "spellId": "stalagmiterune",
+        "name": "Stalagmite Rune",
+        "imageUrl": "https://static.tibia.com/images/library/stalagmiterune.png",
         "spellInformation": {
+            "formula": "adori tera",
+            "level": 24,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
-                "Monk",
                 "Sorcerer"
-            ],
-            "price": 1400,
-            "formula": "adori tera",
-            "premiumOnly": false,
-            "level": 24
-        },
-        "spellId": "stalagmiterune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/stalagmiterune.png",
-        "name": "Stalagmite Rune"
+            ]
+        }
     },
     {
         "spellId": "stoneshowerrune",
         "name": "Stone Shower Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/stoneshowerrune.png",
+        "imageUrl": "https://static.tibia.com/images/library/stoneshowerrune.png",
         "spellInformation": {
-            "premiumOnly": true,
+            "formula": "adori mas tera",
             "level": 28,
+            "premiumOnly": true,
             "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "price": 1100,
-            "formula": "adori mas tera"
+                "Druid"
+            ]
         }
     },
     {
+        "spellId": "strongenergystrike",
         "name": "Strong Energy Strike",
+        "imageUrl": "https://static.tibia.com/images/library/strongenergystrike.png",
         "spellInformation": {
-            "premiumOnly": true,
-            "level": 80,
-            "price": 7500,
             "formula": "exori gran vis",
+            "level": 80,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
             ]
-        },
-        "spellId": "strongenergystrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/strongenergystrike.png"
+        }
     },
     {
         "spellId": "strongetherealspear",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/strongetherealspear.png",
         "name": "Strong Ethereal Spear",
+        "imageUrl": "https://static.tibia.com/images/library/strongetherealspear.png",
         "spellInformation": {
+            "formula": "exori gran con",
             "level": 90,
-            "price": 10000,
             "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "formula": "exori gran con"
+            ]
         }
     },
     {
         "spellId": "strongflamestrike",
         "name": "Strong Flame Strike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/strongflamestrike.png",
+        "imageUrl": "https://static.tibia.com/images/library/strongflamestrike.png",
         "spellInformation": {
+            "formula": "exori gran flam",
             "level": 70,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 6000,
-            "formula": "exori gran flam",
-            "premiumOnly": true
+            ]
         }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/stronghaste.png",
+        "spellId": "stronghaste",
+        "name": "Strong Haste",
+        "imageUrl": "https://static.tibia.com/images/library/stronghaste.png",
         "spellInformation": {
             "formula": "utani gran hur",
+            "level": 20,
+            "premiumOnly": true,
             "vocation": [
                 "Druid",
                 "Monk",
                 "Sorcerer"
-            ],
-            "price": 1300,
-            "level": 20,
-            "premiumOnly": true
-        },
-        "name": "Strong Haste",
-        "spellId": "stronghaste"
+            ]
+        }
     },
     {
+        "spellId": "strongicestrike",
+        "name": "Strong Ice Strike",
+        "imageUrl": "https://static.tibia.com/images/library/strongicestrike.png",
         "spellInformation": {
-            "price": 6000,
-            "premiumOnly": true,
             "formula": "exori gran frigo",
             "level": 80,
+            "premiumOnly": true,
             "vocation": [
                 "Druid"
             ]
-        },
-        "name": "Strong Ice Strike",
-        "spellId": "strongicestrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/strongicestrike.png"
+        }
     },
     {
-        "name": "Strong Ice Wave",
         "spellId": "strongicewave",
+        "name": "Strong Ice Wave",
+        "imageUrl": "https://static.tibia.com/images/library/strongicewave.png",
         "spellInformation": {
+            "formula": "exevo gran frigo hur",
             "level": 40,
             "premiumOnly": true,
-            "price": 7500,
             "vocation": [
                 "Druid"
-            ],
-            "formula": "exevo gran frigo hur"
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/strongicewave.png"
+            ]
+        }
     },
     {
+        "spellId": "strongterrastrike",
+        "name": "Strong Terra Strike",
+        "imageUrl": "https://static.tibia.com/images/library/strongterrastrike.png",
         "spellInformation": {
-            "vocation": [
-                "Druid"
-            ],
-            "premiumOnly": true,
             "formula": "exori gran tera",
             "level": 70,
-            "price": 6000
-        },
-        "spellId": "strongterrastrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/strongterrastrike.png",
-        "name": "Strong Terra Strike"
-    },
-    {
-        "name": "Sudden Death Rune",
-        "spellInformation": {
-            "level": 45,
+            "premiumOnly": true,
             "vocation": [
-                "Monk",
-                "Sorcerer"
-            ],
-            "formula": "adori gran mort",
-            "premiumOnly": false,
-            "price": 3000
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/suddendeathrune.png",
-        "spellId": "suddendeathrune"
+                "Druid"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/summoncreature.png",
-        "name": "Summon Creature",
+        "spellId": "suddendeathrune",
+        "name": "Sudden Death Rune",
+        "imageUrl": "https://static.tibia.com/images/library/suddendeathrune.png",
         "spellInformation": {
+            "formula": "adori gran mort",
+            "level": 45,
+            "premiumOnly": false,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "summoncreature",
+        "name": "Summon Creature",
+        "imageUrl": "https://static.tibia.com/images/library/summoncreature.png",
+        "spellInformation": {
+            "formula": "utevo res \"creature\"",
+            "level": 25,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "price": 2000,
-            "premiumOnly": false,
-            "level": 25,
-            "formula": "utevo res 'creature'"
-        },
-        "spellId": "summoncreature"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/summonmonkfamiliar.png",
+        "spellId": "summondruid",
+        "name": "Summon Druid Familiar",
+        "imageUrl": "https://static.tibia.com/images/library/summondruid.png",
+        "spellInformation": {
+            "formula": "utevo gran res dru",
+            "level": 200,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
+    },
+    {
+        "spellId": "summonknight",
+        "name": "Summon Knight Familiar",
+        "imageUrl": "https://static.tibia.com/images/library/summonknight.png",
+        "spellInformation": {
+            "formula": "utevo gran res eq",
+            "level": 200,
+            "premiumOnly": true,
+            "vocation": [
+                "Knight"
+            ]
+        }
+    },
+    {
+        "spellId": "summonmonkfamiliar",
         "name": "Summon Monk Familiar",
+        "imageUrl": "https://static.tibia.com/images/library/summonmonkfamiliar.png",
         "spellInformation": {
             "formula": "utevo gran res tio",
             "level": 200,
             "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "price": 50000
-        },
-        "spellId": "summonmonkfamiliar"
+            ]
+        }
+    },
+    {
+        "spellId": "summonpaladin",
+        "name": "Summon Paladin Familiar",
+        "imageUrl": "https://static.tibia.com/images/library/summonpaladin.png",
+        "spellInformation": {
+            "formula": "utevo gran res sac",
+            "level": 200,
+            "premiumOnly": true,
+            "vocation": [
+                "Paladin"
+            ]
+        }
+    },
+    {
+        "spellId": "summonsorcerer",
+        "name": "Summon Sorcerer Familiar",
+        "imageUrl": "https://static.tibia.com/images/library/summonsorcerer.png",
+        "spellInformation": {
+            "formula": "utevo gran res ven",
+            "level": 200,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
     },
     {
         "spellId": "sweepingtakedown",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/sweepingtakedown.png",
+        "name": "Sweeping Takedown",
+        "imageUrl": "https://static.tibia.com/images/library/sweepingtakedown.png",
         "spellInformation": {
-            "level": 60,
             "formula": "exori mas nia",
+            "level": 60,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "premiumOnly": true,
-            "price": 8000
-        },
-        "name": "Sweeping Takedown"
+            ]
+        }
     },
     {
         "spellId": "swiftfoot",
         "name": "Swift Foot",
+        "imageUrl": "https://static.tibia.com/images/library/swiftfoot.png",
         "spellInformation": {
-            "premiumOnly": true,
             "formula": "utamo tempo san",
+            "level": 55,
+            "premiumOnly": true,
             "vocation": [
                 "Paladin"
-            ],
-            "level": 55,
-            "price": 6000
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/swiftfoot.png"
+            ]
+        }
     },
     {
-        "name": "Swift Jab",
         "spellId": "swiftjab",
+        "name": "Swift Jab",
+        "imageUrl": "https://static.tibia.com/images/library/swiftjab.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "exori infir pug",
-            "level": 0,
+            "level": 1,
+            "premiumOnly": false,
             "vocation": [
                 "Monk"
-            ],
-            "price": 0
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/swiftjab.png"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/terraburst.png",
+        "spellId": "terraburst",
         "name": "Terra Burst",
+        "imageUrl": "https://static.tibia.com/images/library/terraburst.png",
         "spellInformation": {
+            "formula": "exevo ulus tera",
+            "level": 300,
+            "premiumOnly": true,
             "vocation": [
                 "Druid"
-            ],
-            "formula": "exevo ulus tera",
-            "premiumOnly": true,
-            "level": 0,
-            "price": 0
-        },
-        "spellId": "terraburst"
+            ]
+        }
     },
     {
         "spellId": "terrastrike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/terrastrike.png",
+        "name": "Terra Strike",
+        "imageUrl": "https://static.tibia.com/images/library/terrastrike.png",
         "spellInformation": {
+            "formula": "exori tera",
+            "level": 13,
+            "premiumOnly": false,
             "vocation": [
                 "Druid",
                 "Sorcerer"
-            ],
-            "price": 800,
-            "premiumOnly": false,
-            "level": 13,
-            "formula": "exori tera"
-        },
-        "name": "Terra Strike"
+            ]
+        }
     },
     {
         "spellId": "terrawave",
         "name": "Terra Wave",
+        "imageUrl": "https://static.tibia.com/images/library/terrawave.png",
         "spellInformation": {
-            "premiumOnly": false,
             "formula": "exevo tera hur",
             "level": 38,
+            "premiumOnly": false,
             "vocation": [
                 "Druid"
-            ],
-            "price": 2500
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/terrawave.png"
+            ]
+        }
     },
     {
-        "name": "Thunderstorm Rune",
+        "spellId": "thousandfistblow",
+        "name": "Thousand Fist Blows",
+        "imageUrl": "https://static.tibia.com/images/library/thousandfistblow.png",
         "spellInformation": {
-            "level": 28,
-            "vocation": [
-                "Monk",
-                "Sorcerer"
-            ],
-            "price": 1100,
-            "formula": "adori mas vis",
-            "premiumOnly": true
-        },
-        "spellId": "thunderstormrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/thunderstormrune.png"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/tigerclash.png",
-        "spellInformation": {
+            "formula": "exori mas amp pug",
+            "level": 120,
+            "premiumOnly": true,
             "vocation": [
                 "Monk"
-            ],
-            "level": 0,
-            "formula": "exori infir nia",
-            "price": 0,
-            "premiumOnly": false
-        },
-        "spellId": "tigerclash",
-        "name": "Tiger Clash"
+            ]
+        }
     },
     {
+        "spellId": "thunderstormrune",
+        "name": "Thunderstorm Rune",
+        "imageUrl": "https://static.tibia.com/images/library/thunderstormrune.png",
+        "spellInformation": {
+            "formula": "adori mas vis",
+            "level": 28,
+            "premiumOnly": true,
+            "vocation": [
+                "Sorcerer"
+            ]
+        }
+    },
+    {
+        "spellId": "tigerclash",
+        "name": "Tiger Clash",
+        "imageUrl": "https://static.tibia.com/images/library/tigerclash.png",
+        "spellInformation": {
+            "formula": "exori infir nia",
+            "level": 1,
+            "premiumOnly": false,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "trainparty",
         "name": "Train Party",
+        "imageUrl": "https://static.tibia.com/images/library/trainparty.png",
         "spellInformation": {
             "formula": "utito mas sio",
             "level": 32,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "premiumOnly": true,
-            "price": 4000
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/trainparty.png",
-        "spellId": "trainparty"
+            ]
+        }
     },
     {
+        "spellId": "ultimateenergystrike",
         "name": "Ultimate Energy Strike",
+        "imageUrl": "https://static.tibia.com/images/library/ultimateenergystrike.png",
         "spellInformation": {
             "formula": "exori max vis",
             "level": 100,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "premiumOnly": true,
-            "price": 15000
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimateenergystrike.png",
-        "spellId": "ultimateenergystrike"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimateflamestrike.png",
+        "spellId": "ultimateflamestrike",
         "name": "Ultimate Flame Strike",
+        "imageUrl": "https://static.tibia.com/images/library/ultimateflamestrike.png",
         "spellInformation": {
-            "premiumOnly": true,
             "formula": "exori max flam",
             "level": 90,
+            "premiumOnly": true,
             "vocation": [
                 "Sorcerer"
-            ],
-            "price": 15000
-        },
-        "spellId": "ultimateflamestrike"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimatehealing.png",
-        "name": "Ultimate Healing",
         "spellId": "ultimatehealing",
+        "name": "Ultimate Healing",
+        "imageUrl": "https://static.tibia.com/images/library/ultimatehealing.png",
         "spellInformation": {
+            "formula": "exura vita",
             "level": 30,
             "premiumOnly": false,
-            "formula": "exura vita",
-            "price": 1000,
             "vocation": [
                 "Druid",
                 "Sorcerer"
@@ -2402,158 +2445,146 @@
     },
     {
         "spellId": "ultimatehealingrune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimatehealingrune.png",
         "name": "Ultimate Healing Rune",
+        "imageUrl": "https://static.tibia.com/images/library/ultimatehealingrune.png",
         "spellInformation": {
-            "level": 24,
             "formula": "adura vita",
-            "price": 1500,
+            "level": 24,
+            "premiumOnly": false,
             "vocation": [
-                "Druid",
-                "Monk"
-            ],
-            "premiumOnly": false
+                "Druid"
+            ]
         }
     },
     {
+        "spellId": "ultimateicestrike",
         "name": "Ultimate Ice Strike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimateicestrike.png",
+        "imageUrl": "https://static.tibia.com/images/library/ultimateicestrike.png",
         "spellInformation": {
+            "formula": "exori max frigo",
+            "level": 100,
+            "premiumOnly": true,
             "vocation": [
                 "Druid"
-            ],
-            "price": 15000,
-            "formula": "exori max frigo",
-            "premiumOnly": true,
-            "level": 100
-        },
-        "spellId": "ultimateicestrike"
+            ]
+        }
     },
     {
+        "spellId": "ultimatelight",
         "name": "Ultimate Light",
+        "imageUrl": "https://static.tibia.com/images/library/ultimatelight.png",
         "spellInformation": {
-            "level": 26,
             "formula": "utevo vis lux",
-            "price": 1600,
+            "level": 26,
             "premiumOnly": true,
             "vocation": [
                 "Druid",
                 "Sorcerer"
             ]
-        },
-        "spellId": "ultimatelight",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimatelight.png"
+        }
     },
     {
         "spellId": "ultimateterrastrike",
         "name": "Ultimate Terra Strike",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/ultimateterrastrike.png",
+        "imageUrl": "https://static.tibia.com/images/library/ultimateterrastrike.png",
         "spellInformation": {
-            "level": 90,
-            "vocation": [
-                "Druid"
-            ],
-            "premiumOnly": true,
             "formula": "exori max tera",
-            "price": 15000
-        }
-    },
-    {
-        "name": "Virtue of Harmony",
-        "spellInformation": {
-            "price": 0,
-            "formula": "utori virtu",
-            "level": 20,
-            "vocation": [
-                "Monk"
-            ],
-            "premiumOnly": true
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/virtueofharmony.png",
-        "spellId": "virtueofharmony"
-    },
-    {
-        "spellId": "virtueofjustice",
-        "spellInformation": {
-            "price": 0,
-            "formula": "utito virtu",
-            "vocation": [
-                "Monk"
-            ],
-            "premiumOnly": true,
-            "level": 20
-        },
-        "name": "Virtue of Justice",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/virtueofjustice.png"
-    },
-    {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/virtueofsustain.png",
-        "name": "Virtue of Sustain",
-        "spellInformation": {
-            "formula": "utura tio",
-            "vocation": [
-                "Monk"
-            ],
-            "price": 0,
-            "level": 20,
-            "premiumOnly": true
-        },
-        "spellId": "virtueofsustain"
-    },
-    {
-        "name": "Whirlwind Throw",
-        "spellInformation": {
-            "vocation": [
-                "Knight"
-            ],
-            "formula": "exori hur",
-            "level": 28,
-            "premiumOnly": true,
-            "price": 1500
-        },
-        "spellId": "whirlwindthrow",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/whirlwindthrow.png"
-    },
-    {
-        "spellInformation": {
-            "level": 27,
-            "formula": "adevo grav vita",
-            "price": 2000,
+            "level": 90,
             "premiumOnly": true,
             "vocation": [
                 "Druid"
             ]
-        },
-        "name": "Wild Growth Rune",
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/wildgrowthrune.png",
-        "spellId": "wildgrowthrune"
+        }
     },
     {
+        "spellId": "virtueofharmony",
+        "name": "Virtue of Harmony",
+        "imageUrl": "https://static.tibia.com/images/library/virtueofharmony.png",
         "spellInformation": {
-            "price": 0,
-            "level": 8,
-            "formula": "exura ico",
+            "formula": "utori virtu",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "virtueofjustice",
+        "name": "Virtue of Justice",
+        "imageUrl": "https://static.tibia.com/images/library/virtueofjustice.png",
+        "spellInformation": {
+            "formula": "utito virtu",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "virtueofsustain",
+        "name": "Virtue of Sustain",
+        "imageUrl": "https://static.tibia.com/images/library/virtueofsustain.png",
+        "spellInformation": {
+            "formula": "utura tio",
+            "level": 20,
+            "premiumOnly": true,
+            "vocation": [
+                "Monk"
+            ]
+        }
+    },
+    {
+        "spellId": "whirlwindthrow",
+        "name": "Whirlwind Throw",
+        "imageUrl": "https://static.tibia.com/images/library/whirlwindthrow.png",
+        "spellInformation": {
+            "formula": "exori hur",
+            "level": 28,
+            "premiumOnly": true,
             "vocation": [
                 "Knight"
-            ],
-            "premiumOnly": false
-        },
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/woundcleansing.png",
-        "name": "Wound Cleansing",
-        "spellId": "woundcleansing"
+            ]
+        }
     },
     {
-        "imageUrl": "https:\/\/static.tibia.com\/images\/library\/wrathofnature.png",
+        "spellId": "wildgrowthrune",
+        "name": "Wild Growth Rune",
+        "imageUrl": "https://static.tibia.com/images/library/wildgrowthrune.png",
         "spellInformation": {
-            "price": 6000,
-            "level": 55,
+            "formula": "adevo grav vita",
+            "level": 27,
+            "premiumOnly": true,
             "vocation": [
                 "Druid"
-            ],
-            "premiumOnly": true,
-            "formula": "exevo gran mas tera"
-        },
+            ]
+        }
+    },
+    {
+        "spellId": "woundcleansing",
+        "name": "Wound Cleansing",
+        "imageUrl": "https://static.tibia.com/images/library/woundcleansing.png",
+        "spellInformation": {
+            "formula": "exura ico",
+            "level": 8,
+            "premiumOnly": false,
+            "vocation": [
+                "Knight"
+            ]
+        }
+    },
+    {
         "spellId": "wrathofnature",
-        "name": "Wrath of Nature"
+        "name": "Wrath of Nature",
+        "imageUrl": "https://static.tibia.com/images/library/wrathofnature.png",
+        "spellInformation": {
+            "formula": "exevo gran mas tera",
+            "level": 55,
+            "premiumOnly": true,
+            "vocation": [
+                "Druid"
+            ]
+        }
     }
 ]

@@ -14,7 +14,7 @@ struct GuildsModel: Decodable {
 
 struct GuildsInfoModel: Decodable {
     let world: String
-    let active: [ActiveGuildsModel]
+    let active: [ActiveGuildsModel]?
 }
 
 struct ActiveGuildsModel: Decodable {

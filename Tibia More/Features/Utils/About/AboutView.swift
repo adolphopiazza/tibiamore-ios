@@ -10,70 +10,73 @@ import SwiftUI
 struct AboutView: View {
     
     private let viewModel: AboutViewModel = AboutViewModel()
-    @Binding var navigationPath: NavigationPath
     
     var body: some View {
-        Form {
-            LabeledContent("About.Language") {
-                Button {
-                    Task {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            await UIApplication.shared.open(url)
-                        }
-                    }
-                } label: {
-                    Image(systemName: .SFImages.chevronRight)
-                }
-
-            }
-            
-            Section("App Info") {
-                LabeledContent("Version", value: UIApplication.appVersion ?? "")
-                LabeledContent("Build", value: UIApplication.buildVersionNumber ?? "")
-            }
-            
-            Section("Sources") {
-                ForEach(viewModel.sources, id: \.title) { source in
-                    LabeledContent(source.title) {
-                        Button {
-                            navigationPath.append(NavigationRoutes.Utils.About.browser(with: source.url, title: source.title))
-                        } label: {
-                            Image(systemName: .SFImages.chevronRight)
-                        }
-                    }
-                }
-            }
-            
-            Section("Developer") {
-                ForEach(viewModel.developer, id: \.title) { source in
-                    LabeledContent(source.title) {
-                        Button {
-                            navigationPath.append(NavigationRoutes.Utils.About.browser(with: source.url, title: source.title))
-                        } label: {
-                            Image(systemName: .SFImages.chevronRight)
-                        }
-                    }
-                }
-            }
-            
-            Section("Tibia") {
-                LabeledContent("CipSoft website") {
-                    Button {
-                        navigationPath.append(NavigationRoutes.Utils.About.browser(with: "https://www.cipsoft.com/en/", title: "CipSoft website"))
-                    } label: {
-                        Image(systemName: .SFImages.chevronRight)
-                    }
-                }
-                
-                Text("Tibia.CipSoft")
-                    .font(.footnote)
-                    .multilineTextAlignment(.center)
-                    .padding(4)
+        ThemeScreen(title: "About") {
+            VStack(spacing: 20) {
+                language
+                appInformation
+                section("Sources", links: viewModel.sources)
+                section("Developer", links: viewModel.developer)
+                tibia
             }
         }
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.viewTitle.localized)
     }
+    
+    private var language: some View {
+        Button {
+            Task {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    await UIApplication.shared.open(url)
+                }
+            }
+        } label: {
+            ThemeRow(isLink: true) {
+                Text("About.Language")
+                    .appFont(.bodyBold)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .themeCard(padding: 14)
+        }
+        .buttonStyle(.plain)
+    }
+    
+    private var appInformation: some View {
+        ThemeSection("App Info") {
+            FieldRow(spacing: 8) {
+                InfoTile(title: "Version", value: Text(verbatim: UIApplication.appVersion ?? ""), systemImage: .SFImages.infoCircle)
+                InfoTile(title: "Build", value: Text(verbatim: UIApplication.buildVersionNumber ?? ""), systemImage: .SFImages.hammer)
+            }
+            .themeCard(padding: 12)
+        }
+    }
+    
+    private var tibia: some View {
+        VStack(spacing: 12) {
+            section("Tibia", links: [viewModel.cipSoft])
+            
+            Text("Tibia.CipSoft")
+                .appFont(.small)
+                .foregroundStyle(.themeSecondaryText)
+                .multilineTextAlignment(.center)
+        }
+    }
+    
+    private func section(_ title: LocalizedStringKey, links: [AboutViewModel.Sources]) -> some View {
+        ThemeSection(title) {
+            ThemeList(links, id: \.title) { link in
+                NavigationLink(value: NavigationRoutes.Utils.About.browser(with: link.url, title: link.title)) {
+                    ThemeRow(isLink: true) {
+                        Text(link.title.localized)
+                            .appFont(.bodyBold)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+    
 }
 
 extension UIApplication {
@@ -86,8 +89,16 @@ extension UIApplication {
     }
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        AboutView(navigationPath: Binding.constant(NavigationPath()))
+        AboutView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        AboutView()
+    }
+    .preferredColorScheme(.dark)
 }

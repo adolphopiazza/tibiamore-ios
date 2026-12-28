@@ -44,7 +44,7 @@ final class UtilsListViewModel {
         
         do {
             let highscores = try await UtilsService.shared.fetchHighscores(isRefreshing: isRefreshing)
-            podium = .loaded(Array(highscores.highscoreList.prefix(3)))
+            podium = .loaded(Array((highscores.highscoreList ?? []).prefix(3)))
         } catch {
             print("Some error: \(error)")
             if case .loaded = podium { return }
