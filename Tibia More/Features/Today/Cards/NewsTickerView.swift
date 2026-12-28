@@ -9,8 +9,10 @@ import SwiftUI
 struct NewsTickerView: View {
     
     let news: [NewsInformationModel]
+    let openLink: (URL) -> Void
     
     @State private var visibleID: Int?
+    @State private var openNews: NewsInformationModel?
     
     private var currentID: Int? {
         return visibleID ?? news.first?.id
@@ -21,7 +23,9 @@ struct NewsTickerView: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     ForEach(news, id: \.id) { item in
-                        NavigationLink(value: NavigationRoutes.News.details(of: item)) {
+                        Button {
+                            openNews = item
+                        } label: {
                             card(for: item)
                         }
                         .buttonStyle(.plain)
@@ -36,6 +40,9 @@ struct NewsTickerView: View {
             .scrollClipDisabled()
             
             dots
+        }
+        .sheet(item: $openNews) { item in
+            NewsTickerSheetView(news: item, openLink: openLink)
         }
     }
     
@@ -98,7 +105,7 @@ private struct NewsTickerPreview: View {
     var body: some View {
         NewsTickerView(news: news.enumerated().map { index, text in
             NewsInformationModel(category: "community", date: "2026-12-28", id: index, news: text, type: "ticker", url: "", urlApi: "")
-        })
+        }, openLink: { _ in })
         .padding()
         .foregroundStyle(.themeText)
         .frame(maxHeight: .infinity)

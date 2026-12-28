@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The longer news, which open on Tibia.com.
+/// The most recent of the longer news.
 struct LatestNewsView: View {
     
     let news: [NewsInformationModel]
@@ -14,7 +14,7 @@ struct LatestNewsView: View {
         ScrollView(.horizontal) {
             LazyHStack(alignment: .top, spacing: 12) {
                 ForEach(news, id: \.id) { item in
-                    NavigationLink(value: NavigationRoutes.News.browser(with: item.url, title: item.news)) {
+                    NavigationLink(value: NavigationRoutes.News.details(of: item.id)) {
                         LatestNewsCardView(news: item)
                     }
                     .buttonStyle(.plain)
@@ -37,43 +37,24 @@ private struct LatestNewsCardView: View {
     let news: NewsInformationModel
     
     private var category: NewsCategory {
-        return NewsCategory(rawValue: news.category) ?? .cipsoft
+        return NewsCategory(name: news.category)
     }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Image(category.image)
-                .resizable()
-                .scaledToFill()
-                .frame(minWidth: 0, maxWidth: .infinity)
-                .frame(height: 132)
-                .clipped()
-                .accessibilityHidden(true)
+            NewsBanner(category: category)
             
             VStack(alignment: .leading, spacing: 4) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline) {
-                        categoryLabel
-                            .fixedSize()
-                        Spacer(minLength: 12)
-                        date
-                            .fixedSize()
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 0) {
-                        categoryLabel
-                        date
-                    }
-                }
+                NewsCategoryLabel(category: category, date: news.date)
                 
                 Text(verbatim: news.news)
                     .appFont(.cardTitle, size: 28)
                     .lineLimit(2, reservesSpace: true) // So that every card has the same height
                 
                 HStack(spacing: 6) {
-                    Text("News.Row.TibiaWebsite")
+                    Text("News.ReadMore")
                     
-                    Image(systemName: .SFImages.arrowUpRight)
+                    Image(systemName: .SFImages.chevronRight)
                         .accessibilityHidden(true)
                 }
                 .appFont(.bodyBold)
@@ -93,72 +74,6 @@ private struct LatestNewsCardView: View {
         .accessibilityElement(children: .combine)
     }
     
-    private var categoryLabel: some View {
-        HStack(spacing: 6) {
-            Image(systemName: category.systemImage)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 18, height: 14) // The symbols have different sizes, which would change the card's height
-                .accessibilityHidden(true)
-            
-            Text(category.title)
-        }
-        .appFont(.secondaryBold)
-        .foregroundStyle(.themeGoldText)
-    }
-    
-    private var date: some View {
-        Text(verbatim: news.date.formatDate(with: .yyyyMMdd))
-            .appFont(.secondary)
-            .foregroundStyle(.themeSecondaryText)
-    }
-    
-}
-
-/// The categories that the API returns.
-private enum NewsCategory: String {
-    case development
-    case community
-    case support
-    case technical
-    case cipsoft
-    
-    var title: LocalizedStringKey {
-        switch self {
-        case .development:
-            return "News.Category.Development"
-        case .community:
-            return "News.Category.Community"
-        case .support:
-            return "News.Category.Support"
-        case .technical:
-            return "News.Category.Technical"
-        case .cipsoft:
-            return "News.Category.CipSoft"
-        }
-    }
-    
-    var image: ImageResource {
-        switch self {
-        case .development:
-            return .newsDevelopment
-        case .community:
-            return .newsCommunity
-        case .support, .technical, .cipsoft:
-            return .newsGeneral
-        }
-    }
-    
-    var systemImage: String {
-        switch self {
-        case .development:
-            return .SFImages.hammer
-        case .community:
-            return .SFImages.person2
-        case .support, .technical, .cipsoft:
-            return .SFImages.scroll
-        }
-    }
 }
 
 private struct LatestNewsPreview: View {

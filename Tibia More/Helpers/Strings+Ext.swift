@@ -77,7 +77,8 @@ extension String {
         static let hammer = "hammer"
         static let person2 = "person.2"
         static let scroll = "scroll"
-        static let arrowUpRight = "arrow.up.right"
+        static let xmark = "xmark"
+        static let playFill = "play.fill"
     }
     
 }

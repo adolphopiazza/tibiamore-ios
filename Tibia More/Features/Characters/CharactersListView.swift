@@ -33,8 +33,7 @@ struct CharactersListView: View {
             }
             .alert("Characters.Clear", isPresented: $clearAll, actions: {
                 Button("App.Yes", role: .destructive) {
-                    DefaultStorage.shared.clear(key: .character)
-                    viewModel.characters.removeAll()
+                    viewModel.clear()
                 }
             }, message: {
                 Text("Error.Undone")

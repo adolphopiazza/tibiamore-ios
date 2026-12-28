@@ -13,8 +13,10 @@ extension View {
         self
             .navigationDestination(for: NavigationRoutes.News.self) { route in
                 switch route {
-                case .details(let news):
-                    NewsListTickerDetailView(viewModel: .init(newsID: news.id), navigationPath: navigationPath)
+                case .all:
+                    NewsListView()
+                case .details(let id):
+                    NewsDetailsView(newsID: id, navigationPath: navigationPath)
                 case .browser(let url, let title):
                     if #available(iOS 26.0, *) {
                         BrowserWebView(navigationPath: navigationPath, url: url, title: title)

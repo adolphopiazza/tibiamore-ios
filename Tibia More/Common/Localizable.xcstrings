@@ -171,6 +171,23 @@
         }
       }
     },
+    "App.Close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
     "App.Done" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2218,6 +2235,23 @@
         }
       }
     },
+    "News.Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "News"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notícia"
+          }
+        }
+      }
+    },
     "News.Latest" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2235,19 +2269,53 @@
         }
       }
     },
-    "News.Row.TibiaWebsite" : {
+    "News.OpenImage" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read on Tibia.com"
+            "value" : "Open the image"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leia em Tibia.com"
+            "value" : "Abrir a imagem"
+          }
+        }
+      }
+    },
+    "News.ReadMore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read more"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leia mais"
+          }
+        }
+      }
+    },
+    "News.SeeAll" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See all"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver todas"
           }
         }
       }
@@ -2265,6 +2333,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notícias Rápidas"
+          }
+        }
+      }
+    },
+    "News.WatchVideo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch the video"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistir ao vídeo"
           }
         }
       }

@@ -85,13 +85,27 @@ struct TodayView: View {
                 boosted
                 
                 TodayCard(state: viewModel.ticker, retry: viewModel.loadTicker) { news in
-                    NewsTickerView(news: news)
+                    NewsTickerView(news: news) { url in
+                        navigationPath.append(NavigationRoutes.News(url: url))
+                    }
                 }
             }
             
             VStack(spacing: 9) {
-                SectionTitle("News.Latest")
-                    .padding(.horizontal, 4)
+                HStack(alignment: .firstTextBaseline) {
+                    SectionTitle("News.Latest")
+                    
+                    NavigationLink(value: NavigationRoutes.News.all) {
+                        Text("News.SeeAll")
+                            .appFont(.bodyBold)
+                            .foregroundStyle(.themeAccent)
+                            .frame(minHeight: 44)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.vertical, -8)
+                }
+                .padding(.horizontal, 4)
                 
                 TodayCard(state: viewModel.news, retry: viewModel.loadNews) { news in
                     LatestNewsView(news: news)

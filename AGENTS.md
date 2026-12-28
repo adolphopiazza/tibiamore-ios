@@ -80,6 +80,7 @@ python3 .claude/skills/localize/scripts/check_strings.py
 - Wiki search uses TibiaWiki (Portuguese) or Tibia Fandom (English), chosen by `AppLanguage`.
 - `NetworkService` makes debug builds wait for their turn on the dev server, so a screen with many requests fills in slowly there. Release builds don't wait.
 - News, worlds, characters and boosted monsters go through `ResponseCache`. Pass `isRefreshing: true` when the player pulls to refresh.
+- `NewsParser` turns the HTML of the news into SwiftUI content. Don't add a web view for it.
 - Use `ServerSave` for anything that depends on the day in the game.
 - Rashid's city is calculated on the device. Rashid's items and the spells come from the JSON files in `Networking/JSON`.
 
@@ -98,8 +99,8 @@ The flow is `View` → `…ViewModel` → `…Service.shared` → `NetworkServic
 
 - **Views** are structs that own their view model with `@State`. Longer bodies are split into private computed properties. Rows get their own file.
 - **View models** are `@Observable final class …ViewModel`. No `ObservableObject` or Combine. Most have `isLoading`, `hasError` and the loaded data, and reset `isLoading` in a `defer`.
-- **Every method that changes UI state is `@MainActor`.** Some older ones, such as those in `CharactersListViewModel`, aren't. Don't copy them.
-- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `NewsListDetailViewModel` and `WorldsDetailsViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
+- **Every method that changes UI state is `@MainActor`.** Without it, a screen can stay stuck on loading or crash.
+- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `WorldsDetailsViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
 - **Services** are `final class …Service` with `static let shared`. They unwrap the response, and log and rethrow errors. View models never use `URLSession` or `NetworkService` directly.
 - **Models** are structs named `…Model`. Snake case is converted by the decoder, so `CodingKeys` are rarely needed.
 - Use `async`/`await`. Avoid new force unwraps, above all on API data.

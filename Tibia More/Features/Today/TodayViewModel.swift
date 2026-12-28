@@ -84,7 +84,10 @@ final class TodayViewModel {
     
     @MainActor
     func loadNews(isRefreshing: Bool = false) async {
-        await load(\.news) { try await NewsService.shared.fetch(isRefreshing: isRefreshing) }
+        await load(\.news) {
+            let news = try await NewsService.shared.fetch(isRefreshing: isRefreshing)
+            return Array(news.prefix(5))
+        }
     }
     
     @MainActor
