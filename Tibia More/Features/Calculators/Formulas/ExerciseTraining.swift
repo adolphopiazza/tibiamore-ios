@@ -1,0 +1,73 @@
+//
+//  ExerciseTraining.swift
+//  Tibia More
+//
+
+import Foundation
+
+enum ExerciseWeapon: CaseIterable {
+    case regular
+    case durable
+    case lasting
+    
+    var charges: Int {
+        switch self {
+        case .regular:
+            return 500
+        case .durable:
+            return 1_800
+        case .lasting:
+            return 14_400
+        }
+    }
+    
+    /// The price from the NPCs.
+    var gold: Int {
+        switch self {
+        case .regular:
+            return 347_222
+        case .durable:
+            return 1_250_000
+        case .lasting:
+            return 10_000_000
+        }
+    }
+}
+
+/// What it takes to reach a goal with exercise weapons. The numbers come from "Exercise Weapons" on TibiaWiki.
+struct ExerciseTraining {
+    
+    let charges: Int
+    let weapons: Int
+    let gold: Int
+    let seconds: Int
+    
+    /// `nil` when the goal is out of reach, such as a very high magic level for a knight. The numbers would no longer fit in an `Int`.
+    init?(goal: SkillGoal, weapon: ExerciseWeapon, hasPrivateDummy: Bool = false, isDoubleEvent: Bool = false) {
+        let pointsPerCharge = goal.skill.pointsPerCharge * (hasPrivateDummy ? 1.1 : 1) * (isDoubleEvent ? 2 : 1)
+        let charges = (goal.points / pointsPerCharge).rounded(.up)
+        
+        guard charges < 1_000_000_000_000 else { return nil }
+        
+        self.charges = Int(charges)
+        self.weapons = (self.charges + weapon.charges - 1) / weapon.charges
+        self.gold = weapons * weapon.gold
+        self.seconds = self.charges * 2
+    }
+    
+}
+
+private extension Skill {
+    var pointsPerCharge: Double {
+        switch self {
+        case .magic:
+            return 600
+        case .melee, .fist:
+            return 7.2
+        case .distance:
+            return 4.32
+        case .shielding:
+            return 14.4
+        }
+    }
+}
