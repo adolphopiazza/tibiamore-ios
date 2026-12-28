@@ -78,7 +78,7 @@ struct TodayView: View {
                             })
                         
                         NavigationLink(value: NavigationRoutes.Utils.go(to: .rashid)) {
-                            RashidCardView(today: RashidViewModel.RashidLocation(date: context.date))
+                            RashidCardView(today: RashidLocation(date: context.date))
                         }
                         .buttonStyle(.plain)
                     }

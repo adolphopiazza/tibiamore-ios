@@ -10,7 +10,7 @@ struct RashidCardView: View {
     
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
-    let today: RashidViewModel.RashidLocation
+    let today: RashidLocation
     
     var body: some View {
         VStack(spacing: 8) {

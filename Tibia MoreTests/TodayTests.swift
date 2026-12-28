@@ -41,8 +41,8 @@ final class TodayTests: XCTestCase {
     }
 
     func testRashidTomorrow() {
-        XCTAssertEqual(RashidViewModel.RashidLocation.saturday.tomorrow, .sunday)
-        XCTAssertEqual(RashidViewModel.RashidLocation.sunday.tomorrow, .monday)
+        XCTAssertEqual(RashidLocation.saturday.tomorrow, .sunday)
+        XCTAssertEqual(RashidLocation.sunday.tomorrow, .monday)
     }
 
     // MARK: - Dates from the API
@@ -124,8 +124,8 @@ final class TodayTests: XCTestCase {
         return try Date(text, strategy: .iso8601)
     }
 
-    private func rashid(_ text: String) throws -> RashidViewModel.RashidLocation {
-        return RashidViewModel.RashidLocation(date: try date(text))
+    private func rashid(_ text: String) throws -> RashidLocation {
+        return RashidLocation(date: try date(text))
     }
     
 }

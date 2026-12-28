@@ -7,56 +7,51 @@
 
 import SwiftUI
 
+/// A creature, or today's boosted one.
 struct CreaturesDetailView: View {
     
-    @State var viewModel: CreaturesDetailViewModel
+    private let isBoosted: Bool
+    @State private var viewModel: CreaturesDetailViewModel
+    
+    /// Without a race, it shows today's boosted creature.
+    init(race: String? = nil) {
+        self.isBoosted = race == nil
+        self._viewModel = State(initialValue: CreaturesDetailViewModel(race: race))
+    }
     
     var body: some View {
-        Form {
-            Section {
-                if let image = viewModel.model?.imageUrl, let url = URL(string: image) {
-                    AsyncImage(url: url, scale: 0.7) { image in
-                        HStack {
-                            Spacer()
-                            image
-                            Spacer()
-                        }
-                    } placeholder: {
-                        ProgressView()
-                    }
-
-                }
-
-                if let creatureDescription = viewModel.model?.description {
-                    DisclosureGroup("Creature.Description") {
-                        Text(creatureDescription)
-                    }
+        ThemeScreen(title: isBoosted ? "Today.BoostedCreature" : "Creature") {
+            TodayCard(state: viewModel.creature, retry: viewModel.load) { creature in
+                VStack(spacing: 20) {
+                    MonsterWindow(name: creature.name,
+                                  imageUrl: creature.imageUrl,
+                                  silhouette: .boostedCreature,
+                                  color: .themeGreen)
+                    
+                    CreaturesDetailAboutView(creature: creature)
                 }
             }
-            
-            CreaturesDetailAboutView(creature: viewModel.model)
-                .opacity(viewModel.hasError || viewModel.isLoading ? 0 : 1)
         }
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.model?.name ?? "")
+        .task {
+            await viewModel.load()
+        }
         .refreshable {
-            viewModel.model = nil
-            await viewModel.fetch(race: viewModel.race)
-        }
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
-            }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash,
-                                       description: Text("Networking.Error.Description"))
-            }
+            await viewModel.load(isRefreshing: true)
         }
     }
+    
 }
 
-#Preview {
-    CreaturesDetailView(viewModel: CreaturesDetailViewModel(creatureRace: "rotworm"))
+#Preview("Light Mode") {
+    NavigationStack {
+        CreaturesDetailView(race: "rotworm")
+    }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        CreaturesDetailView(race: "rotworm")
+    }
+    .preferredColorScheme(.dark)
 }

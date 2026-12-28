@@ -10,74 +10,52 @@ import Foundation
 @Observable
 final class GuildsViewModel {
     
-    let viewTitle: String = "Guilds"
-    var isLoading: Bool = false
-    var hasError: Bool = false
-    
     var selectedWorld: String = "Belobra"
-    var worlds: [String] = []
+    private(set) var worlds: [String] = ["Belobra"]
+    private(set) var guilds: CardState<[ActiveGuildsModel]> = .loading
     
-    var guilds: [ActiveGuildsModel] = []
+    /// The world that `guilds` belongs to.
+    private var loadedWorld: String?
     
-    var opacity: Double {
-        if isLoading {
-            return 0
-        }
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        async let guilds: Void = loadGuilds(isRefreshing: isRefreshing)
+        async let worlds: Void = loadWorlds()
         
-        if !isLoading && worlds.isEmpty {
-            return 0
-        }
-        
-        if !isLoading && guilds.isEmpty {
-            return 0
-        }
-        
-        if !isLoading && hasError {
-            return 0
-        }
-        
-        return 1
+        _ = await (guilds, worlds)
     }
     
-    init() {
-        Task {
-            await self.fetchWorlds()
-            await self.fetchGuilds()
-        }
-    }
-    
-    @MainActor private func fetchWorlds() async {
-        defer {
-            self.isLoading = false
-        }
-        
-        self.isLoading = true
-        
+    @MainActor
+    private func loadWorlds() async {
         do {
-            let result = try await WorldsService.shared.fetch()
-            self.worlds = result.regularWorlds.map({ $0.name })
-            self.hasError = false
+            worlds = try await WorldsService.shared.fetch().regularWorlds.map(\.name)
         } catch {
             print("Some error on GuildsViewModel, fetchWorlds: \(error)")
-            self.hasError = true
         }
     }
     
-    @MainActor func fetchGuilds() async {
-        defer {
-            self.isLoading = false
+    /// When a reload fails, it keeps the guilds it already has.
+    @MainActor
+    private func loadGuilds(isRefreshing: Bool) async {
+        let world = selectedWorld
+        
+        if loadedWorld != world {
+            guilds = .loading
+        } else if case .failed = guilds {
+            guilds = .loading
         }
         
-        self.isLoading = true
-        self.guilds.removeAll()
+        loadedWorld = world
         
         do {
-            let result = try await UtilsService.shared.fetchGuilds(of: selectedWorld)
-            self.guilds = result.active
-            self.hasError = false
+            let result = try await UtilsService.shared.fetchGuilds(of: world, isRefreshing: isRefreshing)
+            guard world == selectedWorld else { return } // Changed while it was loading
+            guilds = .loaded(result.active ?? [])
         } catch {
             print("Some error on GuildsViewModel, fetchGuilds: \(error)")
-            self.hasError = true
+            guard world == selectedWorld else { return }
+            if case .loaded = guilds { return }
+            guilds = .failed
         }
     }
     

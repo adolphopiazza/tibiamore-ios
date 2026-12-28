@@ -30,9 +30,9 @@ final class UtilsService {
         }
     }
     
-    func fetchCreatures() async throws -> CreaturesInfoModel {
+    func fetchCreatures(isRefreshing: Bool = false) async throws -> CreaturesInfoModel {
         do {
-            return try await ResponseCache.shared.value(for: .Endpoints.Utils.creatures, lasting: .untilServerSave) {
+            return try await ResponseCache.shared.value(for: .Endpoints.Utils.creatures, lasting: .untilServerSave, isRefreshing: isRefreshing) {
                 try await NetworkService<CreaturesModel>().fetch(url: .Endpoints.Utils.creatures).creatures
             }
         } catch {
@@ -41,21 +41,22 @@ final class UtilsService {
         }
     }
     
-    func fetchCreature(race: String) async throws -> SpecificCreatureInfoModel {
-        let service = NetworkService<SpecificCreatureModel>()
+    func fetchCreature(race: String, isRefreshing: Bool = false) async throws -> SpecificCreatureInfoModel {
+        let endpoint = String.Endpoints.Utils.creature + race
         
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.creature + race)
-            return result.creature
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(60), isRefreshing: isRefreshing) {
+                try await NetworkService<SpecificCreatureModel>().fetch(url: endpoint).creature
+            }
         } catch {
             print("Some error on Utils service, fetchCreatures: \(error)")
             throw error
         }
     }
     
-    func fetchBoostableBosses() async throws -> BoostableBossesInfoModel {
+    func fetchBoostableBosses(isRefreshing: Bool = false) async throws -> BoostableBossesInfoModel {
         do {
-            return try await ResponseCache.shared.value(for: .Endpoints.Utils.boostable, lasting: .untilServerSave) {
+            return try await ResponseCache.shared.value(for: .Endpoints.Utils.boostable, lasting: .untilServerSave, isRefreshing: isRefreshing) {
                 try await NetworkService<BoostableBossesModel>().fetch(url: .Endpoints.Utils.boostable).boostableBosses
             }
         } catch {
@@ -82,48 +83,52 @@ final class UtilsService {
         }
     }
     
-    func fetchKillStatistics(world: String) async throws -> KillStatisticsInfoModel {
-        let service = NetworkService<KillStatisticsModel>()
+    func fetchKillStatistics(world: String, isRefreshing: Bool = false) async throws -> KillStatisticsInfoModel {
+        let endpoint = String.Endpoints.Utils.killStatistics + world
         
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.killStatistics + world)
-            return result.killstatistics
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(60), isRefreshing: isRefreshing) {
+                try await NetworkService<KillStatisticsModel>().fetch(url: endpoint).killstatistics.sortedByName
+            }
         } catch {
             print("Some error on Utils service, fetchHighscores: \(error)")
             throw error
         }
     }
     
-    func fetchFansites() async throws -> FansitesInfoModel {
-        let service = NetworkService<FansitesModel>()
+    func fetchFansites(isRefreshing: Bool = false) async throws -> FansitesInfoModel {
+        let endpoint = String.Endpoints.Utils.fansites
         
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.fansites)
-            return result.fansites
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(60), isRefreshing: isRefreshing) {
+                try await NetworkService<FansitesModel>().fetch(url: endpoint).fansites
+            }
         } catch {
             print("Some error on Utils service, fetchHighscores: \(error)")
             throw error
         }
     }
     
-    func fetchGuilds(of world: String) async throws -> GuildsInfoModel {
-        let service = NetworkService<GuildsModel>()
+    func fetchGuilds(of world: String, isRefreshing: Bool = false) async throws -> GuildsInfoModel {
+        let endpoint = String.Endpoints.Utils.guilds + world
         
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.guilds + world)
-            return result.guilds
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(10), isRefreshing: isRefreshing) {
+                try await NetworkService<GuildsModel>().fetch(url: endpoint).guilds
+            }
         } catch {
             print("Some error on Utils service, fetchGuilds: \(error)")
             throw error
         }
     }
     
-    func fetchGuild(name: String) async throws -> SpecificGuildInfoModel {
-        let service = NetworkService<SpecificGuildModel>()
+    func fetchGuild(name: String, isRefreshing: Bool = false) async throws -> SpecificGuildInfoModel {
+        let endpoint = String.Endpoints.Utils.guild + name
         
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.guild + name)
-            return result.guild
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(10), isRefreshing: isRefreshing) {
+                try await NetworkService<SpecificGuildModel>().fetch(url: endpoint).guild
+            }
         } catch {
             print("Some error on Utils service, fetchGuilds: \(error)")
             throw error

@@ -10,79 +10,68 @@ import SwiftUI
 struct GuildsView: View {
     
     @State private var viewModel = GuildsViewModel()
-    @Binding var navigationPath: NavigationPath
     
     var body: some View {
-        Form {
-            Picker("World", selection: $viewModel.selectedWorld) {
-                List(viewModel.worlds, id: \.self) { world in
-                    Text(world)
-                }
-            }
-            .pickerStyle(.navigationLink)
+        ThemeScreen(title: "Guilds") {
+            ChoiceField(title: "World", options: viewModel.worlds, selection: $viewModel.selectedWorld) { $0 }
             
-            Section("Active.Guilds") {
-                List(viewModel.guilds, id: \.name) { guild in
-                    HStack(spacing: 16) {
-                        AsyncImage(url: URL(string: guild.logoUrl ?? "")) { phase in
-                            if let image = phase.image {
-                                image
-                                    .resizable()
-                                    .frame(width: 50, height: 50)
-                            } else if phase.error != nil {
-                                Image(.guilddefault)
-                                    .resizable()
-                                    .frame(width: 50, height: 50)
-                            } else {
-                                ProgressView()
+            TodayCard(state: viewModel.guilds, retry: viewModel.load) { guilds in
+                if guilds.isEmpty {
+                    NoResultsView(title: "Guilds.Empty", systemImage: .SFImages.flag)
+                } else {
+                    ThemeSection("Active.Guilds") {
+                        ThemeList(guilds, id: \.name) { guild in
+                            NavigationLink(value: NavigationRoutes.Utils.Guilds.details(of: guild.name)) {
+                                ThemeRow(isLink: true) {
+                                    row(for: guild)
+                                }
                             }
+                            .buttonStyle(.plain)
                         }
-
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(guild.name)
-                                .font(.title2)
-                            
-                            if !guild.description.isEmpty {
-                                Text(guild.description)
-                                    .font(.footnote)
-                            }
-                        }
-                        
-                        Spacer()
-                        
-                        Image(systemName: .SFImages.chevronRight)
-                    }
-                    .contentShape(.rect)
-                    .onTapGesture {
-                        self.navigationPath.append(NavigationRoutes.Utils.Guilds.details(of: guild.name))
                     }
                 }
             }
         }
-        .opacity(viewModel.opacity)
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.viewTitle.localized)
-        .onChange(of: viewModel.selectedWorld) { _, _ in
-            Task {
-                await viewModel.fetchGuilds()
-            }
+        .task(id: viewModel.selectedWorld) {
+            await viewModel.load()
         }
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
-            }
+        .refreshable {
+            await viewModel.load(isRefreshing: true)
+        }
+    }
+    
+    @ViewBuilder
+    private func row(for guild: ActiveGuildsModel) -> some View {
+        RemotePicture(url: guild.logoUrl, placeholder: .guilddefault)
+            .frame(width: 50, height: 50)
+        
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: guild.name)
+                .appFont(.bodyBold)
             
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Description",
-                                       systemImage: .SFImages.networkSlash)
+            if !guild.description.isEmpty {
+                // The whole text is in the guild's screen
+                Text(verbatim: guild.description.split(whereSeparator: \.isNewline).joined(separator: " "))
+                    .appFont(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
+                    .lineLimit(2)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
     
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        GuildsView(navigationPath: Binding.constant(NavigationPath()))
+        GuildsView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        GuildsView()
+    }
+    .preferredColorScheme(.dark)
 }

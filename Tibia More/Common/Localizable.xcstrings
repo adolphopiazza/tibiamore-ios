@@ -11,16 +11,6 @@
         }
       }
     },
-    "%lld. %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld. %2$@"
-          }
-        }
-      }
-    },
     "About" : {
       "localizations" : {
         "pt-BR" : {
@@ -256,6 +246,23 @@
         }
       }
     },
+    "App.No" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não"
+          }
+        }
+      }
+    },
     "App.Remove" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -308,7 +315,21 @@
       }
     },
     "Boostable Bosses" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boostable Bosses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bosses que podem ser boosted"
+          }
+        }
+      }
     },
     "Build" : {
       "localizations" : {
@@ -1052,6 +1073,23 @@
         }
       }
     },
+    "Creature" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creature"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criatura"
+          }
+        }
+      }
+    },
     "Creature.Behaviour" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1183,7 +1221,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pode ser paralizada"
+            "value" : "Pode ser paralisada"
           }
         }
       }
@@ -1272,13 +1310,19 @@
         }
       }
     },
-    "Date" : {
+    "Creatures.Search" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a creature"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Data"
+            "value" : "Pesquisar criatura"
           }
         }
       }
@@ -1327,49 +1371,12 @@
         }
       }
     },
-    "Description" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descrição"
-          }
-        }
-      }
-    },
     "Developer" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desenvolvedor"
-          }
-        }
-      }
-    },
-    "Discord" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discord"
-          }
-        }
-      }
-    },
-    "Error.TapRightIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please tap the top right icon to try again"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toque no ícone superior direto para tentar novamente"
           }
         }
       }
@@ -1714,12 +1721,19 @@
         }
       }
     },
-    "Facebook" : {
+    "Fansite" : {
+      "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fansite"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Facebook"
+            "value" : "Fansite"
           }
         }
       }
@@ -1747,26 +1761,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feminino"
-          }
-        }
-      }
-    },
-    "Filters" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtros"
-          }
-        }
-      }
-    },
-    "Formula" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Formula"
           }
         }
       }
@@ -1969,7 +1963,21 @@
       }
     },
     "Guildhalls" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guildhalls"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guildhalls"
+          }
+        }
+      }
     },
     "Guilds" : {
       "extractionState" : "manual",
@@ -1978,6 +1986,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guildas"
+          }
+        }
+      }
+    },
+    "Guilds.Empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No active guilds in this world"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma guilda ativa neste mundo"
           }
         }
       }
@@ -2016,26 +2041,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, pago até %2$@"
-          }
-        }
-      }
-    },
-    "Instagram" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instagram"
-          }
-        }
-      }
-    },
-    "Item" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Item"
           }
         }
       }
@@ -2210,6 +2215,12 @@
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2231,40 +2242,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nomes anteriores"
-          }
-        }
-      }
-    },
-    "Networking.Error.Description" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please pull-to-refresh to try again"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Por favor, tente novamente com o pull-to-refresh"
-          }
-        }
-      }
-    },
-    "Networking.Error.Title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sorry, we are having some issues 😞"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desculpe, estamos  com alguns problemas 😞"
           }
         }
       }
@@ -2501,16 +2478,6 @@
         }
       }
     },
-    "Note" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nota"
-          }
-        }
-      }
-    },
     "Oceania" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2633,22 +2600,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo de treino"
-          }
-        }
-      }
-    },
-    "OK" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
           }
         }
       }
@@ -3131,7 +3082,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Items do Rashid"
+            "value" : "Itens do Rashid"
           }
         }
       }
@@ -3153,29 +3104,36 @@
         }
       }
     },
+    "Rashid.Items.Search" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for an item"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar item"
+          }
+        }
+      }
+    },
     "Rashid.Location" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rashid is located on"
+            "value" : "Rashid is in"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rashid está localizado em"
-          }
-        }
-      }
-    },
-    "Reddit" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reddit"
+            "value" : "Rashid está em"
           }
         }
       }
@@ -3193,16 +3151,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Normal"
-          }
-        }
-      }
-    },
-    "Reload" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recarregar"
           }
         }
       }
@@ -3395,9 +3343,6 @@
         }
       }
     },
-    "Sorry, we got an error" : {
-
-    },
     "Sources" : {
       "localizations" : {
         "pt-BR" : {
@@ -3459,12 +3404,46 @@
         }
       }
     },
+    "Spells.SortBy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sort by"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenar por"
+          }
+        }
+      }
+    },
     "Statistics" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estatísticas"
+          }
+        }
+      }
+    },
+    "Statistics.Day %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last day · Kills: %1$@ · Player deaths: %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último dia · Abates: %1$@ · Mortes de jogadores: %2$@"
           }
         }
       }
@@ -3533,6 +3512,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abates por jogadores na última semana"
+          }
+        }
+      }
+    },
+    "Statistics.Week %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last week · Kills: %1$@ · Player deaths: %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última semana · Abates: %1$@ · Mortes de jogadores: %2$@"
           }
         }
       }
@@ -3822,16 +3818,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Today" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoje"
           }
         }
       }
@@ -4166,16 +4152,6 @@
         }
       }
     },
-    "Twitch" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twitch"
-          }
-        }
-      }
-    },
     "Utils.Level %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4206,16 +4182,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ jogadores online"
-          }
-        }
-      }
-    },
-    "Value" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valor"
           }
         }
       }
@@ -4253,23 +4219,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vocação não encontrada"
-          }
-        }
-      }
-    },
-    "Vocation.SortByLevel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sort by Level"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtrar por Nível"
           }
         }
       }
@@ -4664,26 +4613,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesquisar mundo"
-          }
-        }
-      }
-    },
-    "X" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "X"
-          }
-        }
-      }
-    },
-    "Youtube" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Youtube"
           }
         }
       }

@@ -8,15 +8,15 @@ import SwiftUI
 /// Rashid's week as a road from Monday to Sunday. The part already travelled is solid.
 struct RashidRouteView: View {
     
-    let today: RashidViewModel.RashidLocation
+    let today: RashidLocation
     
     private var todayIndex: Int {
-        return RashidViewModel.RashidLocation.week.firstIndex(of: today) ?? 0
+        return RashidLocation.week.firstIndex(of: today) ?? 0
     }
     
     var body: some View {
         GeometryReader { proxy in
-            let points = RashidViewModel.RashidLocation.week.indices.map { point(at: $0, width: proxy.size.width) }
+            let points = RashidLocation.week.indices.map { point(at: $0, width: proxy.size.width) }
             
             ZStack {
                 road(through: points[...todayIndex])
@@ -25,7 +25,7 @@ struct RashidRouteView: View {
                 road(through: points[todayIndex...])
                     .stroke(.themeGoldText, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [1, 7]))
                 
-                ForEach(Array(RashidViewModel.RashidLocation.week.enumerated()), id: \.element) { index, location in
+                ForEach(Array(RashidLocation.week.enumerated()), id: \.element) { index, location in
                     stop(at: index)
                         .position(points[index])
                     
@@ -81,7 +81,7 @@ struct RashidRouteView: View {
         }
     }
     
-    private func label(for location: RashidViewModel.RashidLocation) -> some View {
+    private func label(for location: RashidLocation) -> some View {
         VStack(spacing: -1) {
             Text(verbatim: location.shortDay)
             Text(verbatim: location.city)
@@ -96,11 +96,11 @@ struct RashidRouteView: View {
 /// The same week as a list, for larger text.
 struct RashidDaysView: View {
     
-    let today: RashidViewModel.RashidLocation
+    let today: RashidLocation
     
     var body: some View {
         VStack(spacing: 6) {
-            ForEach(RashidViewModel.RashidLocation.week, id: \.self) { location in
+            ForEach(RashidLocation.week, id: \.self) { location in
                 HStack {
                     Text(verbatim: location.shortDay)
                     Spacer()
@@ -114,9 +114,7 @@ struct RashidDaysView: View {
     
 }
 
-private extension RashidViewModel.RashidLocation {
-    
-    static let week: [Self] = [.monday, .tuesday, .wednesday, .thursday, .friday, .saturday, .sunday]
+private extension RashidLocation {
     
     var shortDay: String {
         return Calendar.current.shortStandaloneWeekdaySymbols[rawValue - 1]

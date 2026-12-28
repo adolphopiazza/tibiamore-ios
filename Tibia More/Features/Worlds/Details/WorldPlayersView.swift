@@ -13,51 +13,32 @@ struct WorldPlayersView: View {
     var body: some View {
         if !players.isEmpty {
             ThemeSection("Online.Players") {
-                LazyVStack(spacing: 0) {
-                    ForEach(players, id: \.name) { player in
-                        VStack(spacing: 0) {
-                            if player.name != players.first?.name {
-                                Divider()
-                                    .overlay(.themeLine)
-                            }
-                            
-                            NavigationLink(value: NavigationRoutes.Characters.details(of: player.name)) {
-                                row(for: player)
-                            }
-                            .buttonStyle(.plain)
+                ThemeList(players, id: \.name) { player in
+                    NavigationLink(value: NavigationRoutes.Characters.details(of: player.name)) {
+                        ThemeRow(isLink: true) {
+                            row(for: player)
                         }
                     }
+                    .buttonStyle(.plain)
                 }
-                .themeCard(padding: 14)
             }
         }
     }
     
+    @ViewBuilder
     private func row(for player: OnlinePlayersModel) -> some View {
-        HStack(spacing: 12) {
-            VocationShield(vocation: Vocation(name: player.vocation), width: 32)
-                .accessibilityHidden(true)
+        VocationShield(vocation: Vocation(name: player.vocation), width: 32)
+            .accessibilityHidden(true)
+        
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: player.name)
+                .appFont(.bodyBold)
             
-            VStack(alignment: .leading, spacing: 0) {
-                Text(verbatim: player.name)
-                    .appFont(.bodyBold)
-                
-                (Text("Utils.Level \(String(player.level))") + Text(verbatim: " · ") + Text(player.vocation.localized))
-                    .appFont(.secondary)
-                    .foregroundStyle(.themeSecondaryText)
-            }
-            .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            
-            Image(systemName: .SFImages.chevronRight)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.themeAccent)
-                .accessibilityHidden(true)
+            (Text("Utils.Level \(String(player.level))") + Text(verbatim: " · ") + Text(player.vocation.localized))
+                .appFont(.secondary)
+                .foregroundStyle(.themeSecondaryText)
         }
-        .padding(.vertical, 8)
-        .frame(minHeight: 56)
-        .contentShape(.rect)
-        .accessibilityElement(children: .combine)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
     
 }

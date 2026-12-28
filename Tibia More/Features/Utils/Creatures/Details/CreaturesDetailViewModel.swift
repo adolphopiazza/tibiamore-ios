@@ -10,33 +10,31 @@ import Foundation
 @Observable
 final class CreaturesDetailViewModel {
     
-    var isLoading: Bool = false
-    var hasError: Bool = false
-    var model: SpecificCreatureInfoModel?
-    let race: String
+    private(set) var creature: CardState<SpecificCreatureInfoModel> = .loading
     
-    init(creatureRace: String) {
-        self.race = creatureRace
-        
-        Task {
-            await fetch(race: self.race)
-        }
+    /// `nil` is today's boosted creature.
+    private let race: String?
+    
+    init(race: String?) {
+        self.race = race
     }
     
-    @MainActor func fetch(race: String) async {
-        defer {
-            self.isLoading = false
+    /// When a reload fails, it keeps the creature it already has, except the boosted one, which may be yesterday's.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        if case .failed = creature {
+            creature = .loading
         }
         
-        self.isLoading = true
-        
         do {
-            let result = try await UtilsService.shared.fetchCreature(race: race)
-            self.model = result
-            self.hasError = false
+            let service = UtilsService.shared
+            let race = if let race { race } else { try await service.fetchCreatures(isRefreshing: isRefreshing).boosted.race }
+            
+            creature = .loaded(try await service.fetchCreature(race: race, isRefreshing: isRefreshing))
         } catch {
             print("Some error occured on CreaturesDetailViewModel: \(error)")
-            self.hasError = true
+            if race != nil, case .loaded = creature { return }
+            creature = .failed
         }
     }
     

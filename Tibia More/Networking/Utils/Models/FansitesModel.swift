@@ -12,8 +12,8 @@ struct FansitesModel: Decodable {
 }
 
 struct FansitesInfoModel: Decodable {
-    let promoted: [FansiteModel]
-    let supported: [FansiteModel]
+    let promoted: [FansiteModel]?
+    let supported: [FansiteModel]?
 }
 
 struct FansiteModel: Decodable, Hashable, Equatable {
@@ -22,11 +22,11 @@ struct FansiteModel: Decodable, Hashable, Equatable {
     let fansiteItem: Bool
     let fansiteItemUrl: String
     let homepage: String
-    let languages: [String]
+    let languages: [String]?
     let logoUrl: String
     let name: String
     let socialMedia: FansiteSocialModel
-    let specials: [String]
+    let specials: [String]?
 }
 
 struct FansiteContentModel: Decodable, Hashable, Equatable {
