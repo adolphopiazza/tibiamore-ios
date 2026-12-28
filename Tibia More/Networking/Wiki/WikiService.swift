@@ -14,12 +14,12 @@ final class WikiService {
     init() {}
     
     /// The names of the pages found, with the best one first.
-    func fetch(text: String) async throws -> [String] {
+    func fetch(text: String, in language: AppLanguage.Languages) async throws -> [String] {
         let service = NetworkService<WikiModel>()
-        let query = searchQuery(for: text, in: AppLanguage.shared.getLanguage())
+        let query = searchQuery(for: text, in: language)
         
         do {
-            let result = try await service.fetch(baseURL: AppLanguage.shared.wikiSearchURL, url: query)
+            let result = try await service.fetch(baseURL: language.wikiSearchURL, url: query)
             return result.query.pages(for: text)
         } catch {
             print("Some error occurred in fetch on WikiService: \(error)")

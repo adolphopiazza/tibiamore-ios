@@ -142,6 +142,7 @@ This applies to everything you add or change. Older screens don't always comply,
 - Supported now: English (source) and Brazilian Portuguese. Planned: German, Polish, Spanish and Italian. Leave room for longer text.
 - No hardcoded user-facing text. Every string goes in `Common/Localizable.xcstrings` in every supported language (`/localize`).
 - Plain `String` values are only translated when they are shown with `.localized`.
+- Players can change the language inside the app (`AppLanguage`). SwiftUI texts follow by themselves. Dates and numbers need `.locale(.app)` or `.grouped`, and `String(localized:)` needs `bundle: .app`.
 - Tibia names stay as they are in the game: Rashid, characters, creatures, bosses, spells, items, cities and worlds.
 
 ## Before you say it's done

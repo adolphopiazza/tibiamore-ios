@@ -15,15 +15,15 @@ struct SpellsView: View {
         ThemeScreen(title: "Spells") {
             FieldRow(spacing: 8) {
                 ChoiceField(title: "Vocation", options: [nil] + Vocation.allCases, selection: $viewModel.vocation) { vocation in
-                    vocation?.name ?? String(localized: "All")
+                    vocation?.name ?? String(localized: "All", bundle: .app)
                 }
                 
                 ChoiceField(title: "Spells.SortBy", options: SpellsViewModel.Order.allCases, selection: $viewModel.order) { order in
                     switch order {
                     case .name:
-                        String(localized: "Name")
+                        String(localized: "Name", bundle: .app)
                     case .level:
-                        String(localized: "Level")
+                        String(localized: "Level", bundle: .app)
                     }
                 }
             }

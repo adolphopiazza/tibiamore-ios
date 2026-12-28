@@ -36,7 +36,7 @@ final class ExerciseCalculatorViewModel {
     
     func time(for training: ExerciseTraining) -> String {
         return Duration.seconds(training.seconds)
-            .formatted(.units(allowed: [.days, .hours, .minutes], width: .narrow, maximumUnitCount: 2))
+            .formatted(.units(allowed: [.days, .hours, .minutes], width: .narrow, maximumUnitCount: 2).locale(.app))
     }
     
     /// How many Tibia Coins the gold is worth, to compare with the price in the Store.

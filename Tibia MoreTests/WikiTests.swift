@@ -58,10 +58,10 @@ final class WikiTests: XCTestCase {
 
     @MainActor
     func testRecentPages() {
-        let saved = DefaultStorage.shared.retrieveArray(key: .recentWikiPages)
+        let saved: [WikiViewModel.RecentPage]? = DefaultStorage.shared.retrieveModel(key: .recentWikiPages)
         defer {
             if let saved {
-                DefaultStorage.shared.save(key: .recentWikiPages, value: saved)
+                DefaultStorage.shared.saveModel(key: .recentWikiPages, value: saved)
             } else {
                 DefaultStorage.shared.clear(key: .recentWikiPages)
             }

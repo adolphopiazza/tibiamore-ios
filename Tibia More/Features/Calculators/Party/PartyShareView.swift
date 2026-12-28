@@ -71,7 +71,7 @@ struct PartyShareView: View {
                 .padding(.top, 4)
                 .accessibilityHidden(true)
             
-            Text(verbatim: share.formatted(.percent.precision(.fractionLength(0))))
+            Text(verbatim: share.formatted(.percent.precision(.fractionLength(0)).locale(.app)))
                 .appFont(.bodyBold)
             
             Text(verbatim: member.name)

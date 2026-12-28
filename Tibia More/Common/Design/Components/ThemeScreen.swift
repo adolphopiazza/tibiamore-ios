@@ -48,6 +48,7 @@ struct ThemeScreen<Content: View, Actions: View>: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(isRoot ? .hidden : .automatic, for: .navigationBar)
+        .hidesBackButtonTitle()
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text(title)
@@ -73,6 +74,20 @@ extension ThemeScreen where Actions == EmptyView {
     
     init(title: LocalizedStringKey, isRoot: Bool = false, @ViewBuilder content: () -> Content) {
         self.init(title: title, isRoot: isRoot, content: content, actions: { EmptyView() })
+    }
+    
+}
+
+extension View {
+    
+    /// Before iOS 26, the back button shows the name of the previous screen, which stays in the old language after a change.
+    @ViewBuilder
+    func hidesBackButtonTitle() -> some View {
+        if #available(iOS 26, *) {
+            self // Already only an arrow. The role would also move the title to the side
+        } else {
+            toolbarRole(.editor)
+        }
     }
     
 }

@@ -72,7 +72,7 @@ enum NavigationRoutes {
         /// A page of the wiki in the app's language.
         static func page(_ title: String) -> Wiki {
             let path = title.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? title
-            return .browser(with: AppLanguage.shared.wikiDetailURL + path, title: title)
+            return .browser(with: AppLanguage.shared.language.wikiDetailURL + path, title: title)
         }
     }
     

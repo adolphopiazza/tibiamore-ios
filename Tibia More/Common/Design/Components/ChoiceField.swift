@@ -29,10 +29,27 @@ struct ChoiceField<Option: Hashable>: View {
         .buttonStyle(.plain)
         .sheet(isPresented: $isChoosing) {
             ThemeSheet(title: title) {
-                ThemeList(options, id: \.self) { option in
-                    row(for: option)
+                ChoiceList(options: options, selection: selection, name: name) { option in
+                    selection = option
+                    isChoosing = false
                 }
             }
+        }
+    }
+    
+}
+
+/// All options, with a mark on the chosen one.
+struct ChoiceList<Option: Hashable>: View {
+    
+    let options: [Option]
+    let selection: Option
+    let name: (Option) -> String
+    let choose: (Option) -> Void
+    
+    var body: some View {
+        ThemeList(options, id: \.self) { option in
+            row(for: option)
         }
     }
     
@@ -40,8 +57,7 @@ struct ChoiceField<Option: Hashable>: View {
         let isSelected = option == selection
         
         return Button {
-            selection = option
-            isChoosing = false
+            choose(option)
         } label: {
             ThemeRow {
                 Text(verbatim: name(option))

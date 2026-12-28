@@ -31,8 +31,8 @@ struct CreaturesDetailAboutView: View {
         ThemeSection("Character.Section.Information") {
             VStack(spacing: 8) {
                 FieldRow(spacing: 8) {
-                    InfoTile(title: "Creature.Hitpoints", value: Text(verbatim: creature.hitpoints.formatted()), systemImage: .SFImages.heart)
-                    InfoTile(title: "Creature.XP", value: Text(verbatim: creature.experiencePoints.formatted()), systemImage: .SFImages.star)
+                    InfoTile(title: "Creature.Hitpoints", value: Text(verbatim: creature.hitpoints.grouped), systemImage: .SFImages.heart)
+                    InfoTile(title: "Creature.XP", value: Text(verbatim: creature.experiencePoints.grouped), systemImage: .SFImages.star)
                 }
                 
                 elements(creature.weakness, title: "Creature.Weak", systemImage: .SFImages.bolt)
@@ -64,7 +64,7 @@ struct CreaturesDetailAboutView: View {
     }
     
     private func mana(_ mana: Int, title: LocalizedStringKey) -> some View {
-        InfoTile(title: title, value: Text("\(mana.formatted()) points of mana"), systemImage: .SFImages.wand)
+        InfoTile(title: title, value: Text("\(mana.grouped) points of mana"), systemImage: .SFImages.wand)
     }
     
     private func text(_ text: String, title: LocalizedStringKey) -> some View {

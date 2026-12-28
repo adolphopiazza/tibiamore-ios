@@ -18,7 +18,7 @@ struct WikiView: View {
             ThemeScreen(title: "TabBar.Wiki", isRoot: true) {
                 SearchField(title: "Wiki.Search", text: $viewModel.searchTerm)
                 
-                if viewModel.text.isEmpty {
+                if viewModel.currentSearch.text.isEmpty {
                     VStack(spacing: 20) {
                         if !viewModel.recentPages.isEmpty {
                             recentPages
@@ -42,7 +42,7 @@ struct WikiView: View {
                     }
                 }
             }
-            .task(id: viewModel.searchTerm) {
+            .task(id: viewModel.currentSearch) {
                 await viewModel.search()
             }
             .task(id: scenePhase) {

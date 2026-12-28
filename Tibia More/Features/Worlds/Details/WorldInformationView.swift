@@ -19,7 +19,7 @@ struct WorldInformationView: View {
                 
                 FieldRow(spacing: 8) {
                     InfoTile(title: "Online.Record",
-                             value: Text(verbatim: world.recordPlayers.formatted()),
+                             value: Text(verbatim: world.recordPlayers.grouped),
                              detail: Text(verbatim: world.recordDate.formatDate(with: .yyyyMMddTHHmmssZ)),
                              systemImage: .SFImages.trophy)
                     InfoTile(title: "Game.W.Type", value: Text(world.gameWorldType.localized), systemImage: .SFImages.globe)

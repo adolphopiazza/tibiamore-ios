@@ -25,7 +25,7 @@ struct WikiLibraryView: View {
                 VStack(spacing: 0) {
                     HStack(spacing: 12) {
                         ForEach(topics, id: \.self) { topic in
-                            NavigationLink(value: NavigationRoutes.Wiki.page(topic.page(in: AppLanguage.shared.getLanguage()))) {
+                            NavigationLink(value: NavigationRoutes.Wiki.page(topic.page(in: AppLanguage.shared.language))) {
                                 WikiBookView(topic: topic)
                             }
                             .buttonStyle(.plain)

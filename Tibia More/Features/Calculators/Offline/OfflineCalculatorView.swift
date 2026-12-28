@@ -56,7 +56,7 @@ struct OfflineCalculatorView: View {
         var facts = [ResultFact(title: "Offline.Time", value: viewModel.time(for: training))]
         
         if let date = viewModel.finishDate(for: training) {
-            facts.append(ResultFact(title: "Offline.ReadyOn", value: date.formatted(.dateTime.day().month().year())))
+            facts.append(ResultFact(title: "Offline.ReadyOn", value: date.formatted(.dateTime.day().month().year().locale(.app))))
         }
         
         return facts

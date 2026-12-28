@@ -15,6 +15,7 @@ final class DefaultStorage {
         case trainingChoices = "TrainingChoices"
         case calculatorsCharacter = "CalculatorsCharacter"
         case recentWikiPages = "RecentWikiPages"
+        case languages = "AppleLanguages" // The name is from iOS
     }
     
     static let shared = DefaultStorage()

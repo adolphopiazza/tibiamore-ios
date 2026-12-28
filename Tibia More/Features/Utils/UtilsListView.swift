@@ -8,6 +8,7 @@ import SwiftUI
 struct UtilsListView: View {
     
     @State private var viewModel = UtilsListViewModel()
+    @State private var isChoosingLanguage: Bool = false
     @Binding var navigationPath: NavigationPath
     
     var body: some View {
@@ -45,6 +46,10 @@ struct UtilsListView: View {
                     arch(for: .boostedCreature, title: "Today.BoostedCreature", icon: .utilsCreature)
                 }
             } actions: {
+                ThemeIconButton(title: "About.Language", systemImage: .SFImages.globe) {
+                    isChoosingLanguage = true
+                }
+                
                 ThemeIconButton(title: "About", systemImage: .SFImages.infoCircle) {
                     navigationPath.append(NavigationRoutes.Utils.about)
                 }
@@ -55,6 +60,7 @@ struct UtilsListView: View {
             .refreshable {
                 await viewModel.load(isRefreshing: true)
             }
+            .languageSheet(isPresented: $isChoosingLanguage)
             .utilsDestinations(navigationPath: $navigationPath)
             .worldsDestinations()
             .charactersDestinations(navigationPath: $navigationPath)

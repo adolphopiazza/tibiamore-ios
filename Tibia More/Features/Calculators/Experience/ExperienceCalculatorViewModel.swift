@@ -52,7 +52,7 @@ final class ExperienceCalculatorViewModel {
     }
     
     var huntingTime: String {
-        return Duration.seconds(hours * 3600).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
+        return Duration.seconds(hours * 3600).formatted(.units(allowed: [.hours, .minutes], width: .narrow).locale(.app))
     }
     
     /// The day the level is reached when the player starts today. `nil` when it is more than 100 years away.

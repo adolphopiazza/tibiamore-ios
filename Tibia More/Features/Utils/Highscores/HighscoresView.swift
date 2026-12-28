@@ -41,7 +41,7 @@ struct HighscoresView: View {
     private var filters: some View {
         FieldRow(spacing: 8) {
             ChoiceField(title: "World", options: viewModel.worlds, selection: $viewModel.filter.world) { world in
-                world == HighscoresViewModel.allWorlds ? String(localized: "All") : world
+                world == HighscoresViewModel.allWorlds ? String(localized: "All", bundle: .app) : world
             }
             
             ChoiceField(title: "Category", options: HighscoresCategories.allCases, selection: $viewModel.filter.category) { $0.title }
@@ -75,7 +75,7 @@ struct HighscoresView: View {
                 .appFont(.secondary)
                 .foregroundStyle(.themeSecondaryText)
             
-            Text(verbatim: "\(viewModel.filter.category.title): \(player.value.formatted())")
+            Text(verbatim: "\(viewModel.filter.category.title): \(player.value.grouped)")
                 .appFont(.secondaryBold)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -84,6 +84,7 @@ struct TabBarView: View {
                 .tag(TabBarItem.wiki.rawValue)
         }
         .tint(.themeAccent)
+        .environment(\.locale, .app)
     }
     
 }

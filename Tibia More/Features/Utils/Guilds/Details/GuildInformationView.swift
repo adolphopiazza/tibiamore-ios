@@ -37,7 +37,7 @@ struct GuildInformationView: View {
     }
     
     private func number(_ title: LocalizedStringKey, value: Int) -> some View {
-        InfoTile(title: title, value: Text(verbatim: value.formatted()), systemImage: .SFImages.person2)
+        InfoTile(title: title, value: Text(verbatim: value.grouped), systemImage: .SFImages.person2)
     }
     
 }

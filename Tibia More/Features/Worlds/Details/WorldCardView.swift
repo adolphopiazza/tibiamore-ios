@@ -13,7 +13,7 @@ struct WorldCardView: View {
     var body: some View {
         BannerCard(color: world.isOptionalPvP ? .themeBlue : .themeRed,
                    title: "Players.Online",
-                   number: world.playersOnline.formatted()) {
+                   number: world.playersOnline.grouped) {
             WorldShield(world: world, width: 118)
         } content: {
             VStack(alignment: .leading, spacing: 2) {

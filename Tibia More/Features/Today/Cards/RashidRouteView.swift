@@ -117,7 +117,9 @@ struct RashidDaysView: View {
 private extension RashidLocation {
     
     var shortDay: String {
-        return Calendar.current.shortStandaloneWeekdaySymbols[rawValue - 1]
+        var calendar = Calendar.current
+        calendar.locale = .app
+        return calendar.shortStandaloneWeekdaySymbols[rawValue - 1]
     }
     
 }

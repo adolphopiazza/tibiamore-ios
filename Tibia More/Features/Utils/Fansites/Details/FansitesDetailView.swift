@@ -98,7 +98,7 @@ private extension FansiteModel {
     
     /// The API sends codes, such as "pt".
     var languageNames: [String] {
-        return (languages ?? []).map { Locale.current.localizedString(forLanguageCode: $0)?.capitalized ?? $0 }
+        return (languages ?? []).map { Locale.app.localizedString(forLanguageCode: $0)?.capitalized ?? $0 }
     }
     
 }
@@ -106,9 +106,9 @@ private extension FansiteModel {
 private extension FansiteContentModel {
     
     var names: [String] {
-        return [statistics ? String(localized: "Statistics") : nil,
-                texts ? String(localized: "Texts") : nil,
-                tools ? String(localized: "Tools") : nil,
+        return [statistics ? String(localized: "Statistics", bundle: .app) : nil,
+                texts ? String(localized: "Texts", bundle: .app) : nil,
+                tools ? String(localized: "Tools", bundle: .app) : nil,
                 wiki ? "Wiki" : nil].compactMap { $0 }
     }
     

@@ -30,7 +30,7 @@ struct KillStatisticsTotalsView: View {
     }
     
     private func tile(_ title: LocalizedStringKey, value: Int, systemImage: String) -> some View {
-        InfoTile(title: title, value: Text(verbatim: value.formatted()), systemImage: systemImage)
+        InfoTile(title: title, value: Text(verbatim: value.grouped), systemImage: systemImage)
     }
     
 }
