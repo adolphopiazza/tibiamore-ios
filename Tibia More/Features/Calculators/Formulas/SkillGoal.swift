@@ -5,7 +5,7 @@
 
 import Foundation
 
-enum Skill: CaseIterable {
+enum Skill: String, CaseIterable, Codable {
     case magic
     case melee // Sword, axe and club
     case fist
@@ -19,7 +19,7 @@ enum Skill: CaseIterable {
 }
 
 /// A skill that a character wants to raise. The formulas come from "Formulae" and "Loyalty System" on TibiaWiki.
-struct SkillGoal {
+struct SkillGoal: Codable {
     
     var vocation: Vocation
     var skill: Skill

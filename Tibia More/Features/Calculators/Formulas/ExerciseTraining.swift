@@ -5,7 +5,7 @@
 
 import Foundation
 
-enum ExerciseWeapon: CaseIterable {
+enum ExerciseWeapon: String, CaseIterable, Codable {
     case regular
     case durable
     case lasting
@@ -21,15 +21,27 @@ enum ExerciseWeapon: CaseIterable {
         }
     }
     
-    /// The price from the NPCs.
+    /// The price from the NPCs, since 1 October 2026.
     var gold: Int {
         switch self {
         case .regular:
-            return 347_222
+            return 434_028
         case .durable:
-            return 1_250_000
+            return 1_562_500
         case .lasting:
-            return 10_000_000
+            return 12_500_000
+        }
+    }
+    
+    /// The price in the game's Store, in Tibia Coins.
+    var storeCoins: Int {
+        switch self {
+        case .regular:
+            return 25
+        case .durable:
+            return 90
+        case .lasting:
+            return 720
         }
     }
 }
@@ -40,6 +52,7 @@ struct ExerciseTraining {
     let charges: Int
     let weapons: Int
     let gold: Int
+    let storeCoins: Int
     let seconds: Int
     
     /// `nil` when the goal is out of reach, such as a very high magic level for a knight. The numbers would no longer fit in an `Int`.
@@ -52,6 +65,7 @@ struct ExerciseTraining {
         self.charges = Int(charges)
         self.weapons = (self.charges + weapon.charges - 1) / weapon.charges
         self.gold = weapons * weapon.gold
+        self.storeCoins = weapons * weapon.storeCoins
         self.seconds = self.charges * 2
     }
     

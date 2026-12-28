@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-enum Vocation: String, CaseIterable {
+enum Vocation: String, CaseIterable, Codable {
     case knight = "Knight"
     case paladin = "Paladin"
     case sorcerer = "Sorcerer"

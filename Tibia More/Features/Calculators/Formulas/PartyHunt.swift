@@ -25,9 +25,13 @@ struct PartyHunt {
     /// How long the hunt took, if the text says it.
     let minutes: Int?
     
+    func total(_ value: KeyPath<PartyMember, Int>) -> Int {
+        return members.reduce(0) { $0 + $1[keyPath: value] }
+    }
+    
     /// Between 0 and 1, such as the part of the party's damage that one member did.
     func share(of member: PartyMember, in value: KeyPath<PartyMember, Int>) -> Double {
-        let total = members.reduce(0) { $0 + $1[keyPath: value] }
+        let total = total(value)
         guard total > 0 else { return 0 }
         
         return Double(member[keyPath: value]) / Double(total)

@@ -173,4 +173,27 @@ final class PartyHuntTests: XCTestCase {
         XCTAssertLessThan(left.reduce(0, +), balances.count, file: file, line: line)
     }
 
+    // MARK: - Screen
+
+    @MainActor
+    func testScreenKeepsTheHuntWhenTheNextTextIsWrong() throws {
+        let viewModel = PartyHuntViewModel()
+        viewModel.read(text: "Hello")
+        XCTAssertNil(viewModel.hunt)
+        XCTAssertTrue(viewModel.hasError)
+
+        viewModel.read(text: text)
+        XCTAssertFalse(viewModel.hasError)
+
+        viewModel.read(text: "Hello")
+        XCTAssertTrue(viewModel.hasError)
+
+        let hunt = try XCTUnwrap(viewModel.hunt)
+        let payers = viewModel.payers(in: hunt)
+        XCTAssertEqual(payers.map(\.name), ["Kharsek"])
+        XCTAssertEqual(payers.first?.isLeader, true)
+        XCTAssertEqual(payers.first?.transfers.map(\.amount), [500_000, 500_000, 300_000])
+        XCTAssertEqual(hunt.total(\.loot), 2_400_000)
+    }
+
 }

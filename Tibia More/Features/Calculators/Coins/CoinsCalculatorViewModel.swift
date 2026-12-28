@@ -14,7 +14,14 @@ final class CoinsCalculatorViewModel {
         let pile: Int
     }
     
-    let priceRange = 1_000...1_000_000
+    static let priceRange = 1_000...1_000_000
+    
+    /// The price that the player typed last, or a usual one.
+    static var savedPrice: Int {
+        let price = DefaultStorage.shared.retrieveInt(key: .coinPrice) ?? 40_000
+        return min(max(price, priceRange.lowerBound), priceRange.upperBound)
+    }
+    
     let packs: [Pack] = [
         Pack(coins: 25, pile: 2),
         Pack(coins: 250, pile: 5),
@@ -26,15 +33,14 @@ final class CoinsCalculatorViewModel {
     var isFromCoins: Bool = true
     /// What the player has, in Tibia Coins or gold.
     var amount: Int = 250
-    var price: Int {
+    var price: Int = savedPrice {
         didSet {
             DefaultStorage.shared.save(key: .coinPrice, value: price)
         }
     }
     
-    init() {
-        let savedPrice = DefaultStorage.shared.retrieveInt(key: .coinPrice) ?? 40_000
-        self.price = min(max(savedPrice, priceRange.lowerBound), priceRange.upperBound)
+    var priceRange: ClosedRange<Int> {
+        return CoinsCalculatorViewModel.priceRange
     }
     
     var amountRange: ClosedRange<Int> {

@@ -11,26 +11,49 @@ struct ResultFact {
 }
 
 /// The answer of a calculator: one big number, and the facts that go with it.
-struct ResultCardView<Picture: View>: View {
+struct ResultCardView<Picture: View, Extra: View>: View {
     
-    let result: LocalizedStringKey
-    let detail: String
+    let caption: LocalizedStringKey?
+    let result: Text
+    let detail: Text
     let facts: [ResultFact]
     let color: Color
-    @ViewBuilder let picture: Picture
+    let picture: Picture
+    let extra: Extra
     
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    
+    init(caption: LocalizedStringKey? = nil,
+         result: Text,
+         detail: Text,
+         facts: [ResultFact],
+         color: Color,
+         @ViewBuilder picture: () -> Picture,
+         @ViewBuilder extra: () -> Extra = { EmptyView() }) {
+        self.caption = caption
+        self.result = result
+        self.detail = detail
+        self.facts = facts
+        self.color = color
+        self.picture = picture()
+        self.extra = extra()
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(result)
+                    if let caption {
+                        Text(caption)
+                            .appFont(.secondary)
+                    }
+                    
+                    result
                         .appFont(.number, size: 56)
                         .lineLimit(1)
                         .minimumScaleFactor(0.4)
                     
-                    Text(verbatim: detail)
+                    detail
                         .appFont(.bodyBold)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -42,30 +65,38 @@ struct ResultCardView<Picture: View>: View {
                 }
             }
             
-            Rectangle()
-                .fill(.themeCream.opacity(0.28))
-                .frame(height: 1)
+            extra
             
-            factsLayout {
-                ForEach(facts.indices, id: \.self) { index in
-                    if index > 0 {
-                        Spacer(minLength: 0)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(facts[index].title)
-                            .appFont(.small)
-                        
-                        Text(verbatim: facts[index].value)
-                            .appFont(.bodyBold)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
+            if !facts.isEmpty {
+                Rectangle()
+                    .fill(.themeCream.opacity(0.28))
+                    .frame(height: 1)
+                
+                factsRow
             }
         }
         .foregroundStyle(.themeCream)
         .padding(16)
         .background(color, in: .rect(cornerRadius: 22))
+    }
+    
+    private var factsRow: some View {
+        factsLayout {
+            ForEach(facts.indices, id: \.self) { index in
+                if index > 0 {
+                    Spacer(minLength: 0)
+                }
+                
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(facts[index].title)
+                        .appFont(.small)
+                    
+                    Text(verbatim: facts[index].value)
+                        .appFont(.bodyBold)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
     }
     
     private var factsLayout: AnyLayout {
@@ -80,8 +111,8 @@ struct ResultCardView<Picture: View>: View {
 
 private struct ResultCardPreview: View {
     var body: some View {
-        ResultCardView(result: "Experience.Days \(13)",
-                       detail: "186,847,500 EXP",
+        ResultCardView(result: Text("Experience.Days \(13)"),
+                       detail: Text(verbatim: "186,847,500 EXP"),
                        facts: [ResultFact(title: "Experience.HuntingTime", value: "37h 22min")],
                        color: .themeGreen) {
             Image(.levelStairs)

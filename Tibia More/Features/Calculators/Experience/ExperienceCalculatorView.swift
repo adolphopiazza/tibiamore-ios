@@ -7,17 +7,20 @@ import SwiftUI
 
 struct ExperienceCalculatorView: View {
     
-    @State private var viewModel = ExperienceCalculatorViewModel()
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var viewModel: ExperienceCalculatorViewModel
+    
+    init(level: Int? = nil) {
+        self._viewModel = State(initialValue: ExperienceCalculatorViewModel(level: level))
+    }
     
     var body: some View {
         ThemeScreen(title: "Calculators.Experience") {
-            fieldsLayout {
+            FieldRow {
                 StepperField(title: "Experience.YourLevel", value: $viewModel.level, range: viewModel.levelRange)
                 StepperField(title: "Experience.TargetLevel", value: $viewModel.target, range: viewModel.targetRange)
             }
             
-            fieldsLayout {
+            FieldRow {
                 StepperField(title: "Experience.PerHour",
                              value: $viewModel.experiencePerHour,
                              range: viewModel.experiencePerHourRange,
@@ -28,8 +31,8 @@ struct ExperienceCalculatorView: View {
                              range: viewModel.hoursPerDayRange)
             }
             
-            ResultCardView(result: "Experience.Days \(viewModel.days)",
-                           detail: viewModel.experienceNeeded.formattedNumber + " EXP",
+            ResultCardView(result: Text("Experience.Days \(viewModel.days)"),
+                           detail: Text(verbatim: viewModel.experienceNeeded.formattedNumber + " EXP"),
                            facts: facts,
                            color: .themeGreen) {
                 Image(.levelStairs)
@@ -51,14 +54,6 @@ struct ExperienceCalculatorView: View {
         }
         
         return facts
-    }
-    
-    private var fieldsLayout: AnyLayout {
-        if dynamicTypeSize.isAccessibilitySize {
-            return AnyLayout(VStackLayout(spacing: 12))
-        }
-        
-        return AnyLayout(HStackLayout(spacing: 12))
     }
     
 }
