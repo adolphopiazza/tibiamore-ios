@@ -24,12 +24,10 @@ final class AppLanguage {
         return getLanguage() == .en ? .TibiaFandom.detail: .TibiaWiki.detail
     }
     
-    private func getLanguage() -> Languages {
-        if let language = NSLocale.preferredLanguages.first {
-            return language.range(of: "en") != nil ? .en : .pt
-        }
-        
-        return .en // Fallback to default language
+    /// The language that the app is showing, so the wiki always matches its texts.
+    func getLanguage() -> Languages {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return language.hasPrefix("pt") ? .pt : .en
     }
     
 }

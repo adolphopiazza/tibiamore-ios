@@ -9,89 +9,136 @@ import SwiftUI
 
 struct WikiView: View {
     
-    @State private var viewModel: WikiViewModel = WikiViewModel()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var viewModel = WikiViewModel()
     @Binding var navigationPath: NavigationPath
-    @FocusState private var isKeyboardFocused: Bool
     
     var body: some View {
         NavigationStack(path: $navigationPath) {
-            Form {
-                ZStack {
-                    TextField("Wiki.Search", text: $viewModel.searchTerm)
-                        .autocorrectionDisabled()
-                        .keyboardType(.default)
-                        .focused($isKeyboardFocused)
-                    
-                    HStack {
-                        Spacer()
-                        
-                        Image(systemName: .SFImages.xCircleFill)
-                            .foregroundStyle(.quaternary)
-                            .onTapGesture {
-                                viewModel.searchTerm = ""
-                            }
-                            .opacity(viewModel.searchTerm.isEmpty ? 0 : 1)
-                    }
-                }
+            ThemeScreen(title: "TabBar.Wiki", isRoot: true) {
+                SearchField(title: "Wiki.Search", text: $viewModel.searchTerm)
                 
-                List(viewModel.searchResults, id: \.self) { text in
-                    if viewModel.searchResults.isEmpty {
-                        EmptyView() // workaround to not dismiss keyboard on first search
-                    } else {
-                        LabeledContent(text) {
-                            Image(systemName: .SFImages.chevronRight)
+                if viewModel.text.isEmpty {
+                    VStack(spacing: 20) {
+                        if !viewModel.recentPages.isEmpty {
+                            recentPages
                         }
-                        .contentShape(.rect)
-                        .onTapGesture {
-                            let url = AppLanguage.shared.wikiDetailURL + text
-                            navigationPath.append(NavigationRoutes.Wiki.browser(with: url, title: text))
+                        
+                        ThemeSection("Wiki.Library") {
+                            WikiLibraryView()
+                        }
+                        
+                        ThemeSection("Wiki.Today") {
+                            today
+                        }
+                    }
+                    .padding(.top, 4)
+                } else {
+                    TodayCard(state: viewModel.results, retry: viewModel.load) { pages in
+                        WikiResultsView(pages: pages) { page in
+                            viewModel.saveRecentPage(page)
+                            navigationPath.append(NavigationRoutes.Wiki.page(page))
                         }
                     }
                 }
             }
-            .scrollDisabled(viewModel.searchResults.isEmpty)
-            .fontDesign(.serif)
-            .navigationTitle(viewModel.viewTitle)
-            .onTapGesture {
-                self.isKeyboardFocused = false
+            .task(id: viewModel.searchTerm) {
+                await viewModel.search()
             }
-            .onChange(of: viewModel.searchTerm) { _, newValue in
-                Task {
-                    if !newValue.isEmpty {
-                        await viewModel.fetch()
-                    } else {
-                        viewModel.searchResults = []
-                    }
-                }
+            .task(id: scenePhase) {
+                // Also when the player comes back to the app, maybe on another day
+                guard scenePhase == .active else { return }
+                await viewModel.loadToday()
             }
-            .onSubmit {
-                if viewModel.searchTerm.isEmpty {
-                    viewModel.searchResults = []
-                }
-            }
-            .overlay {
-                if viewModel.searchResults.isEmpty && !viewModel.isLoading {
-                    ContentUnavailableView(viewModel.searchTerm.isEmpty ? "Wiki" : "Wiki.NoResults",
-                                           systemImage: .SFImages.book,
-                                           description: Text(viewModel.searchTerm.isEmpty ? "Wiki.StartSearch" : "Wiki.NewSearch"))
-                }
-            }
-            .navigationDestination(for: NavigationRoutes.Wiki.self) { route in
-                switch route {
-                case .browser(let url, let title):
-                    if #available(iOS 26.0, *) {
-                        BrowserWebView(navigationPath: $navigationPath, url: url, title: title)
-                    } else {
-                        BrowserView(navigationPath: $navigationPath, url: url)
-                    }
-                }
-            }
+            .wikiDestinations(navigationPath: $navigationPath)
         }
     }
+    
+    private var recentPages: some View {
+        VStack(spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle("Wiki.Recent")
+                
+                Button {
+                    viewModel.clearRecentPages()
+                } label: {
+                    Text("Wiki.ClearRecent")
+                        .appFont(.bodyBold)
+                        .foregroundStyle(.themeAccent)
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .padding(.vertical, -8)
+            }
+            .padding(.horizontal, 4)
+            
+            ScrollView(.horizontal) {
+                HStack(spacing: 8) {
+                    ForEach(viewModel.recentPages, id: \.self) { page in
+                        NavigationLink(value: NavigationRoutes.Wiki.page(page)) {
+                            recentPage(page)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+            .scrollIndicators(.hidden)
+            .padding(.horizontal, -16) // Scrolls to the edges of the screen
+        }
+    }
+    
+    private func recentPage(_ page: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: .SFImages.clock)
+                .foregroundStyle(.themeAccent)
+                .accessibilityHidden(true)
+            
+            Text(verbatim: page)
+                .lineLimit(1)
+        }
+        .appFont(.bodyBold)
+        .padding(.horizontal, 14)
+        .frame(minHeight: 44)
+        .background(.themeCard, in: .capsule)
+        .contentShape(.capsule)
+    }
+    
+    private var today: some View {
+        FieldRow(spacing: 10) {
+            NavigationLink(value: NavigationRoutes.Wiki.page("Rashid")) {
+                UtilsArch(title: Text(verbatim: "Rashid"), icon: .moneyBag)
+            }
+            
+            monster(viewModel.boss, title: "Today.BoostedBoss", icon: .utilsBoss)
+            monster(viewModel.creature, title: "Today.BoostedCreature", icon: .utilsCreature)
+        }
+        .buttonStyle(.plain)
+    }
+    
+    /// Until the name loads, it says only what it is, and doesn't open anything.
+    private func monster(_ name: String?, title: LocalizedStringKey, icon: ImageResource) -> some View {
+        NavigationLink(value: name.map(NavigationRoutes.Wiki.page)) {
+            if let name {
+                UtilsArch(title: Text(verbatim: name), icon: icon)
+                    .keepsWordsWhole(in: name)
+            } else {
+                UtilsArch(title: Text(title), icon: icon)
+            }
+        }
+        .disabled(name == nil)
+        .accessibilityHint(name == nil ? Text(verbatim: "") : Text(title))
+    }
+    
 }
 
-#Preview {
-    NavigationStack {
-        WikiView(navigationPath: Binding.constant(NavigationPath()))
-    }
+#Preview("Light Mode") {
+    WikiView(navigationPath: Binding.constant(NavigationPath()))
+        .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    WikiView(navigationPath: Binding.constant(NavigationPath()))
+        .preferredColorScheme(.dark)
 }

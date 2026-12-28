@@ -54,10 +54,5 @@ extension String {
             static let guilds = "guilds/"
             static let guild = "guild/"
         }
-        
-        struct Wiki {
-            // I know I should be doing this by URL query parameters, but 🥱
-            static let search = "action=query&list=search&format=json&srsearch="
-        }
     }
 }

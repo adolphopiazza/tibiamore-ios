@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Filters what is already on the screen while the player types.
+/// Searches while the player types.
 struct SearchField: View {
     
     let title: LocalizedStringKey

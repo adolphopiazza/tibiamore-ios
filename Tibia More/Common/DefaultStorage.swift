@@ -14,6 +14,7 @@ final class DefaultStorage {
         case coinPrice = "TibiaCoinPrice"
         case trainingChoices = "TrainingChoices"
         case calculatorsCharacter = "CalculatorsCharacter"
+        case recentWikiPages = "RecentWikiPages"
     }
     
     static let shared = DefaultStorage()

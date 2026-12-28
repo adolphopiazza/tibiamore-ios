@@ -69,7 +69,7 @@ struct UtilsListView: View {
     
     private func arch(for item: UtilsListViewModel.Utils, title: LocalizedStringKey, icon: ImageResource) -> some View {
         link(to: item) {
-            UtilsArch(title: title, icon: icon)
+            UtilsArch(title: Text(title), icon: icon)
         }
     }
     
