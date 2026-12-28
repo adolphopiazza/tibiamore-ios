@@ -31,11 +31,10 @@ final class UtilsService {
     }
     
     func fetchCreatures() async throws -> CreaturesInfoModel {
-        let service = NetworkService<CreaturesModel>()
-        
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.creatures)
-            return result.creatures
+            return try await ResponseCache.shared.value(for: .Endpoints.Utils.creatures, lasting: .untilServerSave) {
+                try await NetworkService<CreaturesModel>().fetch(url: .Endpoints.Utils.creatures).creatures
+            }
         } catch {
             print("Some error on Utils service, fetchCreatures: \(error)")
             throw error
@@ -55,11 +54,10 @@ final class UtilsService {
     }
     
     func fetchBoostableBosses() async throws -> BoostableBossesInfoModel {
-        let service = NetworkService<BoostableBossesModel>()
-        
         do {
-            let result = try await service.fetch(url: .Endpoints.Utils.boostable)
-            return result.boostableBosses
+            return try await ResponseCache.shared.value(for: .Endpoints.Utils.boostable, lasting: .untilServerSave) {
+                try await NetworkService<BoostableBossesModel>().fetch(url: .Endpoints.Utils.boostable).boostableBosses
+            }
         } catch {
             print("Some error on Utils service, fetchBoostableBosses: \(error)")
             throw error

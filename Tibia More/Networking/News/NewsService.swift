@@ -13,16 +13,16 @@ final class NewsService {
     
     init() {}
     
-    func fetch(endpoint: String = .Endpoints.News.latest) async throws -> [NewsInformationModel] {
-        let service = NetworkService<NewsModel>()
-        
+    func fetch(endpoint: String = .Endpoints.News.latest, isRefreshing: Bool = false) async throws -> [NewsInformationModel] {
         do {
-            let result = try await service.fetch(url: endpoint)
-            guard let news = result.news else {
-                throw APIErrors.errorOnAPI
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(10), isRefreshing: isRefreshing) {
+                let result = try await NetworkService<NewsModel>().fetch(url: endpoint)
+                guard let news = result.news else {
+                    throw APIErrors.errorOnAPI
+                }
+                
+                return news
             }
-            
-            return news
         } catch {
             print("Some error occured on news service: \(error)")
             throw error

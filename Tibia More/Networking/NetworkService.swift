@@ -20,10 +20,16 @@ final class NetworkService<T: Decodable> {
             throw APIErrors.malformedURL
         }
         
+        #if DEBUG
+        if baseURL == .tibiaDataURL {
+            await DevServerQueue.shared.waitForTurn()
+        }
+        #endif
+        
         do {
             let (data, response) = try await URLSession.shared.data(from: url)
             
-            if let httpCode = response as? HTTPURLResponse, 500...599 ~= httpCode.statusCode {
+            if let httpCode = response as? HTTPURLResponse, 500...599 ~= httpCode.statusCode || httpCode.statusCode == 429 { // 429 is too many requests
                 throw APIErrors.serverError(httpCode: httpCode.statusCode)
             }
             
@@ -43,3 +49,20 @@ final class NetworkService<T: Decodable> {
     }
     
 }
+
+#if DEBUG
+/// The dev server refuses more than one request per second, so they wait for their turn. Production has no such limit.
+private actor DevServerQueue {
+    
+    static let shared = DevServerQueue()
+    
+    private var nextTurn: Date = .distantPast
+    
+    func waitForTurn() async {
+        let turn = max(nextTurn, .now)
+        nextTurn = turn.addingTimeInterval(1.1)
+        try? await Task.sleep(for: .seconds(max(turn.timeIntervalSinceNow, 0)))
+    }
+    
+}
+#endif

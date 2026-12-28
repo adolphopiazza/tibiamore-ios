@@ -45,7 +45,10 @@ struct TabBarView: View {
     
     var body: some View {
         TabView(selection: selectionBinding) {
-            TabBarItem.today.view(path: $todayPath)
+            TabBarItem.today.view(path: $todayPath, showCharacters: {
+                charactersPath = NavigationPath()
+                selectedIndex = TabBarItem.characters.rawValue
+            })
                 .tabItem {
                     Label(TabBarItem.today.title.localized,
                           image: TabBarItem.today.image)

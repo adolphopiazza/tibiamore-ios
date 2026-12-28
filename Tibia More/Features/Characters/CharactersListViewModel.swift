@@ -32,16 +32,16 @@ final class CharactersListViewModel {
         
         if isRefreshing {
             self.characters.removeAll()
-            await fetch(characters: savedCharacters)
+            await fetch(characters: savedCharacters, isRefreshing: true)
         }
     }
     
-    private func fetch(characters: [String]) async {
+    private func fetch(characters: [String], isRefreshing: Bool = false) async {
         self.isLoading = true
         
         for character in characters {
-            await fetch(name: character)
-            let players = await playersOnlineFrom(world: self.characters.last?.character.world ?? "")
+            await fetch(name: character, isRefreshing: isRefreshing)
+            let players = await playersOnlineFrom(world: self.characters.last?.character.world ?? "", isRefreshing: isRefreshing)
             
             if !players.isEmpty {
                 self.characters[self.characters.count - 1].isOnline = players.contains(where: { $0.name == character })
@@ -51,18 +51,18 @@ final class CharactersListViewModel {
         self.isLoading = false
     }
     
-    private func fetch(name: String) async {
+    private func fetch(name: String, isRefreshing: Bool) async {
         do {
-            let model = try await CharactersService.shared.fetch(name: name)
+            let model = try await CharactersService.shared.fetch(name: name, isRefreshing: isRefreshing)
             characters.append(model)
         } catch {
             print("Some error: \(error)")
         }
     }
     
-    private func playersOnlineFrom(world name: String) async -> [OnlinePlayersModel] {
+    private func playersOnlineFrom(world name: String, isRefreshing: Bool) async -> [OnlinePlayersModel] {
         do {
-            let model = try await WorldsService.shared.fetch(world: name)
+            let model = try await WorldsService.shared.fetch(world: name, isRefreshing: isRefreshing)
             return model.onlinePlayers
         } catch {
             print("Some world error: \(error)")

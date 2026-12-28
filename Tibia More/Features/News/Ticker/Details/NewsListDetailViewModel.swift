@@ -11,7 +11,7 @@ import SwiftUI
 final class NewsListDetailViewModel {
     
     var detailedNews: NewsDetailInformationModel
-    var isLoading: Bool = false
+    var isLoading: Bool = true // The view starts loading as soon as it appears
     var hasError: Bool = false
     
     let newsID: Int
@@ -19,10 +19,11 @@ final class NewsListDetailViewModel {
     init(newsID: Int) {
         self.detailedNews = NewsDetailInformationModel()
         self.newsID = newsID
-        
-        Task {
-            await self.fetch()
-        }
+    }
+    
+    @MainActor func fetchIfNeeded() async {
+        guard detailedNews.id != newsID else { return }
+        await fetch()
     }
     
     @MainActor func fetch() async {
