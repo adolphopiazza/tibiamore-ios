@@ -2,36 +2,45 @@
 //  CharactersSearchViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 17/12/23.
-//
 
-import SwiftUI
+import Foundation
 
 @Observable
 final class CharactersSearchViewModel {
     
-    let viewTitle = "Character.Search.Find"
+    var characterName: String = "" {
+        didSet { error = nil }
+    }
+    private(set) var isLoading: Bool = false
+    private(set) var error: LocalizedStringResource?
     
-    var characterName: String = ""
-    var isLoading: Bool = false
-    var hasError: Bool = false
-    var model: CharacterModel?
+    var trimmedName: String {
+        return characterName.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
     
-    @MainActor func fetchAllInfo() async {
+    /// The character's name as it is in the game, or `nil` when it wasn't found.
+    @MainActor
+    func search() async -> String? {
+        guard !trimmedName.isEmpty, !isLoading else { return nil }
+        
         defer {
-            self.isLoading = false
+            isLoading = false
         }
         
-        self.isLoading = true
-        self.model = nil
+        isLoading = true
+        error = nil
         
         do {
-            let character = try await CharactersService.shared.fetchWithStatus(name: characterName)
-            self.model = character
+            let model = try await CharactersService.shared.fetchWithStatus(name: trimmedName)
+            return model.character.name
+        } catch APIErrors.errorOnAPI {
+            error = "Character.Search.NotFound"
         } catch {
-            print("Some error occured on characters search view model, fetchAllInfo: \(error)")
-            self.hasError = true
+            print("Some error: \(error)")
+            self.error = "Today.LoadError"
         }
+        
+        return nil
     }
     
 }

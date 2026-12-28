@@ -2,61 +2,43 @@
 //  CharactersListViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 17/12/23.
-//
 
-import SwiftUI
+import Foundation
 
 @Observable
 final class CharactersListViewModel {
     
-    let viewTitle = "Characters.ViewTitle"
+    let savedCharacters = SavedCharacters()
+    var selectedName: String?
     
-    private(set) var characters: [CharacterModel] = []
-    private(set) var isLoading = false
-    
-    /// The saved names that `characters` was loaded from.
-    private var loadedNames: [String] = []
-    /// Tells a load that a newer one has started, or that the list was cleared.
-    private var currentLoad = 0
+    /// The first one until the player selects another.
+    var selected: CharacterEntry? {
+        return savedCharacters.list.first(where: { $0.name == selectedName }) ?? savedCharacters.list.first
+    }
     
     @MainActor
-    func checkUserDefaults(isRefreshing: Bool = false) async {
-        let names = DefaultStorage.shared.retrieveArray(key: .character) ?? []
-        guard isRefreshing || names != loadedNames else { return }
+    func load(isRefreshing: Bool = false) async {
+        let oldNames = savedCharacters.list.map(\.name)
+        savedCharacters.readNames()
         
-        currentLoad += 1
-        let load = currentLoad
-        isLoading = true
-        
-        var loaded: [CharacterModel] = []
-        var hasFailed = false
-        
-        for name in names {
-            do {
-                loaded.append(try await CharactersService.shared.fetchWithStatus(name: name, isRefreshing: isRefreshing))
-            } catch APIErrors.errorOnAPI {
-                print("No character with the name \(name)")
-            } catch {
-                hasFailed = true
-                loaded += characters.filter { $0.character.name == name }
-            }
-            
-            guard load == currentLoad else { return }
+        // One that was just saved is the one the player wants to see
+        if let new = savedCharacters.list.last(where: { !oldNames.contains($0.name) }) {
+            selectedName = new.name
         }
         
-        characters = loaded
-        loadedNames = hasFailed ? [] : names // So that the next visit tries again
-        isLoading = false
+        await savedCharacters.load(isRefreshing: isRefreshing)
+    }
+    
+    @MainActor
+    func remove(name: String) {
+        _ = DefaultStorage.shared.removeString(value: name, from: .character)
+        savedCharacters.readNames()
     }
     
     @MainActor
     func clear() {
         DefaultStorage.shared.clear(key: .character)
-        currentLoad += 1
-        characters = []
-        loadedNames = []
-        isLoading = false
+        savedCharacters.readNames()
     }
     
 }

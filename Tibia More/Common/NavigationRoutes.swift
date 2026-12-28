@@ -29,8 +29,8 @@ enum NavigationRoutes {
     
     enum Characters: Hashable {
         case search
-        case detailsFromSearch(with: CharacterModel)
-        case details(with: CharacterModel)
+        /// After saving a character found in the search, its screen closes together with the search.
+        case details(of: String, isFromSearch: Bool = false)
     }
     
     enum Calculators: Hashable {
@@ -39,7 +39,6 @@ enum NavigationRoutes {
     
     enum Worlds: Hashable {
         case details(of: String)
-        case characterDetails(with: CharacterModel)
     }
     
     enum Utils: Hashable {
@@ -65,10 +64,6 @@ enum NavigationRoutes {
         
         enum About: Hashable {
             case browser(with: String, title: String)
-        }
-        
-        enum Highscores: Hashable {
-            case characterDetails(with: CharacterModel)
         }
     }
     

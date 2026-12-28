@@ -32,7 +32,8 @@ struct UtilsListView: View {
             }
             .navigationTitle(viewModel.viewTitle.localized)
             .utilsDestinations(navigationPath: $navigationPath)
-            .worldsDestinations(navigationPath: $navigationPath)
+            .worldsDestinations()
+            .charactersDestinations(navigationPath: $navigationPath)
         }
     }
 }

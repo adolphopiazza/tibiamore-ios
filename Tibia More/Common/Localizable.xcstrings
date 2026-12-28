@@ -48,36 +48,19 @@
         }
       }
     },
-    "Account.Achievements" : {
+    "Account" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Account Achievements"
+            "value" : "Account"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conquistas da Conta"
-          }
-        }
-      }
-    },
-    "Account.Information" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Account Information"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informações da Conta"
+            "value" : "Conta"
           }
         }
       }
@@ -116,6 +99,23 @@
         }
       }
     },
+    "Achievement.Grade %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grade %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grau %lld"
+          }
+        }
+      }
+    },
     "Achievement.Points" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -128,7 +128,24 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conquistas"
+            "value" : "Pontos de conquista"
+          }
+        }
+      }
+    },
+    "Achievement.Secret" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secret"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secreta"
           }
         }
       }
@@ -201,23 +218,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
-          }
-        }
-      }
-    },
-    "App.Sorry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sorry 😞"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desculpe 😞"
           }
         }
       }
@@ -551,36 +551,19 @@
         }
       }
     },
-    "Character.Information" : {
+    "Character.Main %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Character Information"
+            "value" : "%@, main character"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informações do Personagem"
-          }
-        }
-      }
-    },
-    "Character.Loading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading characters..."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carregando personagens..."
+            "value" : "%@, personagem principal"
           }
         }
       }
@@ -659,30 +642,81 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\nIt seems this character does not exist\nPlease try again"
+            "value" : "There is no character with this name."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\nParece que esse personagem não existe\nPor favor tente novamente"
+            "value" : "Não existe nenhum personagem com esse nome."
           }
         }
       }
     },
-    "Character.TapToSearch" : {
+    "Character.Section.Achievements" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the top right icon to search for a character"
+            "value" : "Achievements"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque no ícone superior direito para pesquisar um personagem"
+            "value" : "Conquistas"
+          }
+        }
+      }
+    },
+    "Character.Section.Information" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações"
+          }
+        }
+      }
+    },
+    "Character.Section.Others" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Characters on this account"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personagens desta conta"
+          }
+        }
+      }
+    },
+    "Characters.Add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar"
           }
         }
       }
@@ -738,6 +772,23 @@
         }
       }
     },
+    "Characters.Missing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This character doesn't exist anymore. It may have been deleted."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este personagem não existe mais. Ele pode ter sido excluído."
+          }
+        }
+      }
+    },
     "Characters.NoFound" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -751,6 +802,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum personagem encontrado"
+          }
+        }
+      }
+    },
+    "Characters.View" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View character"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver personagem"
           }
         }
       }
@@ -1272,23 +1340,6 @@
         }
       }
     },
-    "Error.Fetch" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\nWe couldn't fetch data for this character\nPlease try again"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "\nNão foi possível carregar os dados desse personagem\nPor favor tente novamente"
-          }
-        }
-      }
-    },
     "Error.NoData" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1302,23 +1353,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados não encontrados 😟"
-          }
-        }
-      }
-    },
-    "Error.NoPlayerData" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We were unable to get this player data\nPlease try again"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível carregar os dados desse personagem\nPor favor tente novamente"
           }
         }
       }
@@ -1666,6 +1700,23 @@
         }
       }
     },
+    "female" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Female"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feminino"
+          }
+        }
+      }
+    },
     "Filters" : {
       "localizations" : {
         "pt-BR" : {
@@ -1682,6 +1733,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formula"
+          }
+        }
+      }
+    },
+    "Free Account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
           }
         }
       }
@@ -1709,6 +1777,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de mundo"
+          }
+        }
+      }
+    },
+    "Guild" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guild"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guilda"
           }
         }
       }
@@ -1798,23 +1883,6 @@
         }
       }
     },
-    "Guild.Membership" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guild Membership"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Associação a Guild"
-          }
-        }
-      }
-    },
     "Guild.Paid" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1897,6 +1965,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Casa"
+          }
+        }
+      }
+    },
+    "House.PaidUntil %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, paid until %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, pago até %2$@"
           }
         }
       }
@@ -2039,7 +2124,24 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pontos de lealdade"
+            "value" : "Título de lealdade"
+          }
+        }
+      }
+    },
+    "male" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Male"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masculino"
           }
         }
       }
@@ -2095,23 +2197,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nomes anteriores"
-          }
-        }
-      }
-    },
-    "Name.NoFound" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No name found"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nome não encontrado"
           }
         }
       }
@@ -2878,6 +2963,23 @@
         }
       }
     },
+    "Premium Account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium"
+          }
+        }
+      }
+    },
     "Premium.Only" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3115,13 +3217,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save on list"
+            "value" : "Save character"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvar na lista"
+            "value" : "Salvar personagem"
           }
         }
       }
@@ -3632,19 +3734,43 @@
         }
       }
     },
-    "Titles.Unlocked" : {
+    "Titles.Unlocked %lld" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlocked Titles"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unlocked title"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unlocked titles"
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Títulos Desbloqueados"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld título desbloqueado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld títulos desbloqueados"
+                }
+              }
+            }
           }
         }
       }

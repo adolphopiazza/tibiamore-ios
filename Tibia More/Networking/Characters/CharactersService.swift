@@ -14,7 +14,9 @@ final class CharactersService {
     init() {}
     
     func fetch(name: String, isRefreshing: Bool = false) async throws -> CharacterModel {
-        let endpoint = String.Endpoints.Characters.details + name
+        // Players type names in the search: a "/" or "?" would ask for something else, and other capitals would ask again
+        let path = name.lowercased().addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? name
+        let endpoint = String.Endpoints.Characters.details + path
         
         do {
             // Also remembers that a character doesn't exist

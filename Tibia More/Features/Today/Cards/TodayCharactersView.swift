@@ -10,7 +10,7 @@ struct TodayCharactersView: View {
     
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     
-    let characters: [TodayViewModel.SavedCharacter]
+    let characters: [CharacterEntry]
     let showAll: () -> Void
     let retry: (String) async -> Void
     
@@ -61,55 +61,42 @@ struct TodayCharactersView: View {
     }
     
     @ViewBuilder
-    private func cell(for character: TodayViewModel.SavedCharacter) -> some View {
+    private func cell(for character: CharacterEntry) -> some View {
         switch character.state {
-        case .loading:
-            shield(name: character.name, vocation: nil) {
-                ProgressView()
-            }
         case .loaded(let model):
-            NavigationLink(value: NavigationRoutes.Characters.details(with: model)) {
-                shield(name: character.name, vocation: model.character.vocation.flatMap { Vocation(name: $0) }) {
+            NavigationLink(value: NavigationRoutes.Characters.details(of: character.name)) {
+                CharacterShieldView(character: character) {
                     if let isOnline = model.isOnline {
                         OnlineStatusLabel(isOnline: isOnline)
                     }
                 }
             }
             .buttonStyle(.plain)
-        case .failed where character.isMissing:
-            shield(name: character.name, vocation: nil) {
-                Text("Today.CharacterNotFound")
-                    .appFont(.small)
-                    .foregroundStyle(.themeSecondaryText)
-            }
-        case .failed:
+        case .failed where !character.isMissing:
             Button {
                 Task { await retry(character.name) }
             } label: {
-                shield(name: character.name, vocation: nil) {
+                CharacterShieldView(character: character) {
                     Text("App.TryAgain")
                         .appFont(.secondaryBold)
                         .foregroundStyle(.themeAccent)
                 }
             }
             .buttonStyle(.plain)
+        case .loading, .failed:
+            NavigationLink(value: NavigationRoutes.Characters.details(of: character.name)) {
+                CharacterShieldView(character: character) {
+                    if character.isMissing {
+                        Text("Today.CharacterNotFound")
+                            .appFont(.small)
+                            .foregroundStyle(.themeSecondaryText)
+                    } else {
+                        ProgressView()
+                    }
+                }
+            }
+            .buttonStyle(.plain)
         }
-    }
-    
-    private func shield(name: String, vocation: Vocation?, @ViewBuilder status: () -> some View) -> some View {
-        VStack(spacing: 4) {
-            VocationShield(vocation: vocation)
-                .accessibilityHidden(true)
-            
-            Text(verbatim: name)
-                .appFont(.secondaryBold)
-            
-            status()
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .contentShape(.rect)
-        .accessibilityElement(children: .combine)
     }
     
 }

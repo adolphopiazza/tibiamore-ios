@@ -10,7 +10,6 @@ import SwiftUI
 struct WorldsDetailsView: View {
     
     @State var viewModel: WorldsDetailsViewModel
-    @Binding var navigationPath: NavigationPath
     
     var body: some View {
         Form {
@@ -35,28 +34,19 @@ struct WorldsDetailsView: View {
             
             Section("Online.Players") {
                 List(viewModel.model?.onlinePlayers ?? [], id: \.name) { player in
-                    VStack(alignment: .leading) {
-                        Text(player.name)
-                            .font(.title)
-                        
-                        LabeledContent("Level", value: String(player.level))
-                        LabeledContent("Vocation", value: player.vocation)
-                    }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        Task {
-                            await viewModel.fetchCharacter(name: player.name)
+                    NavigationLink(value: NavigationRoutes.Characters.details(of: player.name)) {
+                        VStack(alignment: .leading) {
+                            Text(player.name)
+                                .font(.title)
                             
-                            if let model = viewModel.characterModel, !viewModel.errorLoadingCharacter {
-                                self.navigationPath.append(NavigationRoutes.Worlds.characterDetails(with: model))
-                            }
+                            LabeledContent("Level", value: String(player.level))
+                            LabeledContent("Vocation", value: player.vocation)
                         }
                     }
                 }
             }
             .opacity(viewModel.opacity)
         }
-        .disabled(viewModel.isLoadingCharacter)
         .fontDesign(.serif)
         .navigationTitle(viewModel.model?.name ?? "")
         .refreshable {
@@ -64,7 +54,7 @@ struct WorldsDetailsView: View {
             await viewModel.fetch(viewModel.world, isRefreshing: true)
         }
         .overlay {
-            if viewModel.isLoading || viewModel.isLoadingCharacter {
+            if viewModel.isLoading {
                 ProgressView()
             }
             
@@ -74,19 +64,10 @@ struct WorldsDetailsView: View {
                                        description: Text("Networking.Error.Description"))
             }
         }
-        .alert("App.Sorry", isPresented: $viewModel.errorLoadingCharacter) {
-            Button("OK", action: {
-                viewModel.errorLoadingCharacter = false
-            })
-        } message: {
-            Text("Error.NoPlayerData")
-        }
-
     }
     
 }
 
 #Preview {
-    WorldsDetailsView(viewModel: WorldsDetailsViewModel(world: "Belobra"),
-                      navigationPath: Binding.constant(NavigationPath()))
+    WorldsDetailsView(viewModel: WorldsDetailsViewModel(world: "Belobra"))
 }

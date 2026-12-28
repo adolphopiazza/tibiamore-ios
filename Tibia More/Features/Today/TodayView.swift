@@ -58,7 +58,7 @@ struct TodayView: View {
             }
             .newsDestinations(navigationPath: $navigationPath)
             .charactersDestinations(navigationPath: $navigationPath)
-            .worldsDestinations(navigationPath: $navigationPath)
+            .worldsDestinations()
             .utilsDestinations(navigationPath: $navigationPath)
         }
     }
@@ -112,8 +112,8 @@ struct TodayView: View {
                 }
             }
             
-            TodayCharactersView(characters: viewModel.characters, showAll: showCharacters) { name in
-                await viewModel.loadCharacter(name: name)
+            TodayCharactersView(characters: viewModel.savedCharacters.list, showAll: showCharacters) { name in
+                await viewModel.savedCharacters.loadCharacter(name: name)
             }
             
             TodayCard(state: viewModel.worlds, retry: viewModel.loadWorlds) { worlds in

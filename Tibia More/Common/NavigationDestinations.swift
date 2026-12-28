@@ -33,27 +33,18 @@ extension View {
                 switch route {
                 case .search:
                     CharactersSearchView(navigationPath: navigationPath)
-                case .detailsFromSearch(let model):
-                    CharacterSearchDetailsView(navigationPath: navigationPath,
-                                               viewModel: CharacterSearchDetailsViewModel(model: model))
-                case .details(let model):
-                    CharacterSearchDetailsView(navigationPath: navigationPath,
-                                               viewModel: CharacterSearchDetailsViewModel(model: model, isFromSearch: false))
+                case .details(let name, let isFromSearch):
+                    CharacterDetailsView(name: name, isFromSearch: isFromSearch, navigationPath: navigationPath)
                 }
             }
     }
     
-    func worldsDestinations(navigationPath: Binding<NavigationPath>) -> some View {
+    func worldsDestinations() -> some View {
         self
             .navigationDestination(for: NavigationRoutes.Worlds.self, destination: { route in
                 switch route {
                 case .details(let world):
-                    WorldsDetailsView(viewModel: WorldsDetailsViewModel(world: world), 
-                                      navigationPath: navigationPath)
-                case .characterDetails(let model):
-                    CharacterSearchDetailsView(navigationPath: navigationPath,
-                                               viewModel: CharacterSearchDetailsViewModel(model: model,
-                                                                                          isFromWorlds: true))
+                    WorldsDetailsView(viewModel: WorldsDetailsViewModel(world: world))
                 }
             })
     }
@@ -83,7 +74,7 @@ extension View {
                     case .boostedCreature:
                         BoostedCreatureView()
                     case .highscores:
-                        HighscoresView(navigationPath: navigationPath)
+                        HighscoresView()
                     case .killStatistics:
                         KillStatisticsView()
                     }
@@ -127,12 +118,6 @@ extension View {
                     } else {
                         BrowserView(navigationPath: navigationPath, url: url)
                     }
-                }
-            }
-            .navigationDestination(for: NavigationRoutes.Utils.Highscores.self) { route in
-                switch route {
-                case .characterDetails(let model):
-                    CharacterSearchDetailsView(navigationPath: navigationPath, viewModel: CharacterSearchDetailsViewModel(model: model, isFromHighscores: true))
                 }
             }
     }

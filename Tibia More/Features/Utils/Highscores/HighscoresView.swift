@@ -9,7 +9,6 @@ import SwiftUI
 
 struct HighscoresView: View {
     
-    @Binding var navigationPath: NavigationPath
     @State private var viewModel = HighscoresViewModel()
     
     var body: some View {
@@ -20,30 +19,21 @@ struct HighscoresView: View {
             
             Section("Highscores") {
                 List(Array(viewModel.highscores.enumerated()), id: \.offset) { (index, player) in
-                    VStack(alignment: .leading) {
-                        Text("\(index + 1). \(player.name)")
-                            .font(.title)
-                        
-                        LabeledContent("Level", value: String(player.level))
-                        LabeledContent("Vocation", value: player.vocation)
-                        LabeledContent("World", value: player.world)
-                        LabeledContent(viewModel.selectedCategory.title, value: String(player.value))
-                            .font(.headline)
-                    }
-                    .contentShape(.rect)
-                    .onTapGesture {
-                        Task {
-                            await viewModel.fetchCharacter(name: player.name)
+                    NavigationLink(value: NavigationRoutes.Characters.details(of: player.name)) {
+                        VStack(alignment: .leading) {
+                            Text("\(index + 1). \(player.name)")
+                                .font(.title)
                             
-                            if let charModel = viewModel.characterModel {
-                                self.navigationPath.append(NavigationRoutes.Utils.Highscores.characterDetails(with: charModel))
-                            }
+                            LabeledContent("Level", value: String(player.level))
+                            LabeledContent("Vocation", value: player.vocation)
+                            LabeledContent("World", value: player.world)
+                            LabeledContent(viewModel.selectedCategory.title, value: String(player.value))
+                                .font(.headline)
                         }
                     }
                 }
             }
         }
-        .disabled(viewModel.isLoadingCharacter)
         .opacity(viewModel.opacity)
         .fontDesign(.serif)
         .navigationTitle(viewModel.viewTitle)
@@ -77,7 +67,7 @@ struct HighscoresView: View {
             }
         })
         .overlay {
-            if viewModel.isLoading || viewModel.isLoadingCharacter {
+            if viewModel.isLoading {
                 ProgressView()
             }
             
@@ -138,6 +128,6 @@ struct HighscoresView: View {
 
 #Preview {
     NavigationStack {
-        HighscoresView(navigationPath: Binding.constant(NavigationPath()))
+        HighscoresView()
     }
 }
