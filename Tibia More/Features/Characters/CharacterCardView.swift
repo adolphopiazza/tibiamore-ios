@@ -16,53 +16,14 @@ struct CharacterCardView<Content: View>: View {
     }
     
     var body: some View {
-        VStack(spacing: 0) {
-            banner
-            
-            VStack(alignment: .leading, spacing: 12) {
-                header
-                content
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            .padding(.bottom, 16)
-        }
-        .background(.themeCard)
-        .clipShape(.rect(cornerRadius: 24))
-    }
-    
-    private var banner: some View {
-        HStack(spacing: 24) {
+        BannerCard(color: vocation?.color ?? .themeBrown,
+                   title: "Level",
+                   number: String(character.character.level ?? 0)) {
             VocationShield(vocation: vocation, width: 118)
-                .accessibilityHidden(true)
-            
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Level")
-                    .appFont(.body)
-                
-                Text(verbatim: String(character.character.level ?? 0))
-                    .appFont(.number, size: 66)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-            }
-            .dynamicTypeSize(...DynamicTypeSize.accessibility1) // The number is already very big
-            .foregroundStyle(.themeCream)
-            .padding(.bottom, 24)
-            .accessibilityElement(children: .combine)
-            
-            Spacer(minLength: 0)
+        } content: {
+            header
+            content
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 16)
-        .background(alignment: .bottom) {
-            Image(.characterBanner)
-                .resizable()
-                .scaledToFill()
-                .accessibilityHidden(true)
-        }
-        .background(vocation?.color ?? .themeBrown)
-        .clipped()
     }
     
     private var header: some View {

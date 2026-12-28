@@ -57,7 +57,7 @@ final class CharactersService {
     private func playersOnlineFrom(world name: String, isRefreshing: Bool) async -> [OnlinePlayersModel]? {
         do {
             let model = try await WorldsService.shared.fetch(world: name, isRefreshing: isRefreshing)
-            return model.onlinePlayers
+            return model.onlinePlayers ?? []
         } catch {
             print("Some world error: \(error)")
             return nil

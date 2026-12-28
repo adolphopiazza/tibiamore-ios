@@ -11,7 +11,7 @@ struct CharacterAccountView: View {
     let account: AccountInformationModel?
     
     var body: some View {
-        CharacterSection("Account") {
+        ThemeSection("Account") {
             VStack(spacing: 8) {
                 FieldRow(spacing: 8) {
                     InfoTile(title: "Account.Status", value: Text((status ?? "Account.Status.NoFound").localized), systemImage: .SFImages.crown)

@@ -19,7 +19,7 @@ struct CharacterAchievementsView: View {
     }
     
     var body: some View {
-        CharacterSection("Character.Section.Achievements") {
+        ThemeSection("Character.Section.Achievements") {
             VStack(spacing: 0) {
                 total
                 

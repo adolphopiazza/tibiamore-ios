@@ -12,7 +12,7 @@ struct CharacterDeathsView: View {
     
     var body: some View {
         if !deaths.isEmpty {
-            CharacterSection("Deaths") {
+            ThemeSection("Deaths") {
                 VStack(spacing: 0) {
                     ForEach(Array(deaths.enumerated()), id: \.offset) { index, death in
                         row(for: death, isLast: index == deaths.count - 1)

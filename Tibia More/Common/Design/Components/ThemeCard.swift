@@ -36,6 +36,28 @@ struct SectionTitle: View {
     
 }
 
+/// A title with its cards below.
+struct ThemeSection<Content: View>: View {
+    
+    let title: LocalizedStringKey
+    let content: Content
+    
+    init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+    }
+    
+    var body: some View {
+        VStack(spacing: 9) {
+            SectionTitle(title)
+                .padding(.horizontal, 4)
+            
+            content
+        }
+    }
+    
+}
+
 private struct ThemeCardPreview: View {
     var body: some View {
         VStack {

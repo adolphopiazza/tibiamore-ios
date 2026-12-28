@@ -2,96 +2,84 @@
 //  WorldsListView.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 04/12/23.
-//
 
 import SwiftUI
 
 struct WorldsListView: View {
     
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var viewModel = WorldsListViewModel()
-    @Binding var navigationPath: NavigationPath
-    @State private var searchText: String = ""
     
-    private var worldsFiltered: [WorldModel] {
-        guard let regularWorlds = viewModel.model?.regularWorlds else {
-            return []
-        }
-        
-        if searchText.isEmpty {
-            return regularWorlds
-        }
-        
-        return regularWorlds.filter({ $0.name.lowercased().contains(searchText.lowercased()) })
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(spacing: 12), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
     }
     
     var body: some View {
-        Form {
-            if !worldsFiltered.isEmpty {
-                Section("About") {
-                    if let playersOnline = viewModel.model?.playersOnline {
-                        LabeledContent("Players.Online", value: String(playersOnline))
-                    }
-                    
-                    if let recordPlayers = viewModel.model?.recordPlayers {
-                        LabeledContent("Record.Players", value: String(recordPlayers))
-                    }
-                    
-                    if let recordDate = viewModel.model?.recordDate.formatDate(with: .yyyyMMddTHHmmssZ) {
-                        LabeledContent("Record.Date", value: recordDate)
-                    }
+        ThemeScreen(title: "TabBar.Worlds") {
+            TodayCard(state: viewModel.worlds, retry: viewModel.load) { worlds in
+                SearchField(title: "Worlds.Search", text: $viewModel.searchText)
+                
+                if !viewModel.isSearching {
+                    WorldsSummaryView(worlds: worlds)
                 }
-                .opacity(viewModel.hasError ? 0 : 1)
+                
+                list(of: worlds.worlds(matching: viewModel.searchText))
             }
-            
-            Section("TabBar.Worlds") {
-                List(worldsFiltered, id: \.name) { world in
-                    Button {
-                        navigationPath.append(NavigationRoutes.Worlds.details(of: world.name))
-                    } label: {
-                        WorldsListViewRow(model: world)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .opacity(viewModel.hasError ? 0 : 1)
         }
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.viewTitle.localized)
         .task {
-            guard viewModel.model == nil else { return }
-            await viewModel.fetch()
+            await viewModel.load()
         }
         .refreshable {
-            viewModel.model = nil
-            await viewModel.fetch(isRefreshing: true)
+            await viewModel.load(isRefreshing: true)
         }
-        .searchable(text: $searchText)
-        .opacity(viewModel.isLoading ? 0 : 1)
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
+    }
+    
+    @ViewBuilder
+    private func list(of worlds: [WorldModel]) -> some View {
+        if worlds.isEmpty {
+            ContentUnavailableView {
+                Label("World.NoFound", systemImage: .SFImages.globe)
+                    .appFont(.sectionTitle)
+            } description: {
+                Text("World.ErrorDescription")
+                    .appFont(.body)
+                    .foregroundStyle(.themeSecondaryText)
             }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash,
-                                       description: Text("Networking.Error.Description"))
-            }
-            
-            if worldsFiltered.isEmpty && !viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("World.NoFound",
-                                       systemImage: .SFImages.globe,
-                                       description: Text("World.ErrorDescription"))
+        } else {
+            VStack(spacing: 9) {
+                HStack(alignment: .firstTextBaseline) {
+                    SectionTitle(viewModel.isSearching ? "TabBar.Worlds" : "Worlds.All")
+                    
+                    Text(verbatim: String(worlds.count))
+                        .appFont(.body)
+                        .foregroundStyle(.themeSecondaryText)
+                }
+                .padding(.horizontal, 4)
+                
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(worlds, id: \.name) { world in
+                        NavigationLink(value: NavigationRoutes.Worlds.details(of: world.name)) {
+                            WorldTileView(world: world)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
             }
         }
     }
     
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        WorldsListView(navigationPath: Binding.constant(NavigationPath()))
+        WorldsListView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        WorldsListView()
+    }
+    .preferredColorScheme(.dark)
 }

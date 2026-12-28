@@ -64,14 +64,18 @@ final class UtilsService {
         }
     }
     
+    /// The API itself updates them about once an hour.
     func fetchHighscores(world: String = "all", 
                          category: HighscoresCategories = .experience,
-                         vocation: HighscoresVocations = .all) async throws -> HighscoresInfoModel {
-        let service = NetworkService<HighscoresModel>()
+                         vocation: HighscoresVocations = .all,
+                         isRefreshing: Bool = false) async throws -> HighscoresInfoModel {
+        let world = world == "All" ? "all" : world // The same answer as for the podium in Utils
+        let endpoint = "\(String.Endpoints.Utils.highscores)/\(world)/\(category.rawValue)/\(vocation.rawValue)/1"
         
         do {
-            let result = try await service.fetch(url: "\(String.Endpoints.Utils.highscores)/\(world)/\(category.rawValue)/\(vocation.rawValue)/1")
-            return result.highscores
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(60), isRefreshing: isRefreshing) {
+                try await NetworkService<HighscoresModel>().fetch(url: endpoint).highscores
+            }
         } catch {
             print("Some error on Utils service, fetchHighscores: \(error)")
             throw error
