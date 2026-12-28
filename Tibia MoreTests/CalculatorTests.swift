@@ -144,6 +144,70 @@ final class CalculatorTests: XCTestCase {
         XCTAssertEqual(TibiaCoins(price: 0).coins(forGold: 100).coins, 0)
     }
 
+    // MARK: - Screens
+
+    func testTargetLevelStaysAboveTheLevel() {
+        let viewModel = ExperienceCalculatorViewModel()
+
+        viewModel.level = viewModel.target + 10
+        XCTAssertEqual(viewModel.target, viewModel.level + 1)
+        XCTAssertTrue(viewModel.targetRange.contains(viewModel.target))
+
+        viewModel.level = viewModel.levelRange.upperBound
+        XCTAssertEqual(viewModel.target, viewModel.targetRange.upperBound)
+    }
+
+    func testFinishDateCountsToday() throws {
+        let viewModel = ExperienceCalculatorViewModel()
+        let calendar = Calendar.current
+        let today = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: 28)))
+
+        XCTAssertEqual(viewModel.days, 13) // Level 250 to 300, 5 kk an hour, 3 hours a day
+        XCTAssertEqual(viewModel.finishDate(from: today), calendar.date(from: DateComponents(year: 2027, month: 1, day: 9)))
+
+        viewModel.level = 1
+        viewModel.target = viewModel.targetRange.upperBound
+        viewModel.experiencePerHour = viewModel.experiencePerHourRange.lowerBound
+        viewModel.hoursPerDay = 1
+        XCTAssertNil(viewModel.finishDate(from: today))
+    }
+
+    func testSwappingCoinsAndGold() {
+        let savedPrice = DefaultStorage.shared.retrieveInt(key: .coinPrice)
+        defer {
+            if let savedPrice {
+                DefaultStorage.shared.save(key: .coinPrice, value: savedPrice)
+            } else {
+                DefaultStorage.shared.clear(key: .coinPrice)
+            }
+        }
+
+        let viewModel = CoinsCalculatorViewModel()
+        viewModel.price = 39_800
+        XCTAssertEqual(CoinsCalculatorViewModel().price, 39_800) // Remembered
+
+        viewModel.amount = 250
+        XCTAssertEqual(viewModel.result, 9_950_000)
+
+        viewModel.swap()
+        XCTAssertEqual(viewModel.amount, 9_950_000)
+        XCTAssertEqual(viewModel.result, 250)
+        XCTAssertEqual(viewModel.goldLeft, 0)
+
+        viewModel.price = viewModel.priceRange.lowerBound
+        viewModel.amount = viewModel.amountRange.upperBound
+        viewModel.swap()
+        XCTAssertEqual(viewModel.amount, viewModel.amountRange.upperBound)
+    }
+
+    /// The separators depend on the region, so this only looks at the unit and at numbers without them.
+    func testShortNumbers() {
+        XCTAssertEqual(1_808.formattedNumber, "1808")
+        XCTAssertEqual(999.formattedKK, "999")
+        XCTAssertEqual(250_000.formattedKK, "250\u{00A0}k")
+        XCTAssertEqual(5_000_000.formattedKK, "5\u{00A0}kk")
+    }
+
     // MARK: - Helpers
 
     private func weapons(_ vocation: Vocation, _ skill: Skill, _ from: Int, _ to: Int) -> Int? {

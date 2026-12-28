@@ -40,7 +40,6 @@ extension String {
 extension String {
     
     struct SFImages {
-        static let newspaper = "newspaper"
         static let person3 = "person.3"
         static let person2Slash = "person.2.slash"
         static let globe = "globe"
@@ -48,7 +47,6 @@ extension String {
         static let infoCircle = "info.circle"
         static let magnifyingglass = "magnifyingglass"
         static let trash = "trash"
-        static let keyboardBadgeEllipsis = "keyboard.badge.ellipsis"
         static let chevronRight = "chevron.right"
         static let networkSlash = "network.slash"
         static let arrowClockwise = "arrow.clockwise"
@@ -58,6 +56,7 @@ extension String {
         static let person = "person"
         static let minus = "minus"
         static let plus = "plus"
+        static let arrowUpArrowDown = "arrow.up.arrow.down"
     }
     
 }

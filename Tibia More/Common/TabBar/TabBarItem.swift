@@ -8,20 +8,20 @@
 import SwiftUI
 
 enum TabBarItem: Int {
-    case news
+    case today
     case characters
-    case worlds
+    case calculators
     case utils
     case wiki
     
     var title: String {
         switch self {
-        case .news:
-            return "TabBar.News"
+        case .today:
+            return "TabBar.Today"
         case .characters:
             return "TabBar.Characters"
-        case .worlds:
-            return "TabBar.Worlds"
+        case .calculators:
+            return "TabBar.Calculators"
         case .utils:
             return "TabBar.Utils"
         case .wiki:
@@ -29,29 +29,29 @@ enum TabBarItem: Int {
         }
     }
     
-    var sfImage: String {
+    var image: ImageResource {
         switch self {
-        case .news:
-            return .SFImages.newspaper
+        case .today:
+            return .tabToday
         case .characters:
-            return .SFImages.person3
-        case .worlds:
-            return .SFImages.globe
+            return .tabCharacters
+        case .calculators:
+            return .tabCalculators
         case .utils:
-            return .SFImages.keyboardBadgeEllipsis
+            return .tabUtils
         case .wiki:
-            return .SFImages.book
+            return .tabWiki
         }
     }
     
     func view(path: Binding<NavigationPath>) -> AnyView {
         switch self {
-        case .news:
+        case .today:
             return AnyView(NewsListView(navPath: path))
         case .characters:
             return AnyView(CharactersListView(navigationPath: path))
-        case .worlds:
-            return AnyView(WorldsListView(navigationPath: path))
+        case .calculators:
+            return AnyView(CalculatorsView(navigationPath: path))
         case .utils:
             return AnyView(UtilsListView(navigationPath: path))
         case .wiki:

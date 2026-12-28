@@ -11,6 +11,7 @@ import Foundation
 final class UtilsListViewModel {
     
     enum Utils: CaseIterable {
+        case worlds
         case rashid
         case creatures
         case fansites
@@ -23,6 +24,8 @@ final class UtilsListViewModel {
         
         var title: String {
             switch self {
+            case .worlds:
+                return "TabBar.Worlds"
             case .rashid:
                 return "Rashid"
             case .creatures:
@@ -46,6 +49,8 @@ final class UtilsListViewModel {
         
         var description: String {
             switch self {
+            case .worlds:
+                return "Utils.Worlds"
             case .rashid:
                 return "Utils.Rashid"
             case .creatures:

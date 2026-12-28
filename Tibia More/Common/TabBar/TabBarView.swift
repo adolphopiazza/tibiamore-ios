@@ -11,9 +11,9 @@ struct TabBarView: View {
     
     @State private var selectedIndex: Int = 0
     
-    @State private var newsPath: NavigationPath = NavigationPath()
+    @State private var todayPath: NavigationPath = NavigationPath()
     @State private var charactersPath: NavigationPath = NavigationPath()
-    @State private var worldsPath: NavigationPath = NavigationPath()
+    @State private var calculatorsPath: NavigationPath = NavigationPath()
     @State private var utilsPath: NavigationPath = NavigationPath()
     @State private var wikiPath: NavigationPath = NavigationPath()
     
@@ -24,12 +24,12 @@ struct TabBarView: View {
         set: {
             if $0 == selectedIndex {
                 switch $0 {
-                case TabBarItem.news.rawValue:
-                    newsPath.removeLast(newsPath.count)
+                case TabBarItem.today.rawValue:
+                    todayPath.removeLast(todayPath.count)
                 case TabBarItem.characters.rawValue:
                     charactersPath.removeLast(charactersPath.count)
-                case TabBarItem.worlds.rawValue:
-                    worldsPath.removeLast(worldsPath.count)
+                case TabBarItem.calculators.rawValue:
+                    calculatorsPath.removeLast(calculatorsPath.count)
                 case TabBarItem.utils.rawValue:
                     utilsPath.removeLast(utilsPath.count)
                 case TabBarItem.wiki.rawValue:
@@ -45,41 +45,42 @@ struct TabBarView: View {
     
     var body: some View {
         TabView(selection: selectionBinding) {
-            TabBarItem.news.view(path: $newsPath)
+            TabBarItem.today.view(path: $todayPath)
                 .tabItem {
-                    Label(TabBarItem.news.title.localized,
-                          systemImage: TabBarItem.news.sfImage)
+                    Label(TabBarItem.today.title.localized,
+                          image: TabBarItem.today.image)
                 }
-                .tag(TabBarItem.news.rawValue)
+                .tag(TabBarItem.today.rawValue)
             
             TabBarItem.characters.view(path: $charactersPath)
                 .tabItem {
                     Label(TabBarItem.characters.title.localized,
-                          systemImage: TabBarItem.characters.sfImage)
+                          image: TabBarItem.characters.image)
                 }
                 .tag(TabBarItem.characters.rawValue)
             
-            TabBarItem.worlds.view(path: $worldsPath)
+            TabBarItem.calculators.view(path: $calculatorsPath)
                 .tabItem {
-                    Label(TabBarItem.worlds.title.localized,
-                          systemImage: TabBarItem.worlds.sfImage)
+                    Label(TabBarItem.calculators.title.localized,
+                          image: TabBarItem.calculators.image)
                 }
-                .tag(TabBarItem.worlds.rawValue)
+                .tag(TabBarItem.calculators.rawValue)
             
             TabBarItem.utils.view(path: $utilsPath)
                 .tabItem {
                     Label(TabBarItem.utils.title.localized,
-                          systemImage: TabBarItem.utils.sfImage)
+                          image: TabBarItem.utils.image)
                 }
                 .tag(TabBarItem.utils.rawValue)
             
             TabBarItem.wiki.view(path: $wikiPath)
                 .tabItem {
                     Label(TabBarItem.wiki.title.localized,
-                          systemImage: TabBarItem.wiki.sfImage)
+                          image: TabBarItem.wiki.image)
                 }
                 .tag(TabBarItem.wiki.rawValue)
         }
+        .tint(.themeAccent)
     }
     
 }

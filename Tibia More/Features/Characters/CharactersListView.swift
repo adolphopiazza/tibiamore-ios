@@ -67,18 +67,7 @@ struct CharactersListView: View {
                     }
                 }
             }
-            .navigationDestination(for: NavigationRoutes.Characters.self) { route in
-                switch route {
-                case .search:
-                    CharactersSearchView(navigationPath: $navigationPath)
-                case .detailsFromSearch(let model):
-                    CharacterSearchDetailsView(navigationPath: $navigationPath,
-                                               viewModel: CharacterSearchDetailsViewModel(model: model))
-                case .details(let model):
-                    CharacterSearchDetailsView(navigationPath: $navigationPath,
-                                               viewModel: CharacterSearchDetailsViewModel(model: model, isFromSearch: false))
-                }
-            }
+            .charactersDestinations(navigationPath: $navigationPath)
         }
     }
     

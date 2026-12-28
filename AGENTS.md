@@ -86,7 +86,7 @@ python3 .claude/skills/localize/scripts/check_strings.py
 Tibia More/
   Common/       Tab bar, navigation routes, storage, string catalog
     Design/     2.0 look: fonts, text styles, vocations and shared components
-  Features/     One folder per tab: News, Characters, Worlds, Utils, Wiki
+  Features/     News, Characters, Calculators, Worlds, Utils, Wiki
   Helpers/      Extensions and shared styles
   Networking/   One folder per area: a service and its Models/
 ```
@@ -107,7 +107,7 @@ The project uses synchronized folders: files inside `Tibia More`, `Tibia MoreTes
 ## Navigation
 
 - Each tab owns a `NavigationPath` in `TabBarView` and passes it down as a `Binding`. Tapping the selected tab empties its path.
-- Every destination is a case in `NavigationRoutes`, inside the enum of its tab, and is handled by a `navigationDestination(for:)` at the root view of that tab.
+- Every destination is a case in `NavigationRoutes`, inside the enum of its tab, and is handled by a `navigationDestination(for:)` that the root view of that tab adds. Groups that more than one tab can use are modifiers in `NavigationDestinations.swift`, such as `worldsDestinations`.
 - Navigate by appending a route to the path. Don't add a nested `NavigationStack` or `NavigationLink(destination:)`.
 
 ## UI
@@ -118,7 +118,7 @@ The project uses synchronized folders: files inside `Tibia More`, `Tibia MoreTes
 - Every screen must work in light and dark mode. New views get a preview for each, as in `NewsListView`.
 - Two looks exist until 2.0 is finished. A screen uses one or the other, never both:
   - **Screens not redesigned yet:** `Color.accentColor`, system colours and `.fontDesign(.serif)`.
-  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`. Use a component before writing a new one.
+  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`, inside a `ThemeScreen`. Use a component before writing a new one.
 - `.appFont` handles Dynamic Type, Bold Text and number style. Don't use `Font.custom`. Grenze, the title font, is for titles, names and big numbers only.
 - `themeRed`, `themeBlue`, `themeGreen` and `themeBrown` are backgrounds for `themeCream` text, and are the same in light and dark mode. `themeGold` and `themeTrim` aren't for text on light backgrounds. `themeAccent` and `themeGoldText` are.
 - SF Symbol names go in `String.SFImages`. Other images use the generated asset symbols, such as `Image(.rashid)`.

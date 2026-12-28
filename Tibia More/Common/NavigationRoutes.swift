@@ -20,6 +20,10 @@ enum NavigationRoutes {
         case details(with: CharacterModel)
     }
     
+    enum Calculators: Hashable {
+        case go(to: Calculator)
+    }
+    
     enum Worlds: Hashable {
         case details(of: String)
         case characterDetails(with: CharacterModel)

@@ -12,15 +12,9 @@ final class WorldsListViewModel {
     
     let viewTitle: String = "TabBar.Worlds"
     
-    var isLoading: Bool = false
+    var isLoading: Bool = true // The view starts loading as soon as it appears
     var hasError: Bool = false
     var model: WorldsInfoModel?
-    
-    init() {
-        Task {
-            await self.fetch()
-        }
-    }
     
     @MainActor func fetch() async {
         defer {
