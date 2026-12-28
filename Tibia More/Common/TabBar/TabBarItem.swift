@@ -44,10 +44,10 @@ enum TabBarItem: Int {
         }
     }
     
-    func view(path: Binding<NavigationPath>) -> AnyView {
+    func view(path: Binding<NavigationPath>, showCharacters: @escaping () -> Void = {}) -> AnyView {
         switch self {
         case .today:
-            return AnyView(NewsListView(navPath: path))
+            return AnyView(TodayView(navigationPath: path, showCharacters: showCharacters))
         case .characters:
             return AnyView(CharactersListView(navigationPath: path))
         case .calculators:

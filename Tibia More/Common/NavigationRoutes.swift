@@ -10,8 +10,21 @@ import Foundation
 enum NavigationRoutes {
     
     enum News: Hashable {
-        case details(of: NewsInformationModel)
+        case all
+        case details(of: Int)
         case browser(with: String, title: String)
+        
+        /// Links to other news open in the app too.
+        init(url: URL) {
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: true)?.queryItems ?? []
+            let value = { (name: String) in query.first(where: { $0.name == name })?.value }
+            
+            if ["tibia.com", "www.tibia.com"].contains(url.host()), value("subtopic") == "newsarchive", let id = value("id").flatMap(Int.init) {
+                self = .details(of: id)
+            } else {
+                self = .browser(with: url.absoluteString, title: url.host() ?? "")
+            }
+        }
     }
     
     enum Characters: Hashable {

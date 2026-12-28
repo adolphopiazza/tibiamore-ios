@@ -17,9 +17,17 @@ extension String {
     
     func formatDate(with format: DateFormats) -> String {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = format.rawValue
         
+        if format == .yyyyMMddTHHmmssZ {
+            formatter.timeZone = .gmt
+        }
+        
         guard let date = formatter.date(from: self) else { return self }
+        
+        formatter.locale = .current
+        formatter.timeZone = .current
         
         if format.rawValue.contains("dd") {
             formatter.setLocalizedDateFormatFromTemplate("MMM d, yyyy")
@@ -64,6 +72,13 @@ extension String {
         static let shield = "shield"
         static let crown = "crown"
         static let docOnDoc = "doc.on.doc"
+        static let hourglass = "hourglass"
+        static let megaphone = "megaphone"
+        static let hammer = "hammer"
+        static let person2 = "person.2"
+        static let scroll = "scroll"
+        static let xmark = "xmark"
+        static let playFill = "play.fill"
     }
     
 }

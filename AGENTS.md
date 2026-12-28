@@ -76,8 +76,12 @@ python3 .claude/skills/localize/scripts/check_strings.py
 - **The dev server allows 1 request per second and 100 per hour**, shared by everything on the same connection, including other agent sessions. Launching the app already spends several. Work with previews and saved JSON, and don't call the API in loops or tests.
 - Production doesn't allow filtering highscores by vocation. That is why the picker in `HighscoresView` is commented out.
 - A missing character returns a 404 whose JSON has only `information`. `CharactersService` turns the missing `character` into `APIErrors.errorOnAPI`.
-- `NetworkService` throws only for 5xx responses and decoding errors, so models need optional fields wherever the API can leave something out.
+- `NetworkService` throws only for 429 and 5xx responses and decoding errors, so models need optional fields wherever the API can leave something out.
 - Wiki search uses TibiaWiki (Portuguese) or Tibia Fandom (English), chosen by `AppLanguage`.
+- `NetworkService` makes debug builds wait for their turn on the dev server, so a screen with many requests fills in slowly there. Release builds don't wait.
+- News, worlds, characters and boosted monsters go through `ResponseCache`. Pass `isRefreshing: true` when the player pulls to refresh.
+- `NewsParser` turns the HTML of the news into SwiftUI content. Don't add a web view for it.
+- Use `ServerSave` for anything that depends on the day in the game.
 - Rashid's city is calculated on the device. Rashid's items and the spells come from the JSON files in `Networking/JSON`.
 
 ## Architecture
@@ -86,7 +90,7 @@ python3 .claude/skills/localize/scripts/check_strings.py
 Tibia More/
   Common/       Tab bar, navigation routes, storage, string catalog
     Design/     2.0 look: fonts, text styles, vocations and shared components
-  Features/     News, Characters, Calculators, Worlds, Utils, Wiki
+  Features/     Today, News, Characters, Calculators, Worlds, Utils, Wiki
   Helpers/      Extensions and shared styles
   Networking/   One folder per area: a service and its Models/
 ```
@@ -95,8 +99,8 @@ The flow is `View` → `…ViewModel` → `…Service.shared` → `NetworkServic
 
 - **Views** are structs that own their view model with `@State`. Longer bodies are split into private computed properties. Rows get their own file.
 - **View models** are `@Observable final class …ViewModel`. No `ObservableObject` or Combine. Most have `isLoading`, `hasError` and the loaded data, and reset `isLoading` in a `defer`.
-- **Every method that changes UI state is `@MainActor`.** Some older ones, such as those in `CharactersListViewModel`, aren't. Don't copy them.
-- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `NewsListDetailViewModel` and `WorldsDetailsViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
+- **Every method that changes UI state is `@MainActor`.** Without it, a screen can stay stuck on loading or crash.
+- **Load data from `.task`, not from a view model's `init`.** SwiftUI can create a view model more than once, and each `init` that fetches repeats the request. Many existing view models still do this, such as `WorldsDetailsViewModel`. `.task` runs again when the user comes back to a screen, so skip the request if the data is already loaded.
 - **Services** are `final class …Service` with `static let shared`. They unwrap the response, and log and rethrow errors. View models never use `URLSession` or `NetworkService` directly.
 - **Models** are structs named `…Model`. Snake case is converted by the decoder, so `CodingKeys` are rarely needed.
 - Use `async`/`await`. Avoid new force unwraps, above all on API data.
@@ -112,13 +116,13 @@ The project uses synchronized folders: files inside `Tibia More`, `Tibia MoreTes
 
 ## UI
 
-- SwiftUI only. The existing UIKit uses are `SafariView`, the alert tint in `NewsListView`, copying text in `PartyPaymentsView`, and opening Settings and reading the version in `AboutView`. Don't add others without asking.
+- SwiftUI only. The existing UIKit uses are `SafariView`, the alert tint in `TodayView`, copying text in `PartyPaymentsView`, and opening Settings and reading the version in `AboutView`. Don't add others without asking.
 - **iOS 17 is the minimum.** Wrap newer APIs in `#available` with a real fallback, as `BrowserWebView` (iOS 26) and `BrowserView` do.
 - The app runs on iPhone in portrait and on iPad in every orientation.
-- Every screen must work in light and dark mode. New views get a preview for each, as in `NewsListView`.
+- Every screen must work in light and dark mode. New views get a preview for each, as in `TodayView`.
 - Two looks exist until 2.0 is finished. A screen uses one or the other, never both:
   - **Screens not redesigned yet:** `Color.accentColor`, system colours and `.fontDesign(.serif)`.
-  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`, inside a `ThemeScreen`. Use a component before writing a new one.
+  - **Redesigned and new screens:** the `theme…` colours, `.appFont(…)`, `ThemePrimaryButtonStyle` and the components in `Common/Design/Components`, inside a `ThemeScreen` (only `TodayView` has its own, for the castle). Use a component before writing a new one.
 - `.appFont` handles Dynamic Type, Bold Text and number style. Don't use `Font.custom`. Grenze, the title font, is for titles, names and big numbers only.
 - `themeRed`, `themeBlue`, `themeGreen` and `themeBrown` are backgrounds for `themeCream` text, and are the same in light and dark mode. `themeGold` and `themeTrim` aren't for text on light backgrounds. `themeAccent` and `themeGoldText` are.
 - SF Symbol names go in `String.SFImages`. Other images use the generated asset symbols, such as `Image(.rashid)`.

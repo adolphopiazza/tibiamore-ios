@@ -61,7 +61,7 @@ struct WorldsDetailsView: View {
         .navigationTitle(viewModel.model?.name ?? "")
         .refreshable {
             viewModel.model = nil
-            await viewModel.fetch(viewModel.world)
+            await viewModel.fetch(viewModel.world, isRefreshing: true)
         }
         .overlay {
             if viewModel.isLoading || viewModel.isLoadingCharacter {

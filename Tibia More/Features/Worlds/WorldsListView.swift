@@ -65,7 +65,7 @@ struct WorldsListView: View {
         }
         .refreshable {
             viewModel.model = nil
-            await viewModel.fetch()
+            await viewModel.fetch(isRefreshing: true)
         }
         .searchable(text: $searchText)
         .opacity(viewModel.isLoading ? 0 : 1)

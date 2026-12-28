@@ -41,11 +41,11 @@ final class WorldsDetailsViewModel {
         }
     }
     
-    @MainActor func fetch(_ world: String) async {
+    @MainActor func fetch(_ world: String, isRefreshing: Bool = false) async {
         self.isLoading = true
         
         do {
-            let result = try await WorldsService.shared.fetch(world: world)
+            let result = try await WorldsService.shared.fetch(world: world, isRefreshing: isRefreshing)
             self.model = result
             self.isLoading = false
         } catch {

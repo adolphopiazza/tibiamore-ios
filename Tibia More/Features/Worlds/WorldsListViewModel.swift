@@ -16,7 +16,7 @@ final class WorldsListViewModel {
     var hasError: Bool = false
     var model: WorldsInfoModel?
     
-    @MainActor func fetch() async {
+    @MainActor func fetch(isRefreshing: Bool = false) async {
         defer {
             self.isLoading = false
         }
@@ -24,7 +24,7 @@ final class WorldsListViewModel {
         self.isLoading = true
         
         do {
-            let result = try await WorldsService.shared.fetch()
+            let result = try await WorldsService.shared.fetch(isRefreshing: isRefreshing)
             self.model = result
             self.hasError = false
         } catch {

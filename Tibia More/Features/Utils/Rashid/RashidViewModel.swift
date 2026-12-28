@@ -19,6 +19,15 @@ final class RashidViewModel {
         case friday
         case saturday
         
+        /// Where Rashid is on a given date.
+        init(date: Date) {
+            self = RashidLocation(rawValue: ServerSave.weekday(at: date)) ?? .sunday
+        }
+        
+        var tomorrow: RashidLocation {
+            return RashidLocation(rawValue: rawValue + 1) ?? .sunday
+        }
+        
         var city: String {
             switch self {
             case .sunday:
@@ -84,18 +93,7 @@ final class RashidViewModel {
     }
     
     private func getRashidLocation() {
-        guard let cestTimeZone = TimeZone(identifier: "Europe/Berlin") else {
-            self.hasError = true
-            return
-        }
-        
-        var calendar = Calendar.current
-        calendar.timeZone = cestTimeZone
-        
-        let tibiaDate = Date.now.addingTimeInterval(-10 * 3600) // Go back 10 hours
-        let weekday = calendar.dateComponents([.weekday], from: tibiaDate).weekday ?? 0 // Apply the Berlin timezone with the 10 hour shifted backwards
-        
-        rashidCity = RashidLocation(rawValue: weekday)?.city ?? "Unknown"
+        rashidCity = RashidLocation(date: .now).city
     }
     
 }

@@ -13,12 +13,16 @@ final class CharactersService {
     
     init() {}
     
-    func fetch(name: String) async throws -> CharacterModel {
-        let service = NetworkService<CharactersModel>()
+    func fetch(name: String, isRefreshing: Bool = false) async throws -> CharacterModel {
+        let endpoint = String.Endpoints.Characters.details + name
         
         do {
-            let result = try await service.fetch(url: .Endpoints.Characters.details + name)
-            guard let character = result.character else {
+            // Also remembers that a character doesn't exist
+            let answer = try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(10), isRefreshing: isRefreshing) {
+                try await NetworkService<CharactersModel>().fetch(url: endpoint)
+            }
+            
+            guard let character = answer.character else {
                 throw APIErrors.errorOnAPI
             }
             
@@ -29,16 +33,18 @@ final class CharactersService {
         }
     }
     
-    func fetchWithStatus(name: String) async throws -> CharacterModel {
+    /// `isOnline` is `nil` when the world can't be loaded, because then nobody knows.
+    func fetchWithStatus(name: String, isRefreshing: Bool = false) async throws -> CharacterModel {
         do {
-            var characterInfo = try await fetch(name: name)
-            var onlinePlayers: [OnlinePlayersModel] = []
+            var characterInfo = try await fetch(name: name, isRefreshing: isRefreshing)
             
             if let charWorld = characterInfo.character.world {
-                onlinePlayers = await playersOnlineFrom(world: charWorld)
+                let onlinePlayers = await playersOnlineFrom(world: charWorld, isRefreshing: isRefreshing)
+                // The API also answers to former names and any capitals, but the world has only the current name
+                let currentName = characterInfo.character.name ?? name
+                characterInfo.isOnline = onlinePlayers?.contains(where: { $0.name == currentName })
             }
             
-            characterInfo.isOnline = onlinePlayers.contains(where: { $0.name == name })
             return characterInfo
         } catch {
             print("Some error occured on the characters service: \(error)")
@@ -46,13 +52,13 @@ final class CharactersService {
         }
     }
     
-    private func playersOnlineFrom(world name: String) async -> [OnlinePlayersModel] {
+    private func playersOnlineFrom(world name: String, isRefreshing: Bool) async -> [OnlinePlayersModel]? {
         do {
-            let model = try await WorldsService.shared.fetch(world: name)
+            let model = try await WorldsService.shared.fetch(world: name, isRefreshing: isRefreshing)
             return model.onlinePlayers
         } catch {
             print("Some world error: \(error)")
-            return []
+            return nil
         }
     }
     

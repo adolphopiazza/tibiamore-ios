@@ -11,7 +11,7 @@ struct NewsModel: Decodable {
     let news: [NewsInformationModel]?
 }
 
-struct NewsInformationModel: Decodable, Hashable, Equatable {
+struct NewsInformationModel: Decodable, Hashable, Identifiable {
     let category: String
     let date: String
     let id: Int

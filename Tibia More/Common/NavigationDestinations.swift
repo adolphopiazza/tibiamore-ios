@@ -9,6 +9,24 @@ import SwiftUI
 /// so the same screen can open in more than one tab.
 extension View {
     
+    func newsDestinations(navigationPath: Binding<NavigationPath>) -> some View {
+        self
+            .navigationDestination(for: NavigationRoutes.News.self) { route in
+                switch route {
+                case .all:
+                    NewsListView()
+                case .details(let id):
+                    NewsDetailsView(newsID: id, navigationPath: navigationPath)
+                case .browser(let url, let title):
+                    if #available(iOS 26.0, *) {
+                        BrowserWebView(navigationPath: navigationPath, url: url, title: title)
+                    } else {
+                        BrowserView(navigationPath: navigationPath, url: url)
+                    }
+                }
+            }
+    }
+    
     func charactersDestinations(navigationPath: Binding<NavigationPath>) -> some View {
         self
             .navigationDestination(for: NavigationRoutes.Characters.self) { route in
