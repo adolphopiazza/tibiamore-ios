@@ -12,6 +12,7 @@ final class DefaultStorage {
     enum Keys: String {
         case character = "SavedCharactersList"
         case coinPrice = "TibiaCoinPrice"
+        case trainingChoices = "TrainingChoices"
     }
     
     static let shared = DefaultStorage()
@@ -26,6 +27,17 @@ final class DefaultStorage {
     
     func retrieveInt(key: DefaultStorage.Keys) -> Int? {
         return userDefaults.object(forKey: key.rawValue) as? Int
+    }
+    
+    /// `nil` when there is nothing saved, or when it can't be read anymore.
+    func retrieveModel<Model: Decodable>(key: DefaultStorage.Keys) -> Model? {
+        guard let data = userDefaults.data(forKey: key.rawValue) else { return nil }
+        return try? JSONDecoder().decode(Model.self, from: data)
+    }
+    
+    func saveModel<Model: Encodable>(key: DefaultStorage.Keys, value: Model) {
+        guard let data = try? JSONEncoder().encode(value) else { return }
+        save(key: key, value: data)
     }
     
     func save(key: DefaultStorage.Keys, value: Any) {

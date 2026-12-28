@@ -23,6 +23,14 @@ final class ExperienceCalculatorViewModel {
     let experiencePerHourRange = 1_000...1_000_000_000
     let hoursPerDayRange = 1...24
     
+    /// Starts at the level of the player's character, when there is one.
+    init(level: Int? = nil) {
+        guard let level, levelRange.contains(level) else { return }
+        
+        self.level = level
+        self.target = level + 1
+    }
+    
     var targetRange: ClosedRange<Int> {
         return (level + 1)...ExperienceCalculatorViewModel.highestLevel
     }

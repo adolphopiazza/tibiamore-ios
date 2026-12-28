@@ -112,7 +112,7 @@ The project uses synchronized folders: files inside `Tibia More`, `Tibia MoreTes
 
 ## UI
 
-- SwiftUI only. The existing UIKit uses are `SafariView`, the alert tint in `NewsListView`, and opening Settings and reading the version in `AboutView`. Don't add others without asking.
+- SwiftUI only. The existing UIKit uses are `SafariView`, the alert tint in `NewsListView`, copying text in `PartyPaymentsView`, and opening Settings and reading the version in `AboutView`. Don't add others without asking.
 - **iOS 17 is the minimum.** Wrap newer APIs in `#available` with a real fallback, as `BrowserWebView` (iOS 26) and `BrowserView` do.
 - The app runs on iPhone in portrait and on iPad in every orientation.
 - Every screen must work in light and dark mode. New views get a preview for each, as in `NewsListView`.

@@ -35,7 +35,8 @@ final class CalculatorTests: XCTestCase {
         let loyalGoal = SkillGoal(vocation: .knight, skill: .melee, from: 100, to: 110, loyaltyPercent: 25)
         let training = ExerciseTraining(goal: loyalGoal, weapon: .lasting, hasPrivateDummy: true, isDoubleEvent: true)
         XCTAssertEqual(training?.weapons, 15)
-        XCTAssertEqual(training?.gold, 150_000_000)
+        XCTAssertEqual(training?.gold, 187_500_000)
+        XCTAssertEqual(training?.storeCoins, 10_800)
     }
 
     func testExerciseTimeIsTwoSecondsPerCharge() throws {
@@ -45,7 +46,8 @@ final class CalculatorTests: XCTestCase {
         XCTAssertEqual(training.charges, 7) // 50 points, 7.2 for each charge
         XCTAssertEqual(training.seconds, 14)
         XCTAssertEqual(training.weapons, 1)
-        XCTAssertEqual(training.gold, 347_222)
+        XCTAssertEqual(training.gold, 434_028)
+        XCTAssertEqual(training.storeCoins, 25)
     }
 
     /// A number too big for an `Int` would crash the app.
@@ -199,6 +201,82 @@ final class CalculatorTests: XCTestCase {
         viewModel.swap()
         XCTAssertEqual(viewModel.amount, viewModel.amountRange.upperBound)
     }
+
+    func testStartingFromACharacter() {
+        let viewModel = ExperienceCalculatorViewModel(level: 1_808)
+        XCTAssertEqual(viewModel.level, 1_808)
+        XCTAssertEqual(viewModel.target, 1_809)
+
+        XCTAssertEqual(ExperienceCalculatorViewModel(level: 0).level, 250)
+    }
+
+    // MARK: - Training choices
+
+    func testEachVocationAndSkillHasItsOwnGoal() {
+        var choices = TrainingChoices(vocation: .knight)
+        choices[.melee].from = 118
+        choices[.melee].percentDone = 35
+        XCTAssertEqual(choices[.melee].to, 119) // Always above the current skill
+        XCTAssertEqual(choices[.shielding].from, 100)
+
+        choices.vocation = .monk
+        XCTAssertEqual(choices[.fist].from, 100)
+
+        choices.vocation = .knight
+        choices.loyaltyPercent = 20
+        XCTAssertEqual(choices[.melee].from, 118)
+        XCTAssertEqual(choices[.melee].percentDone, 35)
+        XCTAssertEqual(choices[.melee].loyaltyPercent, 20)
+    }
+
+    func testSkillThatACalculatorDoesNotHave() {
+        var choices = TrainingChoices(vocation: .knight)
+        choices.skill = .magic
+        XCTAssertEqual(choices.skill(in: Vocation.knight.exerciseSkills), .magic)
+        XCTAssertEqual(choices.skill(in: Vocation.knight.offlineSkills), .melee)
+
+        choices.vocation = .paladin
+        choices.skill = .melee
+        XCTAssertEqual(choices.skill(in: Vocation.paladin.exerciseSkills), .distance)
+    }
+
+    func testTrainingChoicesAreRemembered() {
+        let saved: TrainingChoices? = DefaultStorage.shared.retrieveModel(key: .trainingChoices)
+        defer {
+            DefaultStorage.shared.clear(key: .trainingChoices)
+            saved?.save()
+        }
+
+        DefaultStorage.shared.clear(key: .trainingChoices)
+        XCTAssertEqual(ExerciseCalculatorViewModel(vocation: .druid).choices.vocation, .druid)
+
+        let viewModel = ExerciseCalculatorViewModel()
+        viewModel.choices.vocation = .paladin
+        viewModel.choices[.distance].from = 121
+        viewModel.choices.weapon = .lasting
+
+        // The other calculator starts with the same skill, and the character's vocation doesn't replace the choice.
+        let offline = OfflineCalculatorViewModel(vocation: .druid)
+        XCTAssertEqual(offline.choices.vocation, .paladin)
+        XCTAssertEqual(offline.choices[.distance].from, 121)
+        XCTAssertEqual(ExerciseCalculatorViewModel().choices.weapon, .lasting)
+    }
+
+    func testDefaultGoalsAreInReach() {
+        for vocation in Vocation.allCases {
+            let choices = TrainingChoices(vocation: vocation)
+
+            for skill in vocation.exerciseSkills {
+                XCTAssertNotNil(ExerciseTraining(goal: choices[skill], weapon: .regular), "\(vocation) \(skill)")
+            }
+
+            for skill in vocation.offlineSkills {
+                XCTAssertNotNil(OfflineTraining(goal: choices[skill]), "\(vocation) \(skill)")
+            }
+        }
+    }
+
+    // MARK: - Numbers
 
     /// The separators depend on the region, so this only looks at the unit and at numbers without them.
     func testShortNumbers() {

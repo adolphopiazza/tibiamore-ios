@@ -39,6 +39,18 @@ struct CalculatorTileView: View {
         switch calculator {
         case .coins:
             CoinPiles()
+        case .exercise:
+            Image(.trainingDummy)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 58)
+        case .party:
+            partyShields
+        case .offline:
+            Image(.sleepingBed)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 58)
         case .experience:
             Image(.levelStairs)
                 .resizable()
@@ -47,16 +59,24 @@ struct CalculatorTileView: View {
         }
     }
     
+    private var partyShields: some View {
+        HStack(alignment: .bottom, spacing: -5) {
+            VocationShield(vocation: .druid, width: 38)
+            VocationShield(vocation: .knight, width: 46)
+                .zIndex(1)
+            VocationShield(vocation: .paladin, width: 38)
+        }
+    }
+    
 }
 
 private struct CalculatorTilePreview: View {
     var body: some View {
-        HStack(spacing: 12) {
+        LazyVGrid(columns: [GridItem(spacing: 12), GridItem()], spacing: 12) {
             ForEach(Calculator.allCases, id: \.self) { calculator in
                 CalculatorTileView(calculator: calculator)
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
         .padding()
         .frame(maxHeight: .infinity)
         .background(.themeBackground)

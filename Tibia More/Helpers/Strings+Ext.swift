@@ -57,6 +57,13 @@ extension String {
         static let minus = "minus"
         static let plus = "plus"
         static let arrowUpArrowDown = "arrow.up.arrow.down"
+        static let checkmark = "checkmark"
+        static let checkmarkCircleFill = "checkmark.circle.fill"
+        static let circle = "circle"
+        static let chevronDown = "chevron.down"
+        static let shield = "shield"
+        static let crown = "crown"
+        static let docOnDoc = "doc.on.doc"
     }
     
 }
