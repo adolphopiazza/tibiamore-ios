@@ -67,10 +67,10 @@ struct CreaturesDetailAboutView: View {
         InfoTile(title: title, value: Text("\(mana.grouped) points of mana"), systemImage: .SFImages.wand)
     }
     
+    /// The API sends the links as HTML, but the line breaks as plain ones.
     private func text(_ text: String, title: LocalizedStringKey) -> some View {
         ThemeSection(title) {
-            Text(verbatim: text)
-                .appFont(.body)
+            NewsContentView(blocks: NewsParser.blocks(from: text.replacingOccurrences(of: "\n", with: "<br/>")))
                 .themeCard()
         }
     }
@@ -107,7 +107,7 @@ private extension SpecificCreatureInfoModel {
                                                    beSummoned: false,
                                                    behaviour: "They are strong against earth damage.",
                                                    convincedMana: 305,
-                                                   description: "Rotworms dwell deep under the earth.",
+                                                   description: "Rotworms dwell deep under the earth, like <a href=\"https://www.tibia.com/library/?subtopic=creatures&race=carrionworm\">Carrion Worms</a>.",
                                                    experiencePoints: 40,
                                                    featured: false,
                                                    healed: nil,

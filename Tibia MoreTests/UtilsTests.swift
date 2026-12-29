@@ -19,6 +19,22 @@ final class UtilsTests: XCTestCase {
         XCTAssertEqual(names.matching("rat", in: \.self), [])
     }
 
+    // MARK: - Creatures
+
+    func testCreatureLinks() throws {
+        let html = "A stronger version of <a href=\"https://www.tibia.com/library/?subtopic=creatures&race=mummy\">Mummies</a>."
+        guard case .paragraph(let text) = try XCTUnwrap(NewsParser.blocks(from: html).first) else { return XCTFail("Not a paragraph") }
+
+        XCTAssertEqual(String(text.characters), "A stronger version of Mummies.")
+        let link = try XCTUnwrap(text.runs.compactMap(\.link).first)
+        XCTAssertEqual(NavigationRoutes.Utils.Creatures(url: link), .details(of: "mummy"))
+
+        let library = try XCTUnwrap(URL(string: "https://www.tibia.com/library/?subtopic=creatures"))
+        XCTAssertEqual(NavigationRoutes.Utils.Creatures(url: library), .browser(with: library.absoluteString, title: "www.tibia.com"))
+        let other = try XCTUnwrap(URL(string: "https://example.com/?subtopic=creatures&race=mummy"))
+        XCTAssertEqual(NavigationRoutes.Utils.Creatures(url: other), .browser(with: other.absoluteString, title: "example.com"))
+    }
+
     // MARK: - Spells
 
     func testSpellListIsComplete() async throws {
