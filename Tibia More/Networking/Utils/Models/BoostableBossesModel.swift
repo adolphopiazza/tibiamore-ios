@@ -14,6 +14,11 @@ struct BoostableBossesModel: Decodable {
 struct BoostableBossesInfoModel: Decodable {
     let boosted: BoostableBossesSpecificModel
     let boostableBossList: [BoostableBossesSpecificModel]
+    
+    /// The monster is in a corner of its own `imageUrl`, but in the centre of the one in the list.
+    var boostedImageUrl: String {
+        return boostableBossList.first(where: { $0.name == boosted.name })?.imageUrl ?? boosted.imageUrl
+    }
 }
 
 struct BoostableBossesSpecificModel: Decodable {

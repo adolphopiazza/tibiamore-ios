@@ -15,6 +15,11 @@ struct CreaturesModel: Decodable {
 struct CreaturesInfoModel: Decodable {
     let boosted: CreaturesDetailsModel
     let creatureList: [CreaturesDetailsModel]
+    
+    /// The monster is in a corner of its own `imageUrl`, but in the centre of the one in the list.
+    var boostedImageUrl: String {
+        return creatureList.first(where: { $0.race == boosted.race })?.imageUrl ?? boosted.imageUrl
+    }
 }
 
 struct CreaturesDetailsModel: Decodable {
