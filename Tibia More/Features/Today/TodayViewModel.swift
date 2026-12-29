@@ -15,8 +15,8 @@ enum CardState<Value> {
 @Observable
 final class TodayViewModel {
     
-    private(set) var boss: CardState<BoostableBossesSpecificModel> = .loading
-    private(set) var creature: CardState<CreaturesDetailsModel> = .loading
+    private(set) var boss: CardState<BoostableBossesInfoModel> = .loading
+    private(set) var creature: CardState<CreaturesInfoModel> = .loading
     private(set) var ticker: CardState<[NewsInformationModel]> = .loading
     private(set) var news: CardState<[NewsInformationModel]> = .loading
     private(set) var worlds: CardState<WorldsInfoModel> = .loading
@@ -48,12 +48,12 @@ final class TodayViewModel {
     
     @MainActor
     func loadBoss() async {
-        await load(\.boss, keepsOldValue: false) { try await UtilsService.shared.fetchBoostableBosses().boosted }
+        await load(\.boss, keepsOldValue: false) { try await UtilsService.shared.fetchBoostableBosses() }
     }
     
     @MainActor
     func loadCreature() async {
-        await load(\.creature, keepsOldValue: false) { try await UtilsService.shared.fetchCreatures().boosted }
+        await load(\.creature, keepsOldValue: false) { try await UtilsService.shared.fetchCreatures() }
     }
     
     @MainActor

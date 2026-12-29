@@ -16,7 +16,7 @@ struct BoostedBossView: View {
             TodayCard(state: viewModel.bosses, retry: viewModel.load) { bosses in
                 VStack(spacing: 20) {
                     MonsterWindow(name: bosses.boosted.name,
-                                  imageUrl: bosses.boosted.imageUrl,
+                                  imageUrl: bosses.boostedImageUrl,
                                   silhouette: .boostedBoss,
                                   color: .themeRed)
                     

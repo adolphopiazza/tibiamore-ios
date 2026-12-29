@@ -146,14 +146,14 @@ struct TodayView: View {
         
         return layout {
             BoostedMonsterView(title: "Today.BoostedBoss",
-                               monster: viewModel.boss.map { .init(name: $0.name, imageUrl: $0.imageUrl) },
+                               monster: viewModel.boss.map { .init(name: $0.boosted.name, imageUrl: $0.boostedImageUrl) },
                                silhouette: .boostedBoss,
                                color: .themeRed,
                                route: .go(to: .boostedBoss),
                                retry: viewModel.loadBoss)
             
             BoostedMonsterView(title: "Today.BoostedCreature",
-                               monster: viewModel.creature.map { .init(name: $0.name, imageUrl: $0.imageUrl) },
+                               monster: viewModel.creature.map { .init(name: $0.boosted.name, imageUrl: $0.boostedImageUrl) },
                                silhouette: .boostedCreature,
                                color: .themeGreen,
                                route: .go(to: .boostedCreature),

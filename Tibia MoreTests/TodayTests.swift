@@ -109,6 +109,19 @@ final class TodayTests: XCTestCase {
         XCTAssertEqual(afterError, 3)
     }
 
+    func testBoostedPicturesComeFromTheList() {
+        let boss = { BoostableBossesSpecificModel(name: $0, imageUrl: $1, featured: true) }
+        let bosses = { BoostableBossesInfoModel(boosted: boss("Ratmiral", "corner"), boostableBossList: $0) }
+        XCTAssertEqual(bosses([boss("Abyssador", "other"), boss("Ratmiral", "centre")]).boostedImageUrl, "centre")
+        XCTAssertEqual(bosses([boss("Abyssador", "other")]).boostedImageUrl, "corner")
+
+        // The list has creatures in the plural, so only the race is the same
+        let creature = { CreaturesDetailsModel(featured: true, imageUrl: $1, name: $0, race: "putridmummy") }
+        let creatures = { CreaturesInfoModel(boosted: creature("Putrid Mummy", "corner"), creatureList: $0) }
+        XCTAssertEqual(creatures([creature("Putrid Mummies", "centre")]).boostedImageUrl, "centre")
+        XCTAssertEqual(creatures([]).boostedImageUrl, "corner")
+    }
+
     func testBoostedMonstersLastUntilTheServerSave() throws {
         let lifetime = ResponseCache.Lifetime.untilServerSave
         
