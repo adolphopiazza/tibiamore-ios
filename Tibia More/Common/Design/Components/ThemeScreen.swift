@@ -11,6 +11,8 @@ struct ThemeScreen<Content: View, Actions: View>: View {
     let title: LocalizedStringKey
     /// The first screen of a tab has a large title and no navigation bar.
     var isRoot: Bool = false
+    /// For grids, which can use the whole iPad. Other content would be hard to read that wide.
+    var isWide: Bool = false
     @ViewBuilder let content: Content
     /// Buttons beside the large title. Other screens use the toolbar.
     @ViewBuilder let actions: Actions
@@ -36,7 +38,7 @@ struct ThemeScreen<Content: View, Actions: View>: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
-            .frame(maxWidth: 640) // For iPad
+            .frame(maxWidth: isWide ? .wideContent : .content)
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -45,19 +47,21 @@ struct ThemeScreen<Content: View, Actions: View>: View {
             Color.themeBackground
                 .ignoresSafeArea() // Also behind the keyboard
         }
-        .navigationTitle(title)
+        .navigationTitle(Text(title, bundle: .app)) // With only the key, the back button of the next screen keeps the old language
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(isRoot ? .hidden : .automatic, for: .navigationBar)
         .hidesBackButtonTitle()
         .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text(title)
-                    .appFont(.sectionTitle)
-                    .foregroundStyle(.themeText)
-                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // Larger ones don't fit the bar
-                    .accessibilityAddTraits(.isHeader)
+            if !isRoot {
+                ToolbarItem(placement: .principal) {
+                    Text(title)
+                        .appFont(.sectionTitle)
+                        .foregroundStyle(.themeText)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // Larger ones don't fit the bar
+                        .accessibilityAddTraits(.isHeader)
+                }
             }
         }
+        .modifier(RootNavigationBarModifier(isRoot: isRoot))
         .safeAreaInset(edge: .top, spacing: 0) {
             if isRoot {
                 // Without a navigation bar, the content would scroll behind the clock.
@@ -72,22 +76,73 @@ struct ThemeScreen<Content: View, Actions: View>: View {
 
 extension ThemeScreen where Actions == EmptyView {
     
-    init(title: LocalizedStringKey, isRoot: Bool = false, @ViewBuilder content: () -> Content) {
-        self.init(title: title, isRoot: isRoot, content: content, actions: { EmptyView() })
+    init(title: LocalizedStringKey, isRoot: Bool = false, isWide: Bool = false, @ViewBuilder content: () -> Content) {
+        self.init(title: title, isRoot: isRoot, isWide: isWide, content: content, actions: { EmptyView() })
+    }
+    
+}
+
+/// The most that the content of a screen grows, for iPad.
+extension CGFloat {
+    
+    static let content: CGFloat = 640
+    static let wideContent: CGFloat = 1000
+    
+}
+
+/// The first screen of a tab has its own large title, so it needs no navigation bar.
+struct RootNavigationBarModifier: ViewModifier {
+    
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    
+    var isRoot: Bool = true
+    
+    func body(content: Content) -> some View {
+        if isRoot {
+            content
+                // iPad keeps the bar, but empty. Without it, the screen moves under the tab bar when the player comes back to it.
+                .toolbar(horizontalSizeClass == .regular ? .visible : .hidden, for: .navigationBar)
+                .toolbarBackground(.hidden, for: .navigationBar)
+                .modifier(RemovedTitleModifier())
+        } else {
+            content
+        }
+    }
+    
+    private struct RemovedTitleModifier: ViewModifier {
+        
+        func body(content: Content) -> some View {
+            if #available(iOS 18, *) {
+                content.toolbar(removing: .title)
+            } else {
+                content.navigationTitle(Text(verbatim: ""))
+            }
+        }
+        
+    }
+    
+}
+
+/// Before iOS 26, the back button shows the name of the previous screen, which leaves less space for the title.
+private struct HiddenBackButtonTitleModifier: ViewModifier {
+    
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content // Already only an arrow. The role would also move the title to the side
+        } else {
+            // On iPad, the title would have to fit between the arrow and the tab bar
+            content.toolbarRole(horizontalSizeClass == .regular ? .automatic : .editor)
+        }
     }
     
 }
 
 extension View {
     
-    /// Before iOS 26, the back button shows the name of the previous screen, which stays in the old language after a change.
-    @ViewBuilder
     func hidesBackButtonTitle() -> some View {
-        if #available(iOS 26, *) {
-            self // Already only an arrow. The role would also move the title to the side
-        } else {
-            toolbarRole(.editor)
-        }
+        modifier(HiddenBackButtonTitleModifier())
     }
     
 }

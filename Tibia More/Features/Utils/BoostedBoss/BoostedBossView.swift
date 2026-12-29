@@ -12,7 +12,7 @@ struct BoostedBossView: View {
     @State private var viewModel = BoostedBossViewModel()
     
     var body: some View {
-        ThemeScreen(title: "Today.BoostedBoss") {
+        ThemeScreen(title: "Today.BoostedBoss", isWide: true) {
             TodayCard(state: viewModel.bosses, retry: viewModel.load) { bosses in
                 VStack(spacing: 20) {
                     MonsterWindow(name: bosses.boosted.name,

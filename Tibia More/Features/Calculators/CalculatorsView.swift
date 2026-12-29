@@ -7,6 +7,7 @@ import SwiftUI
 
 struct CalculatorsView: View {
     
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Binding var navigationPath: NavigationPath
     @State private var viewModel = CalculatorsViewModel()
@@ -32,7 +33,9 @@ struct CalculatorsView: View {
                 
                 sharingCard
             }
-            .task {
+            .task(id: scenePhase) {
+                // Also when the player comes back to the app, maybe with a higher level
+                guard scenePhase == .active else { return }
                 await viewModel.loadCharacter()
             }
             .navigationDestination(for: NavigationRoutes.Calculators.self) { route in

@@ -8,14 +8,19 @@ import SwiftUI
 struct WorldsListView: View {
     
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var viewModel = WorldsListViewModel()
     
     private var columns: [GridItem] {
-        Array(repeating: GridItem(spacing: 12), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+        if horizontalSizeClass == .regular { // As many as fit on iPad
+            return [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 420 : 280), spacing: 12)]
+        }
+        
+        return Array(repeating: GridItem(spacing: 12), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
     }
     
     var body: some View {
-        ThemeScreen(title: "TabBar.Worlds") {
+        ThemeScreen(title: "TabBar.Worlds", isWide: true) {
             TodayCard(state: viewModel.worlds, retry: viewModel.load) { worlds in
                 SearchField(title: "Worlds.Search", text: $viewModel.searchText)
                 

@@ -48,7 +48,7 @@ struct NumberField: View {
         TextField(title, text: $text, prompt: Text(verbatim: format(value)))
             .multilineTextAlignment(alignment)
             .minimumScaleFactor(0.5)
-            .keyboardType(.numberPad)
+            .keyboardType(.asciiCapableNumberPad) // The other one types Arabic digits in some regions
             .focused(isFocused)
             .toolbar {
                 if isFocused.wrappedValue {

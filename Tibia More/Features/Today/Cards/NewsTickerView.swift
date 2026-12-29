@@ -11,6 +11,7 @@ struct NewsTickerView: View {
     let news: [NewsInformationModel]
     let openLink: (URL) -> Void
     
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var visibleID: Int?
     @State private var openNews: NewsInformationModel?
     
@@ -48,26 +49,29 @@ struct NewsTickerView: View {
     
     private func card(for item: NewsInformationModel) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: .SFImages.megaphone)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 22, height: 22)
-                .foregroundStyle(.themeAccent)
-                .frame(width: 44, height: 44)
-                .background(.themeTile, in: .circle)
-                .accessibilityHidden(true)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Image(systemName: .SFImages.megaphone)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 22, height: 22)
+                    .foregroundStyle(.themeAccent)
+                    .frame(width: 44, height: 44)
+                    .background(.themeTile, in: .circle)
+                    .accessibilityHidden(true)
+            }
             
             VStack(alignment: .leading, spacing: 1) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("News.Ticker")
-                        .appFont(.secondaryBold)
-                        .foregroundStyle(.themeAccent)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline) {
+                        title
+                        Spacer()
+                        date(of: item)
+                    }
                     
-                    Spacer()
-                    
-                    Text(verbatim: item.date.formatDate(with: .yyyyMMdd))
-                        .appFont(.secondary)
-                        .foregroundStyle(.themeSecondaryText)
+                    VStack(alignment: .leading, spacing: 0) {
+                        title
+                        date(of: item)
+                    }
                 }
                 
                 Text(verbatim: item.news)
@@ -79,6 +83,18 @@ struct NewsTickerView: View {
         .themeCard(padding: 14)
         .contentShape(.rect(cornerRadius: 20))
         .accessibilityElement(children: .combine)
+    }
+    
+    private var title: some View {
+        Text("News.Ticker")
+            .appFont(.secondaryBold)
+            .foregroundStyle(.themeAccent)
+    }
+    
+    private func date(of item: NewsInformationModel) -> some View {
+        Text(verbatim: item.date.formatDate(with: .yyyyMMdd))
+            .appFont(.secondary)
+            .foregroundStyle(.themeSecondaryText)
     }
     
     private var dots: some View {

@@ -10,6 +10,8 @@ import SwiftUI
 struct TodaySceneryView: View {
     
     var showsCastle: Bool = true
+    /// As wide as the cards below, so that the castle stands above their end.
+    var maxWidth: CGFloat = .content
     
     private let size = CGSize(width: 390, height: 216)
     
@@ -43,7 +45,7 @@ struct TodaySceneryView: View {
         Image(image)
             .resizable()
             .frame(width: size.width, height: size.height)
-            .frame(maxWidth: 640, alignment: .trailing)
+            .frame(maxWidth: maxWidth, alignment: .trailing)
     }
     
 }

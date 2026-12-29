@@ -9,7 +9,10 @@ struct OfflineCalculatorView: View {
     
     @State private var viewModel: OfflineCalculatorViewModel
     
+    private let characterVocation: Vocation?
+    
     init(vocation: Vocation? = nil) {
+        self.characterVocation = vocation
         self._viewModel = State(initialValue: OfflineCalculatorViewModel(vocation: vocation))
     }
     
@@ -29,6 +32,9 @@ struct OfflineCalculatorView: View {
                 .foregroundStyle(.themeSecondaryText)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 6)
+        }
+        .onChange(of: characterVocation) {
+            viewModel.start(with: characterVocation)
         }
     }
     

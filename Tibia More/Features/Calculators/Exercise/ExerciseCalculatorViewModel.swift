@@ -22,6 +22,14 @@ final class ExerciseCalculatorViewModel {
         self.choices = .saved(defaultVocation: vocation)
     }
     
+    /// For a character that loads after the screen opens. It doesn't replace what the player chose.
+    func start(with vocation: Vocation?) {
+        guard let vocation, !TrainingChoices.areSaved else { return }
+        
+        choices = TrainingChoices(vocation: vocation)
+        DefaultStorage.shared.clear(key: .trainingChoices) // The player hasn't chosen anything yet
+    }
+    
     var skills: [Skill] {
         return choices.vocation.exerciseSkills
     }

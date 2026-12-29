@@ -33,6 +33,7 @@ struct BoostedMonsterView: View {
                 window(imageUrl: monster.imageUrl) {
                     Text(verbatim: monster.name)
                         .appFont(.tileTitle)
+                        .keepsWordsWhole(in: monster.name)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -57,6 +58,8 @@ struct BoostedMonsterView: View {
     private func window(imageUrl: String = "", @ViewBuilder content: () -> some View) -> some View {
         ArchedWindow(color: color) {
             VStack(spacing: 0) {
+                Spacer(minLength: 0) // On iPad, the window can be much taller
+                
                 AsyncImage(url: URL(string: imageUrl)) { image in
                     image
                         .resizable()

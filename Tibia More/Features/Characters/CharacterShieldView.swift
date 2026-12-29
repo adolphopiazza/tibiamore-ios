@@ -19,6 +19,7 @@ struct CharacterShieldView<Status: View>: View {
             
             Text(verbatim: character.currentName)
                 .appFont(.secondaryBold)
+                .keepsWordsWhole(in: character.currentName)
                 .fixedSize(horizontal: false, vertical: true) // Otherwise a row that scrolls cuts long names
             
             status

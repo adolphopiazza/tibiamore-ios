@@ -13,7 +13,7 @@ struct CreaturesView: View {
     @State private var searchText: String = ""
     
     var body: some View {
-        ThemeScreen(title: "Creatures") {
+        ThemeScreen(title: "Creatures", isWide: true) {
             TodayCard(state: viewModel.creatures, retry: viewModel.load) { creatures in
                 SearchField(title: "Creatures.Search", text: $searchText)
                 list(of: creatures.matching(searchText, in: \.name))
