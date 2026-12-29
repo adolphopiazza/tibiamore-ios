@@ -46,7 +46,7 @@ struct TodayView: View {
                 Color.themeBackground
                     .ignoresSafeArea()
             }
-            .navigationTitle("TabBar.Today")
+            .navigationTitle(Text("TabBar.Today", bundle: .app)) // Also changes the back button's language
             .navigationBarTitleDisplayMode(.inline)
             .modifier(RootNavigationBarModifier())
             .refreshable {

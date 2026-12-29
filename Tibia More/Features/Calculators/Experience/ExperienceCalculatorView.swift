@@ -9,7 +9,10 @@ struct ExperienceCalculatorView: View {
     
     @State private var viewModel: ExperienceCalculatorViewModel
     
+    private let characterLevel: Int?
+    
     init(level: Int? = nil) {
+        self.characterLevel = level
         self._viewModel = State(initialValue: ExperienceCalculatorViewModel(level: level))
     }
     
@@ -42,6 +45,9 @@ struct ExperienceCalculatorView: View {
             }
             
             SharingRangeView(level: viewModel.level, range: viewModel.sharingRange)
+        }
+        .onChange(of: characterLevel) {
+            viewModel.start(at: characterLevel)
         }
     }
     

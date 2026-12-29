@@ -23,12 +23,20 @@ final class ExperienceCalculatorViewModel {
     let experiencePerHourRange = 1_000...1_000_000_000
     let hoursPerDayRange = 1...24
     
-    /// Starts at the level of the player's character, when there is one.
+    /// To know whether the player has changed the levels.
+    private var start = (level: 250, target: 300)
+    
     init(level: Int? = nil) {
-        guard let level, levelRange.contains(level) else { return }
+        start(at: level)
+    }
+    
+    /// Starts at the level of the player's character, when there is one. It can load after the screen opens, but it doesn't replace what the player typed.
+    func start(at newLevel: Int?) {
+        guard let newLevel, levelRange.contains(newLevel), (level, target) == start else { return }
         
-        self.level = level
-        self.target = level + 1
+        level = newLevel
+        target = newLevel + 1
+        start = (level, target)
     }
     
     var targetRange: ClosedRange<Int> {

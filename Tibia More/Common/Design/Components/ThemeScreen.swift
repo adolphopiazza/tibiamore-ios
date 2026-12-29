@@ -47,7 +47,7 @@ struct ThemeScreen<Content: View, Actions: View>: View {
             Color.themeBackground
                 .ignoresSafeArea() // Also behind the keyboard
         }
-        .navigationTitle(title)
+        .navigationTitle(Text(title, bundle: .app)) // With only the key, the back button of the next screen keeps the old language
         .navigationBarTitleDisplayMode(.inline)
         .hidesBackButtonTitle()
         .toolbar {
@@ -123,7 +123,7 @@ struct RootNavigationBarModifier: ViewModifier {
     
 }
 
-/// Before iOS 26, the back button shows the name of the previous screen, which stays in the old language after a change.
+/// Before iOS 26, the back button shows the name of the previous screen, which leaves less space for the title.
 private struct HiddenBackButtonTitleModifier: ViewModifier {
     
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

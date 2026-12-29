@@ -121,6 +121,16 @@ final class CharactersTests: XCTestCase {
     }
 
     @MainActor
+    func testCharacterSavedTwice() {
+        DefaultStorage.shared.save(key: .character, value: ["Kharsek", "Bubble", "Kharsek"])
+        let viewModel = CharactersListViewModel()
+        XCTAssertEqual(viewModel.savedCharacters.list.map(\.name), ["Kharsek", "Bubble"])
+
+        viewModel.remove(name: "Kharsek")
+        XCTAssertEqual(viewModel.savedCharacters.list.map(\.name), ["Bubble"])
+    }
+
+    @MainActor
     func testLimitOfSavedCharacters() {
         DefaultStorage.shared.save(key: .character, value: ["A", "B", "C"])
         XCTAssertEqual(SavedCharacters(limit: 2).list.map(\.name), ["A", "B"])

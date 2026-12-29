@@ -9,7 +9,10 @@ struct ExerciseCalculatorView: View {
     
     @State private var viewModel: ExerciseCalculatorViewModel
     
+    private let characterVocation: Vocation?
+    
     init(vocation: Vocation? = nil) {
+        self.characterVocation = vocation
         self._viewModel = State(initialValue: ExerciseCalculatorViewModel(vocation: vocation))
     }
     
@@ -32,6 +35,9 @@ struct ExerciseCalculatorView: View {
             }
             
             result
+        }
+        .onChange(of: characterVocation) {
+            viewModel.start(with: characterVocation)
         }
     }
     

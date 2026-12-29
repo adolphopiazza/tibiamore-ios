@@ -20,17 +20,16 @@ final class CalculatorsViewModel {
     private(set) var hasError = false
     
     private var characters: [String: Character] = [:]
-    private var missingNames: Set<String> = []
     
     /// The calculators start at its level and vocation.
     var character: Character? {
         return selectedName.flatMap { characters[$0] }
     }
     
-    /// Makes one request, and only when the selected character isn't loaded yet.
+    /// Safe to call every time the screen appears: the service keeps the answers for a while. Until a new one arrives, the old one stays.
     @MainActor
     func loadCharacter() async {
-        names = DefaultStorage.shared.retrieveArray(key: .character) ?? []
+        names = SavedCharacters.names()
         selectedName = Self.selection(saved: DefaultStorage.shared.retrieveString(key: .calculatorsCharacter), in: names)
         await fetchSelected()
     }
@@ -51,23 +50,15 @@ final class CalculatorsViewModel {
     @MainActor
     private func fetchSelected() async {
         hasError = false
-        guard let name = selectedName, characters[name] == nil else { return }
-        
-        guard !missingNames.contains(name) else {
-            hasError = true
-            return
-        }
+        guard let name = selectedName else { return }
         
         do {
             let info = try await CharactersService.shared.fetch(name: name).character
-            
-            if let level = info.level {
-                characters[name] = Character(name: info.name ?? name, level: level, vocation: info.vocation.flatMap { Vocation(name: $0) })
-            } else {
-                missingNames.insert(name)
+            characters[name] = info.level.map { level in
+                Character(name: info.name ?? name, level: level, vocation: info.vocation.flatMap { Vocation(name: $0) })
             }
         } catch APIErrors.errorOnAPI {
-            missingNames.insert(name) // The character no longer exists, so don't ask again
+            characters[name] = nil // The character no longer exists
         } catch {
             print("Some error: \(error)")
         }

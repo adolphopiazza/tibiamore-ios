@@ -58,7 +58,7 @@ final class DefaultStorage {
     func removeString(value: String, from key: DefaultStorage.Keys) -> Bool {
         guard var arr = retrieveArray(key: key), arr.contains(value) else { return false }
         
-        arr.remove(at: arr.firstIndex(of: value)!) // Should not crash since we are checking if arr has the value 🥱
+        arr.removeAll { $0 == value } // Older versions could save the same character twice
         save(key: key, value: arr)
         
         return true

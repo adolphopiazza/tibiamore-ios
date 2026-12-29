@@ -210,6 +210,18 @@ final class CalculatorTests: XCTestCase {
         XCTAssertEqual(ExperienceCalculatorViewModel(level: 0).level, 250)
     }
 
+    func testCharacterThatLoadsAfterTheCalculatorOpens() {
+        let viewModel = ExperienceCalculatorViewModel()
+        viewModel.start(at: 684)
+        XCTAssertEqual(viewModel.level, 684)
+        XCTAssertEqual(viewModel.target, 685)
+
+        viewModel.target = 700
+        viewModel.start(at: 690)
+        XCTAssertEqual(viewModel.level, 684)
+        XCTAssertEqual(viewModel.target, 700)
+    }
+
     // MARK: - Training choices
 
     func testEachVocationAndSkillHasItsOwnGoal() {
@@ -250,10 +262,19 @@ final class CalculatorTests: XCTestCase {
         DefaultStorage.shared.clear(key: .trainingChoices)
         XCTAssertEqual(ExerciseCalculatorViewModel(vocation: .druid).choices.vocation, .druid)
 
+        // The character can load after the calculator opens
         let viewModel = ExerciseCalculatorViewModel()
+        viewModel.isDoubleEvent = true
+        viewModel.start(with: .monk)
+        XCTAssertEqual(viewModel.choices.vocation, .monk)
+        XCTAssertTrue(viewModel.isDoubleEvent)
+        XCTAssertFalse(TrainingChoices.areSaved)
+
         viewModel.choices.vocation = .paladin
         viewModel.choices[.distance].from = 121
         viewModel.choices.weapon = .lasting
+        viewModel.start(with: .druid)
+        XCTAssertEqual(viewModel.choices.vocation, .paladin)
 
         // The other calculator starts with the same skill, and the character's vocation doesn't replace the choice.
         let offline = OfflineCalculatorViewModel(vocation: .druid)

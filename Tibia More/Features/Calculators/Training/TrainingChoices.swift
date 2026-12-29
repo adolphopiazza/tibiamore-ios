@@ -74,6 +74,11 @@ extension TrainingChoices {
         return DefaultStorage.shared.retrieveModel(key: .trainingChoices) ?? TrainingChoices(vocation: defaultVocation ?? .knight)
     }
     
+    static var areSaved: Bool {
+        let choices: TrainingChoices? = DefaultStorage.shared.retrieveModel(key: .trainingChoices)
+        return choices != nil
+    }
+    
     func save() {
         DefaultStorage.shared.saveModel(key: .trainingChoices, value: self)
     }

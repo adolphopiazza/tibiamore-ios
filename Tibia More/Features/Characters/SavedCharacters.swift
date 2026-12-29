@@ -86,8 +86,11 @@ final class SavedCharacters {
         self.list = Self.names(limit: limit).map { CharacterEntry(name: $0) }
     }
     
-    private static func names(limit: Int) -> [String] {
-        return Array((DefaultStorage.shared.retrieveArray(key: .character) ?? []).prefix(limit))
+    /// Each name once, because version 1.1.5 could save the same character twice.
+    static func names(limit: Int = .max) -> [String] {
+        var known = Set<String>()
+        let names = DefaultStorage.shared.retrieveArray(key: .character) ?? []
+        return Array(names.filter { known.insert($0).inserted }.prefix(limit))
     }
     
     /// Reads the saved names again, without any request.
