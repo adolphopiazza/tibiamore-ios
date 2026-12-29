@@ -9,135 +9,92 @@ import SwiftUI
 
 struct HighscoresView: View {
     
-    @Binding var navigationPath: NavigationPath
     @State private var viewModel = HighscoresViewModel()
     
     var body: some View {
-        Form {
-            Section("Filters") {
-                filtersView
-            }
+        ThemeScreen(title: "Highscores") {
+            filters
             
-            Section("Highscores") {
-                List(Array(viewModel.highscores.enumerated()), id: \.offset) { (index, player) in
-                    VStack(alignment: .leading) {
-                        Text("\(index + 1). \(player.name)")
-                            .font(.title)
-                        
-                        LabeledContent("Level", value: String(player.level))
-                        LabeledContent("Vocation", value: player.vocation)
-                        LabeledContent("World", value: player.world)
-                        LabeledContent(viewModel.selectedCategory.title, value: String(player.value))
-                            .font(.headline)
-                    }
-                    .contentShape(.rect)
-                    .onTapGesture {
-                        Task {
-                            await viewModel.fetchCharacter(name: player.name)
-                            
-                            if let charModel = viewModel.characterModel {
-                                self.navigationPath.append(NavigationRoutes.Utils.Highscores.characterDetails(with: charModel))
+            TodayCard(state: viewModel.players, retry: viewModel.load) { players in
+                if players.isEmpty {
+                    NoResultsView()
+                } else {
+                    ThemeList(players, id: \.name) { player in
+                        NavigationLink(value: NavigationRoutes.Characters.details(of: player.name)) {
+                            ThemeRow(isLink: true) {
+                                row(for: player)
                             }
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             }
         }
-        .disabled(viewModel.isLoadingCharacter)
-        .opacity(viewModel.opacity)
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.viewTitle)
-        // yeah these onChanges are ugly as hell =[
-        // maybe refactor to use combine (with subscribers?)
-        .onChange(of: viewModel.selectedWorld, { _, _ in
-            Task {
-                do {
-                    try await viewModel.fetchHighscores()
-                } catch {
-                    viewModel.hasError = true
-                }
-            }
-        })
-        .onChange(of: viewModel.selectedCategory, { _, _ in
-            Task {
-                do {
-                    try await viewModel.fetchHighscores()
-                } catch {
-                    viewModel.hasError = true
-                }
-            }
-        })
-        .onChange(of: viewModel.selectedVocation, { _, _ in
-            Task {
-                do {
-                    try await viewModel.fetchHighscores()
-                } catch {
-                    viewModel.hasError = true
-                }
-            }
-        })
-        .overlay {
-            if viewModel.isLoading || viewModel.isLoadingCharacter {
-                ProgressView()
-            }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash,
-                                       description: Text("Error.TapRightIcon"))
-            }
+        .task(id: viewModel.filter) {
+            await viewModel.load()
         }
-        .toolbar {
-            if viewModel.hasError {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Reload", systemImage: .SFImages.arrowClockwise) {
-                        Task {
-                            do {
-                                try await viewModel.fetchWorlds()
-                                try await viewModel.fetchHighscores()
-                            } catch {
-                                viewModel.hasError = true
-                            }
-                        }
-                    }
-                }
-            }
+        .refreshable {
+            await viewModel.load(isRefreshing: true)
         }
     }
     
-    private var filtersView: some View {
-        Group {
-            Picker("World", selection: $viewModel.selectedWorld) {
-                ForEach(viewModel.worlds, id: \.self) { world in
-                    Text(world.localized)
-                }
+    private var filters: some View {
+        FieldRow(spacing: 8) {
+            ChoiceField(title: "World", options: viewModel.worlds, selection: $viewModel.filter.world) { world in
+                world == HighscoresViewModel.allWorlds ? String(localized: "All", bundle: .app) : world
             }
-            .pickerStyle(.navigationLink)
             
-            Picker("Category", selection: $viewModel.selectedCategory) {
-                ForEach(viewModel.categories, id: \.self) { category in
-                    Text(category.title)
-                }
-            }
-            .pickerStyle(.navigationLink)
+            ChoiceField(title: "Category", options: HighscoresCategories.allCases, selection: $viewModel.filter.category) { $0.title }
             
             // Vocation filter is now restricted by TibiaData on the Production API,
             // on the DevAPI is works, but this environtment has restrictions
             // (1 request per second, 100 per hour)
             /*
-            Picker("Vocation", selection: $viewModel.selectedVocation) {
-                ForEach(viewModel.vocations, id: \.self) { vocation in
-                    Text(vocation.title.localized)
-                }
-            }
-            .pickerStyle(.menu)
+            ChoiceField(title: "Vocation", options: HighscoresVocations.allCases, selection: $viewModel.filter.vocation) { $0.title }
              */
         }
     }
+    
+    @ViewBuilder
+    private func row(for player: HighscoresPlayersModel) -> some View {
+        VStack(spacing: 2) {
+            Text(verbatim: String(player.rank))
+                .appFont(.tileTitle)
+                .foregroundStyle(.themeGoldText)
+            
+            VocationShield(vocation: Vocation(name: player.vocation), width: 32)
+                .accessibilityHidden(true)
+        }
+        .frame(minWidth: 40)
+        
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: player.name)
+                .appFont(.bodyBold)
+            
+            (Text("Utils.Level \(String(player.level))") + Text(verbatim: " · ") + Text(player.vocation.localized) + Text(verbatim: " · \(player.world)"))
+                .appFont(.secondary)
+                .foregroundStyle(.themeSecondaryText)
+            
+            let score = "\(viewModel.filter.category.title): \(player.value.grouped)"
+            Text(verbatim: score)
+                .appFont(.secondaryBold)
+                .keepsWordsWhole(in: score) // Some scores have 12 digits
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        HighscoresView(navigationPath: Binding.constant(NavigationPath()))
+        HighscoresView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        HighscoresView()
+    }
+    .preferredColorScheme(.dark)
 }

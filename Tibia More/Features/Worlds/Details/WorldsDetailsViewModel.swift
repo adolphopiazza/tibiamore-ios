@@ -2,70 +2,33 @@
 //  WorldsDetailsViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 07/01/24.
-//
 
-import SwiftUI
+import Foundation
 
 @Observable
 final class WorldsDetailsViewModel {
     
-    var isLoading: Bool = false
-    var isLoadingCharacter: Bool = false
-    var errorLoadingCharacter: Bool = false
-    var characterModel: CharacterModel?
-    var model: SpecificWorldInfoModel?
-    let world: String
+    private(set) var world: CardState<SpecificWorldInfoModel> = .loading
     
-    var opacity: Double {
-        if isLoading {
-            return 0
-        }
-        
-        if !isLoading && model == nil {
-            return 0
-        }
-        
-        if isLoadingCharacter {
-            return 0.5
-        }
-        
-        return 1
+    private let name: String
+    
+    init(name: String) {
+        self.name = name
     }
     
-    init(world: String) {
-        self.world = world
-        
-        Task {
-            await fetch(world)
+    /// When a reload fails, it keeps the world it already has.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        if case .failed = world {
+            world = .loading
         }
-    }
-    
-    @MainActor func fetch(_ world: String) async {
-        self.isLoading = true
         
         do {
-            let result = try await WorldsService.shared.fetch(world: world)
-            self.model = result
-            self.isLoading = false
+            world = .loaded(try await WorldsService.shared.fetch(world: name, isRefreshing: isRefreshing))
         } catch {
-            print("some error on worlds details view model: \(error)")
-            self.isLoading = false
-        }
-    }
-    
-    @MainActor func fetchCharacter(name: String) async {
-        self.isLoadingCharacter = true
-        
-        do {
-            let result = try await CharactersService.shared.fetch(name: name)
-            self.characterModel = result
-            self.characterModel?.isOnline = true
-            self.isLoadingCharacter = false
-        } catch {
-            print("Some error occured on fetch character from worlds: \(error)")
-            self.errorLoadingCharacter = true
-            self.isLoadingCharacter = false
+            print("Some error: \(error)")
+            if case .loaded = world { return }
+            world = .failed
         }
     }
     

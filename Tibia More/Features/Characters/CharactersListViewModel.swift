@@ -2,72 +2,43 @@
 //  CharactersListViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 17/12/23.
-//
 
-import SwiftUI
+import Foundation
 
 @Observable
 final class CharactersListViewModel {
     
-    let viewTitle = "Characters.ViewTitle"
+    let savedCharacters = SavedCharacters()
+    var selectedName: String?
     
-    var characters: [CharacterModel] = []
-    var isLoading = false
-    
-    func checkUserDefaults(isRefreshing: Bool = false) async {
-        guard let savedCharacters = DefaultStorage.shared.retrieveArray(key: .character) else {
-            return
-        }
-        
-        if self.characters.isEmpty {
-            await fetch(characters: savedCharacters)
-            return
-        }
-        
-        if self.characters.count != savedCharacters.count {
-            self.characters.removeAll()
-            await fetch(characters: savedCharacters)
-        }
-        
-        if isRefreshing {
-            self.characters.removeAll()
-            await fetch(characters: savedCharacters)
-        }
+    /// The first one until the player selects another.
+    var selected: CharacterEntry? {
+        return savedCharacters.list.first(where: { $0.name == selectedName }) ?? savedCharacters.list.first
     }
     
-    private func fetch(characters: [String]) async {
-        self.isLoading = true
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        let oldNames = savedCharacters.list.map(\.name)
+        savedCharacters.readNames()
         
-        for character in characters {
-            await fetch(name: character)
-            let players = await playersOnlineFrom(world: self.characters.last?.character.world ?? "")
-            
-            if !players.isEmpty {
-                self.characters[self.characters.count - 1].isOnline = players.contains(where: { $0.name == character })
-            }
+        // One that was just saved is the one the player wants to see
+        if let new = savedCharacters.list.last(where: { !oldNames.contains($0.name) }) {
+            selectedName = new.name
         }
         
-        self.isLoading = false
+        await savedCharacters.load(isRefreshing: isRefreshing)
     }
     
-    private func fetch(name: String) async {
-        do {
-            let model = try await CharactersService.shared.fetch(name: name)
-            characters.append(model)
-        } catch {
-            print("Some error: \(error)")
-        }
+    @MainActor
+    func remove(name: String) {
+        _ = DefaultStorage.shared.removeString(value: name, from: .character)
+        savedCharacters.readNames()
     }
     
-    private func playersOnlineFrom(world name: String) async -> [OnlinePlayersModel] {
-        do {
-            let model = try await WorldsService.shared.fetch(world: name)
-            return model.onlinePlayers
-        } catch {
-            print("Some world error: \(error)")
-            return []
-        }
+    @MainActor
+    func clear() {
+        DefaultStorage.shared.clear(key: .character)
+        savedCharacters.readNames()
     }
     
 }

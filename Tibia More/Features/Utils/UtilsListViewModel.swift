@@ -2,15 +2,14 @@
 //  UtilsListViewModel.swift
 //  Tibia More
 //
-//  Created by Adolpho Francisco Zimmermann Piazza on 13/01/24.
-//
 
 import Foundation
 
 @Observable
 final class UtilsListViewModel {
     
-    enum Utils: CaseIterable {
+    enum Utils {
+        case worlds
         case rashid
         case creatures
         case fansites
@@ -20,55 +19,46 @@ final class UtilsListViewModel {
         case boostedCreature
         case highscores
         case killStatistics
+    }
+    
+    /// The three players with the highest level.
+    private(set) var podium: CardState<[HighscoresPlayersModel]> = .loading
+    /// `nil` until it loads. The tile works without it, so there is no error to show.
+    private(set) var playersOnline: Int?
+    
+    /// Safe to call every time the screen appears: the services keep the answers for a while.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        async let podium: Void = loadPodium(isRefreshing: isRefreshing)
+        async let players: Void = loadPlayersOnline(isRefreshing: isRefreshing)
         
-        var title: String {
-            switch self {
-            case .rashid:
-                return "Rashid"
-            case .creatures:
-                return "Creatures"
-            case .fansites:
-                return "Fansites"
-            case .guilds:
-                return "Guilds"
-            case .spells:
-                return "Spells"
-            case .boostedBoss:
-                return "Boosted Boss"
-            case .boostedCreature:
-                return "Boosted Creature"
-            case .highscores:
-                return "Highscores"
-            case .killStatistics:
-                return "Kill Statistics"
-            }
+        _ = await (podium, players)
+    }
+    
+    /// When a reload fails, it keeps the players it already has.
+    @MainActor
+    func loadPodium(isRefreshing: Bool = false) async {
+        if case .failed = podium {
+            podium = .loading
         }
         
-        var description: String {
-            switch self {
-            case .rashid:
-                return "Utils.Rashid"
-            case .creatures:
-                return "Utils.Creatures"
-            case .fansites:
-                return "Utils.Fansites"
-            case .guilds:
-                return "Utils.Guilds"
-            case .spells:
-                return "Utils.Spells"
-            case .boostedBoss:
-                return "Utils.BoostedBoss"
-            case .boostedCreature:
-                return "Utils.BoostedCreature"
-            case .highscores:
-                return "Utils.Highscores"
-            case .killStatistics:
-                return "Utils.KillStatistics"
-            }
+        do {
+            let highscores = try await UtilsService.shared.fetchHighscores(isRefreshing: isRefreshing)
+            podium = .loaded(Array((highscores.highscoreList ?? []).prefix(3)))
+        } catch {
+            print("Some error: \(error)")
+            if case .loaded = podium { return }
+            podium = .failed
         }
     }
     
-    let menuItems = UtilsListViewModel.Utils.allCases
-    let viewTitle: String = "TabBar.Utils"
+    @MainActor
+    private func loadPlayersOnline(isRefreshing: Bool) async {
+        do {
+            playersOnline = try await WorldsService.shared.fetch(isRefreshing: isRefreshing).playersOnline
+        } catch {
+            print("Some error: \(error)")
+        }
+    }
     
 }

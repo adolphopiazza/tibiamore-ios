@@ -10,47 +10,27 @@ import Foundation
 @Observable
 final class GuildDetailsViewModel {
     
-    var isLoading: Bool = false
-    var hasError: Bool = false
+    private(set) var guild: CardState<SpecificGuildInfoModel> = .loading
     
-    var guild: SpecificGuildInfoModel?
-    
-    var opacity: Double {
-        if isLoading {
-            return 0
-        }
-        
-        if !isLoading && guild == nil {
-            return 0
-        }
-        
-        if !isLoading && hasError {
-            return 0
-        }
-        
-        return 1
-    }
+    private let name: String
     
     init(name: String) {
-        Task {
-            await self.fetch(name: name)
-        }
+        self.name = name
     }
     
-    @MainActor private func fetch(name: String) async {
-        defer {
-            self.isLoading = false
+    /// When a reload fails, it keeps the guild it already has.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        if case .failed = guild {
+            guild = .loading
         }
         
-        self.isLoading = true
-        
         do {
-            let result = try await UtilsService.shared.fetchGuild(name: name)
-            self.guild = result
-            self.hasError = false
+            guild = .loaded(try await UtilsService.shared.fetchGuild(name: name, isRefreshing: isRefreshing))
         } catch {
             print("Some error occured on GuildDetailsViewModel: \(error)")
-            self.hasError = true
+            if case .loaded = guild { return }
+            guild = .failed
         }
     }
     

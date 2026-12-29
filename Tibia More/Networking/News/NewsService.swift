@@ -13,32 +13,34 @@ final class NewsService {
     
     init() {}
     
-    func fetch(endpoint: String = .Endpoints.News.latest) async throws -> [NewsInformationModel] {
-        let service = NetworkService<NewsModel>()
-        
+    func fetch(endpoint: String = .Endpoints.News.latest, isRefreshing: Bool = false) async throws -> [NewsInformationModel] {
         do {
-            let result = try await service.fetch(url: endpoint)
-            guard let news = result.news else {
-                throw APIErrors.errorOnAPI
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(10), isRefreshing: isRefreshing) {
+                let result = try await NetworkService<NewsModel>().fetch(url: endpoint)
+                guard let news = result.news else {
+                    throw APIErrors.errorOnAPI
+                }
+                
+                return news
             }
-            
-            return news
         } catch {
             print("Some error occured on news service: \(error)")
             throw error
         }
     }
     
-    func fetchDetails(with id: Int) async throws -> NewsDetailInformationModel {
-        let service = NetworkService<NewsDetailModel>()
+    func fetchDetails(with id: Int, isRefreshing: Bool = false) async throws -> NewsDetailInformationModel {
+        let endpoint = String.Endpoints.News.details + String(id)
         
         do {
-            let result = try await service.fetch(url: .Endpoints.News.details + String(id))
-            guard let news = result.news else {
-                throw APIErrors.errorOnAPI
+            return try await ResponseCache.shared.value(for: endpoint, lasting: .minutes(10), isRefreshing: isRefreshing) {
+                let result = try await NetworkService<NewsDetailModel>().fetch(url: endpoint)
+                guard let news = result.news else {
+                    throw APIErrors.errorOnAPI
+                }
+                
+                return news
             }
-            
-            return news
         } catch {
             print("Some error occured on news service: \(error)")
             throw error

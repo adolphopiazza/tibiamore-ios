@@ -15,7 +15,7 @@ struct HighscoresInfoModel: Decodable {
     let world: String
     let category: HighscoresCategories
     let vocation: HighscoresVocations
-    let highscoreList: [HighscoresPlayersModel]
+    let highscoreList: [HighscoresPlayersModel]?
 }
 
 struct HighscoresPlayersModel: Decodable {
@@ -97,7 +97,7 @@ enum HighscoresCategories: String, Decodable, CaseIterable {
         case .shielding:
             return "Shielding"
         case .swordfighting:
-            return "Swording Fighting"
+            return "Sword Fighting"
         case .dromescore:
             return "Drome Score"
         case .bosspoints:

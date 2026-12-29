@@ -30,7 +30,7 @@ Request: $ARGUMENTS
    - **The build failed (exit 1):** show the errors it printed, with file and line. Fix them only if they come from your own change or the user asks.
    - **No such simulator (exit 3):** show the relevant ones from its list and ask which to use. Don't pick one yourself or create one.
 
-3. If this is for the user to test, tell them what to try. Look at `git diff origin/develop...HEAD` and `git diff`, and list the few screens and actions those changes affect, including error cases. If nothing in the app changed, say so.
+3. If this is for the user to test, tell them what to try. Look at `git diff origin/develop...HEAD` (`origin/feature/version-2...HEAD` on a 2.0 branch) and `git diff`, and list the few screens and actions those changes affect, including error cases. If nothing in the app changed, say so.
 
 4. If this is to check your own work, look at the screen (`xcrun simctl io <UDID> screenshot <file>`, or simulator tools if you have them) and say what you saw. A successful launch alone proves nothing.
 

@@ -10,47 +10,22 @@ import Foundation
 @Observable
 final class FansitesViewModel {
     
-    let viewTitle: String = "Fansites"
-    var isLoading: Bool = false
-    var hasError: Bool = false
-    var fansites: FansitesInfoModel?
+    private(set) var fansites: CardState<FansitesInfoModel> = .loading
     
-    var opacity: Double {
-        if isLoading {
-            return 0
+    /// When a reload fails, it keeps the fansites it already has.
+    @MainActor
+    func load(isRefreshing: Bool = false) async {
+        if case .failed = fansites {
+            fansites = .loading
         }
-        
-        if !isLoading && fansites == nil {
-            return 0
-        }
-        
-        if !isLoading && hasError {
-            return 0
-        }
-        
-        return 1
-    }
-    
-    init() {
-        Task {
-            await self.fetch()
-        }
-    }
-    
-    @MainActor private func fetch() async {
-        defer {
-            self.isLoading = false
-        }
-        
-        self.isLoading = true
         
         do {
-            let result = try await UtilsService.shared.fetchFansites()
-            self.fansites = result
-            self.hasError = false
+            fansites = .loaded(try await UtilsService.shared.fetchFansites(isRefreshing: isRefreshing))
         } catch {
             print("Some error occured on FansitesViewModel: \(error)")
-            self.hasError = true
+            if case .loaded = fansites { return }
+            fansites = .failed
         }
     }
+    
 }

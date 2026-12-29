@@ -9,87 +9,111 @@ import SwiftUI
 
 struct GuildDetailsView: View {
     
-    @State var viewModel: GuildDetailsViewModel
+    @State private var viewModel: GuildDetailsViewModel
+    
+    init(name: String) {
+        self._viewModel = State(initialValue: GuildDetailsViewModel(name: name))
+    }
     
     var body: some View {
-        Form {
-            AsyncImage(url: URL(string: viewModel.guild?.logoUrl ?? "")) { image in
-                HStack {
-                    Spacer()
-                    
-                    image
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxHeight: 100)
-                    
-                    Spacer()
-                }
-            } placeholder: {
-                ProgressView()
-            }
-            
-            if let description = viewModel.guild?.description, !description.isEmpty {
-                DisclosureGroup("Description") {
-                    Text(description)
+        ThemeScreen(title: "Guild") {
+            TodayCard(state: viewModel.guild, retry: viewModel.load) { guild in
+                VStack(spacing: 20) {
+                    header(for: guild)
+                    GuildInformationView(guild: guild)
+                    guildhalls(guild.guildhalls ?? [])
+                    invites(guild.invites ?? [])
                 }
             }
-
-            Section("About") {
-                // create a more generic view row later!
-                WorldsDetailsViewRow("Guild.Founded", value: viewModel.guild?.founded.formatDate(with: .yyyyMMdd))
-                WorldsDetailsViewRow("Guild.Active", value: viewModel.guild?.active ?? false ? "✅" : "🚫")
-                WorldsDetailsViewRow("Guild.Applications", value: viewModel.guild?.openApplications ?? false ? "✅" : "🚫")
-                WorldsDetailsViewRow("Guild.War", value: viewModel.guild?.inWar ?? false ? "✅" : "🚫")
-                WorldsDetailsViewRow("Players.Online", value: String(viewModel.guild?.playersOnline ?? 0))
-                WorldsDetailsViewRow("Players.Offline", value: String(viewModel.guild?.playersOffline ?? 0))
-                WorldsDetailsViewRow("Guild.TotalMembers", value: String(viewModel.guild?.membersTotal ?? 0))
-                WorldsDetailsViewRow("Guild.Invited", value: String(viewModel.guild?.membersInvited ?? 0))
-            }
+        }
+        .task {
+            await viewModel.load()
+        }
+        .refreshable {
+            await viewModel.load(isRefreshing: true)
+        }
+    }
+    
+    private func header(for guild: SpecificGuildInfoModel) -> some View {
+        VStack(spacing: 12) {
+            RemotePicture(url: guild.logoUrl, placeholder: .guilddefault)
+                .frame(width: 96, height: 96)
             
-            if let guildhalls = viewModel.guild?.guildhalls {
-                Section("Guildhalls") {
-                    ForEach(guildhalls, id: \.name) { guildhall in
-                        VStack(alignment: .leading) {
-                            Text(guildhall.name)
-                                .font(.title2)
+            VStack(spacing: 0) {
+                Text(verbatim: guild.name)
+                    .appFont(.cardTitle)
+                    .accessibilityAddTraits(.isHeader)
+                
+                Text(verbatim: guild.world)
+                    .appFont(.body)
+                    .foregroundStyle(.themeSecondaryText)
+            }
+            .multilineTextAlignment(.center)
+            
+            if !guild.description.isEmpty {
+                Text(verbatim: guild.description)
+                    .appFont(.body)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    .background(.themeTile, in: .rect(cornerRadius: 14))
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .themeCard()
+    }
+    
+    @ViewBuilder
+    private func guildhalls(_ guildhalls: [GuildhallsModel]) -> some View {
+        if !guildhalls.isEmpty {
+            ThemeSection("Guildhalls") {
+                ThemeList(guildhalls, id: \.name) { guildhall in
+                    ThemeRow {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(verbatim: guildhall.name)
+                                .appFont(.bodyBold)
                             
-                            WorldsDetailsViewRow("World", value: guildhall.world)
-                            WorldsDetailsViewRow("Guild.Paid", value: guildhall.paidUntil.formatDate(with: .yyyyMMdd))
-                        }
-                    }
-                }
-            }
-            
-            if let invitedMembers = viewModel.guild?.invites {
-                Section("Guild.InvitedMembers") {
-                    ForEach(invitedMembers, id: \.name) { invite in
-                        VStack(alignment: .leading) {
-                            WorldsDetailsViewRow("Name", value: invite.name)
-                            WorldsDetailsViewRow("Date", value: invite.date.formatDate(with: .yyyyMMdd))
+                            (Text("Guild.Paid") + Text(verbatim: " \(guildhall.paidUntil.formatDate(with: .yyyyMMdd))"))
+                                .appFont(.secondary)
+                                .foregroundStyle(.themeSecondaryText)
                         }
                     }
                 }
             }
         }
-        .fontDesign(.serif)
-        .opacity(viewModel.opacity)
-        .navigationTitle(viewModel.guild?.name ?? "")
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
-            }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash)
+    }
+    
+    @ViewBuilder
+    private func invites(_ invites: [GuildInvitesModel]) -> some View {
+        if !invites.isEmpty {
+            ThemeSection("Guild.InvitedMembers") {
+                ThemeList(invites, id: \.name) { invite in
+                    ThemeRow {
+                        Text(verbatim: invite.name)
+                            .appFont(.bodyBold)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        
+                        Text(verbatim: invite.date.formatDate(with: .yyyyMMdd))
+                            .appFont(.secondary)
+                            .foregroundStyle(.themeSecondaryText)
+                    }
+                }
             }
         }
     }
     
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        GuildDetailsView(viewModel: GuildDetailsViewModel(name: "Elysium"))
+        GuildDetailsView(name: "Aetherna")
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        GuildDetailsView(name: "Aetherna")
+    }
+    .preferredColorScheme(.dark)
 }

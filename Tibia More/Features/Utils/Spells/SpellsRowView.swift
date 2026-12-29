@@ -11,51 +11,77 @@ struct SpellsRowView: View {
     
     let spell: SpellsModel
     
+    private var information: SpellInformationModel {
+        return spell.spellInformation
+    }
+    
     var body: some View {
-        VStack(alignment: .leading) {
-            HStack {
-                Text(spell.name)
-                    .font(.title2)
-                
-                Spacer()
-                
-                AsyncImage(url: URL(string: spell.imageUrl)) { phase in
-                    if let image = phase.image {
-                        image
-                            .resizable()
-                            .frame(width: 35, height: 35)
-                    } else if phase.error != nil {
-                        Image(systemName: .SFImages.wand)
-                            .resizable()
-                            .frame(width: 25, height: 25)
-                            .foregroundStyle(.accent)
-                    } else {
-                        ProgressView()
-                    }
-                }
-            }
+        ThemeRow {
+            picture
+                .frame(width: 40, height: 40)
+                .accessibilityHidden(true)
             
-            LabeledContent("Vocation") {
-                Text(spell.spellInformation.vocation.joined(separator: ", "))
-                    .multilineTextAlignment(.trailing)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: spell.name)
+                    .appFont(.bodyBold)
+                
+                Text(verbatim: information.formula)
+                    .appFont(.secondaryBold)
+                    .foregroundStyle(.themeAccent)
+                
+                details
+                    .appFont(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
+                
+                Text(verbatim: information.vocation.joined(separator: ", "))
+                    .appFont(.secondary)
+                    .foregroundStyle(.themeSecondaryText)
             }
-            .padding(.top, 12)
-            
-            LabeledContent("Level", value: String(spell.spellInformation.level))
-            LabeledContent("Formula", value: spell.spellInformation.formula)
-            LabeledContent("Price", value: "\(String(spell.spellInformation.price)) gp")
-            LabeledContent("Premium", value: spell.spellInformation.premiumOnly ? "✅" : "🚫")
         }
+    }
+    
+    private var picture: some View {
+        AsyncImage(url: URL(string: spell.imageUrl)) { image in
+            image
+                .resizable()
+                .scaledToFit()
+        } placeholder: {
+            Image(systemName: .SFImages.wand)
+                .font(.title2)
+                .foregroundStyle(.themeAccent)
+        }
+    }
+    
+    private var details: Text {
+        let text = Text("Utils.Level \(String(information.level))")
+        return information.premiumOnly ? text + Text(verbatim: " · ") + Text("Premium") : text
+    }
+    
+}
+
+private struct SpellsRowPreview: View {
+    var body: some View {
+        SpellsRowView(spell: SpellsModel(name: "Strong Haste",
+                                         imageUrl: "",
+                                         spellInformation: SpellInformationModel(vocation: ["Druid", "Sorcerer"],
+                                                                                 level: 20,
+                                                                                 premiumOnly: true,
+                                                                                 formula: "utani gran hur"),
+                                         spellId: "stronghaste"))
+            .themeCard()
+            .padding()
+            .foregroundStyle(.themeText)
+            .frame(maxHeight: .infinity)
+            .background(.themeBackground)
     }
 }
 
-#Preview {
-    SpellsRowView(spell: SpellsModel(name: "Strong Haste",
-                                     imageUrl: "nil",
-                                     spellInformation: SpellInformationModel(vocation: ["Druid", "Sorcerer"],
-                                                                             level: 20,
-                                                                             premiumOnly: true,
-                                                                             formula: "utani gran hur", 
-                                                                             price: 1000),
-                                     spellId: "stronghaste"))
+#Preview("Light Mode") {
+    SpellsRowPreview()
+        .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    SpellsRowPreview()
+        .preferredColorScheme(.dark)
 }

@@ -10,49 +10,57 @@ import SwiftUI
 struct FansitesView: View {
     
     @State private var viewModel = FansitesViewModel()
-    @Binding var navigationPath: NavigationPath
     
     var body: some View {
-        Form {
-            Section("Promoted") {
-                List(viewModel.fansites?.promoted ?? [], id: \.name) { promotedFansite in
-                    FansiteRowView(model: promotedFansite, fansiteType: .promoted)
-                        .contentShape(.rect)
-                        .onTapGesture {
-                            self.navigationPath.append(NavigationRoutes.Utils.Fansites.details(of: promotedFansite))
-                        }
-                }
-            }
-            
-            Section("Supported") {
-                List(viewModel.fansites?.supported ?? [], id: \.name) { supportedFansite in
-                    FansiteRowView(model: supportedFansite, fansiteType: .supported)
-                        .contentShape(.rect)
-                        .onTapGesture {
-                            self.navigationPath.append(NavigationRoutes.Utils.Fansites.details(of: supportedFansite))
-                        }
+        ThemeScreen(title: "Fansites") {
+            TodayCard(state: viewModel.fansites, retry: viewModel.load) { fansites in
+                VStack(spacing: 20) {
+                    section("Promoted", fansites: fansites.promoted ?? [], placeholder: .promotedfansites)
+                    section("Supported", fansites: fansites.supported ?? [], placeholder: .supportedfansite)
                 }
             }
         }
-        .fontDesign(.serif)
-        .opacity(viewModel.opacity)
-        .navigationTitle(viewModel.viewTitle)
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
-            }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash)
+        .task {
+            await viewModel.load()
+        }
+        .refreshable {
+            await viewModel.load(isRefreshing: true)
+        }
+    }
+    
+    @ViewBuilder
+    private func section(_ title: LocalizedStringKey, fansites: [FansiteModel], placeholder: ImageResource) -> some View {
+        if !fansites.isEmpty {
+            ThemeSection(title) {
+                ThemeList(fansites, id: \.name) { fansite in
+                    NavigationLink(value: NavigationRoutes.Utils.Fansites.details(of: fansite)) {
+                        ThemeRow(isLink: true) {
+                            RemotePicture(url: fansite.logoUrl, placeholder: placeholder)
+                                .frame(width: 72, height: 48)
+                            
+                            Text(verbatim: fansite.name)
+                                .appFont(.bodyBold)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         }
     }
     
 }
 
-#Preview {
+#Preview("Light Mode") {
     NavigationStack {
-        FansitesView(navigationPath: Binding.constant(NavigationPath()))
+        FansitesView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        FansitesView()
+    }
+    .preferredColorScheme(.dark)
 }

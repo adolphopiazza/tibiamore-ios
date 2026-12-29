@@ -10,45 +10,49 @@ import SwiftUI
 struct CreaturesView: View {
     
     @State private var viewModel = CreaturesViewModel()
-    @State private var searchedText: String = ""
-    @Binding var navigationPath: NavigationPath
-    
-    private var filteredCreatures: [CreaturesDetailsModel] {
-        if searchedText.isEmpty {
-            return viewModel.creatures
-        }
-        
-        return viewModel.creatures.filter({ $0.name.lowercased().contains(searchedText.lowercased()) })
-    }
+    @State private var searchText: String = ""
     
     var body: some View {
-        List(filteredCreatures, id: \.name) { creature in
-            CreaturesRowView(creature: creature)
-                .contentShape(.rect)
-                .onTapGesture {
-                    navigationPath.append(NavigationRoutes.Utils.Creatures.details(of: creature.race))
-                }
-        }
-        .navigationTitle(viewModel.viewTitle.localized)
-        .refreshable {
-            await viewModel.fetch(refreshing: true)
-        }
-        .searchable(text: $searchedText)
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
+        ThemeScreen(title: "Creatures", isWide: true) {
+            TodayCard(state: viewModel.creatures, retry: viewModel.load) { creatures in
+                SearchField(title: "Creatures.Search", text: $searchText)
+                list(of: creatures.matching(searchText, in: \.name))
             }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash,
-                                       description: Text("Networking.Error.Description"))
+        }
+        .task {
+            await viewModel.load()
+        }
+        .refreshable {
+            await viewModel.load(isRefreshing: true)
+        }
+    }
+    
+    @ViewBuilder
+    private func list(of creatures: [CreaturesDetailsModel]) -> some View {
+        if creatures.isEmpty {
+            NoResultsView()
+        } else {
+            MonsterGrid(monsters: creatures, name: \.name) { creature in
+                NavigationLink(value: NavigationRoutes.Utils.Creatures.details(of: creature.race)) {
+                    MonsterTile(name: creature.name, imageUrl: creature.imageUrl, silhouette: .utilsCreature)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
     
 }
 
-#Preview {
-    CreaturesView(navigationPath: Binding.constant(NavigationPath()))
+#Preview("Light Mode") {
+    NavigationStack {
+        CreaturesView()
+    }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        CreaturesView()
+    }
+    .preferredColorScheme(.dark)
 }

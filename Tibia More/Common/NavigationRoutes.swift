@@ -10,19 +10,34 @@ import Foundation
 enum NavigationRoutes {
     
     enum News: Hashable {
-        case details(of: NewsInformationModel)
+        case all
+        case details(of: Int)
         case browser(with: String, title: String)
+        
+        /// Links to other news open in the app too.
+        init(url: URL) {
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: true)?.queryItems ?? []
+            let value = { (name: String) in query.first(where: { $0.name == name })?.value }
+            
+            if ["tibia.com", "www.tibia.com"].contains(url.host()), value("subtopic") == "newsarchive", let id = value("id").flatMap(Int.init) {
+                self = .details(of: id)
+            } else {
+                self = .browser(with: url.absoluteString, title: url.host() ?? "")
+            }
+        }
     }
     
     enum Characters: Hashable {
-        case search
-        case detailsFromSearch(with: CharacterModel)
-        case details(with: CharacterModel)
+        /// After saving a character found in the search, its screen closes.
+        case details(of: String, isFromSearch: Bool = false)
+    }
+    
+    enum Calculators: Hashable {
+        case go(to: Calculator)
     }
     
     enum Worlds: Hashable {
         case details(of: String)
-        case characterDetails(with: CharacterModel)
     }
     
     enum Utils: Hashable {
@@ -49,14 +64,16 @@ enum NavigationRoutes {
         enum About: Hashable {
             case browser(with: String, title: String)
         }
-        
-        enum Highscores: Hashable {
-            case characterDetails(with: CharacterModel)
-        }
     }
     
     enum Wiki: Hashable {
         case browser(with: String, title: String)
+        
+        /// A page of the wiki in the app's language.
+        static func page(_ title: String) -> Wiki {
+            let path = title.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? title
+            return .browser(with: AppLanguage.shared.language.wikiDetailURL + path, title: title)
+        }
     }
     
 }
