@@ -27,7 +27,7 @@ struct RashidItemsView: View {
                             .appFont(.bodyBold)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         
-                        Text(verbatim: "\(Int(item.value)?.formatted() ?? item.value) gp")
+                        Text(verbatim: "\(Int(item.value)?.grouped ?? item.value) gp")
                             .appFont(.body)
                             .foregroundStyle(.themeGoldText)
                     }

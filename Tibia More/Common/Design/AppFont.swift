@@ -134,6 +134,13 @@ extension View {
         modifier(AppFontModifier(font: font, size: size))
     }
     
+    /// Makes a name smaller when one of its words doesn't fit, instead of breaking the word in the middle.
+    func keepsWordsWhole(in name: String) -> some View {
+        self
+            .lineLimit(max(name.split(separator: " ").count, 1))
+            .minimumScaleFactor(0.6)
+    }
+    
 }
 
 private struct AppFontPreview: View {

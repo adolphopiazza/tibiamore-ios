@@ -46,7 +46,7 @@ final class PartyHuntViewModel {
     
     func time(of hunt: PartyHunt) -> String? {
         guard let minutes = hunt.minutes else { return nil }
-        return Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
+        return Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .narrow).locale(.app))
     }
     
 }

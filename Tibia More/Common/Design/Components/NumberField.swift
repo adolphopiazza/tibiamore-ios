@@ -29,7 +29,7 @@ struct NumberField: View {
             .overlay(alignment: Alignment(horizontal: .center, vertical: .firstTextBaseline)) {
                 textField
             }
-            .onChange(of: value, initial: true) {
+            .onChange(of: format(value), initial: true) { // Also changes with the app's language
                 // While typing, the text is the user's. It can be too small for the range on the way to a valid number.
                 guard !isFocused.wrappedValue else { return }
                 text = format(value)

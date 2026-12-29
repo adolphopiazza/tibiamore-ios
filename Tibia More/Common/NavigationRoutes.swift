@@ -68,6 +68,12 @@ enum NavigationRoutes {
     
     enum Wiki: Hashable {
         case browser(with: String, title: String)
+        
+        /// A page of the wiki in the app's language.
+        static func page(_ title: String) -> Wiki {
+            let path = title.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? title
+            return .browser(with: AppLanguage.shared.language.wikiDetailURL + path, title: title)
+        }
     }
     
 }

@@ -26,7 +26,7 @@ extension String {
         
         guard let date = formatter.date(from: self) else { return self }
         
-        formatter.locale = .current
+        formatter.locale = .app
         formatter.timeZone = .current
         
         if format.rawValue.contains("dd") {

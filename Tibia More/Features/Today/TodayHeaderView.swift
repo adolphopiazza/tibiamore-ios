@@ -13,7 +13,7 @@ struct TodayHeaderView: View {
     
     private var timeToServerSave: String {
         let seconds = ServerSave.next(after: date).timeIntervalSince(date)
-        return Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
+        return Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .narrow).locale(.app))
     }
     
     var body: some View {

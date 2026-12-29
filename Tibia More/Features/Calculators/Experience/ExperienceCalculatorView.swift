@@ -50,7 +50,7 @@ struct ExperienceCalculatorView: View {
         
         if let date = viewModel.finishDate() {
             facts.append(ResultFact(title: "Experience.LevelOn \(viewModel.target.formattedNumber)",
-                                    value: date.formatted(.dateTime.day().month().year())))
+                                    value: date.formatted(.dateTime.day().month().year().locale(.app))))
         }
         
         return facts

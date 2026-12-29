@@ -31,7 +31,7 @@ final class OfflineCalculatorViewModel {
     
     func time(for training: OfflineTraining) -> String {
         let units: Set<Duration.UnitsFormatStyle.Unit> = training.hours < 100 ? [.hours, .minutes] : [.hours]
-        return Duration.seconds(training.hours * 3600).formatted(.units(allowed: units, width: .narrow))
+        return Duration.seconds(training.hours * 3600).formatted(.units(allowed: units, width: .narrow).locale(.app))
     }
     
     /// The morning after the last night, when the first one is today. `nil` when it is more than 100 years away.

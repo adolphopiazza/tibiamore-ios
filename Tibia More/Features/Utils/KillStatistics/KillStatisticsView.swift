@@ -50,8 +50,8 @@ struct KillStatisticsView: View {
                             .appFont(.bodyBold)
                         
                         Group {
-                            Text("Statistics.Day \(entry.lastDayKilled.formatted()) \(entry.lastDayPlayersKilled.formatted())")
-                            Text("Statistics.Week \(entry.lastWeekKilled.formatted()) \(entry.lastWeekPlayersKilled.formatted())")
+                            Text("Statistics.Day \(entry.lastDayKilled.grouped) \(entry.lastDayPlayersKilled.grouped)")
+                            Text("Statistics.Week \(entry.lastWeekKilled.grouped) \(entry.lastWeekPlayersKilled.grouped)")
                         }
                         .appFont(.secondary)
                         .foregroundStyle(.themeSecondaryText)

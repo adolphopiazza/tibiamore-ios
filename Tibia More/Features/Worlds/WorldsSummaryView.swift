@@ -57,7 +57,7 @@ struct WorldsSummaryView: View {
                 link(to: world) {
                     VStack(spacing: 0) {
                         VStack(spacing: 0) {
-                            Text(verbatim: world.playersOnline.formatted())
+                            Text(verbatim: world.playersOnline.grouped)
                                 .appFont(.bodyBold, size: 16)
                             
                             TowerView(height: max(80 * CGFloat(world.playersOnline) / CGFloat(highest), 22))
@@ -93,7 +93,7 @@ struct WorldsSummaryView: View {
                     
                     Spacer()
                     
-                    Text(verbatim: world.playersOnline.formatted())
+                    Text(verbatim: world.playersOnline.grouped)
                         .appFont(.body)
                 }
                 .frame(minHeight: 44)

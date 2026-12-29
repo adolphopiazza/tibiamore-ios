@@ -34,10 +34,10 @@ final class CharacterSearchSheetViewModel {
             let model = try await CharactersService.shared.fetchWithStatus(name: trimmedName)
             return model.character.name
         } catch APIErrors.errorOnAPI {
-            error = "Character.Search.NotFound"
+            error = LocalizedStringResource("Character.Search.NotFound", locale: .app)
         } catch {
             print("Some error: \(error)")
-            self.error = "Today.LoadError"
+            self.error = LocalizedStringResource("Today.LoadError", locale: .app)
         }
         
         return nil

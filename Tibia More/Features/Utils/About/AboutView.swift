@@ -10,6 +10,7 @@ import SwiftUI
 struct AboutView: View {
     
     private let viewModel: AboutViewModel = AboutViewModel()
+    @State private var isChoosingLanguage: Bool = false
     
     var body: some View {
         ThemeScreen(title: "About") {
@@ -21,20 +22,21 @@ struct AboutView: View {
                 tibia
             }
         }
+        .languageSheet(isPresented: $isChoosingLanguage)
     }
     
     private var language: some View {
         Button {
-            Task {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                    await UIApplication.shared.open(url)
-                }
-            }
+            isChoosingLanguage = true
         } label: {
             ThemeRow(isLink: true) {
                 Text("About.Language")
                     .appFont(.bodyBold)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                
+                Text(verbatim: AppLanguage.shared.language.name)
+                    .appFont(.body)
+                    .foregroundStyle(.themeSecondaryText)
             }
             .themeCard(padding: 14)
         }

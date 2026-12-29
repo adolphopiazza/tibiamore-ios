@@ -84,7 +84,7 @@ struct UtilsTile: View {
 /// A small arch, for what changes every day.
 struct UtilsArch: View {
     
-    let title: LocalizedStringKey
+    let title: Text
     let icon: ImageResource
     
     @ScaledMetric(relativeTo: .subheadline) private var iconWidth: CGFloat = 26
@@ -98,7 +98,7 @@ struct UtilsArch: View {
                 .foregroundStyle(.themeAccent)
                 .accessibilityHidden(true)
             
-            Text(title)
+            title
                 .appFont(.secondaryBold)
                 .multilineTextAlignment(.center)
         }
@@ -136,9 +136,9 @@ private struct UtilsTilePreview: View {
             }
             
             FieldRow {
-                UtilsArch(title: "Rashid", icon: .moneyBag)
-                UtilsArch(title: "Today.BoostedBoss", icon: .utilsBoss)
-                UtilsArch(title: "Today.BoostedCreature", icon: .utilsCreature)
+                UtilsArch(title: Text(verbatim: "Rashid"), icon: .moneyBag)
+                UtilsArch(title: Text("Today.BoostedBoss"), icon: .utilsBoss)
+                UtilsArch(title: Text("Today.BoostedCreature"), icon: .utilsCreature)
             }
         }
         .padding()

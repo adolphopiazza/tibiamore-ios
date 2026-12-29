@@ -118,7 +118,7 @@ extension Skill {
 private extension Double {
     /// 35 is 35%.
     var formattedPercent: String {
-        return (self / 100).formatted(.percent.precision(.fractionLength(0)))
+        return (self / 100).formatted(.percent.precision(.fractionLength(0)).locale(.app))
     }
 }
 
