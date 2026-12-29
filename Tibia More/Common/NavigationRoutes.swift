@@ -16,10 +16,7 @@ enum NavigationRoutes {
         
         /// Links to other news open in the app too.
         init(url: URL) {
-            let query = URLComponents(url: url, resolvingAgainstBaseURL: true)?.queryItems ?? []
-            let value = { (name: String) in query.first(where: { $0.name == name })?.value }
-            
-            if ["tibia.com", "www.tibia.com"].contains(url.host()), value("subtopic") == "newsarchive", let id = value("id").flatMap(Int.init) {
+            if let id = url.tibiaValue("id", subtopic: "newsarchive").flatMap(Int.init) {
                 self = .details(of: id)
             } else {
                 self = .browser(with: url.absoluteString, title: url.host() ?? "")
@@ -50,6 +47,16 @@ enum NavigationRoutes {
         
         enum Creatures: Hashable {
             case details(of: String)
+            case browser(with: String, title: String)
+            
+            /// Links to other creatures open in the app too.
+            init(url: URL) {
+                if let race = url.tibiaValue("race", subtopic: "creatures"), !race.isEmpty {
+                    self = .details(of: race)
+                } else {
+                    self = .browser(with: url.absoluteString, title: url.host() ?? "")
+                }
+            }
         }
         
         enum Fansites: Hashable {
@@ -74,6 +81,19 @@ enum NavigationRoutes {
             let path = title.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? title
             return .browser(with: AppLanguage.shared.language.wikiDetailURL + path, title: title)
         }
+    }
+    
+}
+
+private extension URL {
+    
+    /// A value in the address of a Tibia.com page, such as the `id` of a news. `nil` for other pages and websites.
+    func tibiaValue(_ name: String, subtopic: String) -> String? {
+        let query = URLComponents(url: self, resolvingAgainstBaseURL: true)?.queryItems ?? []
+        let value = { (name: String) in query.first(where: { $0.name == name })?.value }
+        
+        guard ["tibia.com", "www.tibia.com"].contains(host()), value("subtopic") == subtopic else { return nil }
+        return value(name)
     }
     
 }

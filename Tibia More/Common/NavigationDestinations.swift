@@ -70,7 +70,7 @@ extension View {
                     case .boostedBoss:
                         BoostedBossView()
                     case .boostedCreature:
-                        CreaturesDetailView()
+                        CreaturesDetailView(navigationPath: navigationPath)
                     case .highscores:
                         HighscoresView()
                     case .killStatistics:
@@ -87,7 +87,13 @@ extension View {
             .navigationDestination(for: NavigationRoutes.Utils.Creatures.self) { route in
                 switch route {
                 case .details(let race):
-                    CreaturesDetailView(race: race)
+                    CreaturesDetailView(race: race, navigationPath: navigationPath)
+                case .browser(let url, let title):
+                    if #available(iOS 26.0, *) {
+                        BrowserWebView(navigationPath: navigationPath, url: url, title: title)
+                    } else {
+                        BrowserView(navigationPath: navigationPath, url: url)
+                    }
                 }
             }
             .navigationDestination(for: NavigationRoutes.Utils.Fansites.self) { route in
