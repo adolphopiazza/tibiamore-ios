@@ -21,6 +21,7 @@ struct MonsterWindow: View {
                 
                 Text(verbatim: name)
                     .appFont(.cardTitle)
+                    .keepsWordsWhole(in: name)
                     .accessibilityAddTraits(.isHeader)
             }
         }
@@ -37,8 +38,14 @@ struct MonsterGrid<Monster, Tile: View>: View {
     @ViewBuilder let tile: (Monster) -> Tile
     
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     
     private var columns: [GridItem] {
+        if horizontalSizeClass == .regular { // As many as fit on iPad
+            let width: CGFloat = dynamicTypeSize.isAccessibilitySize ? 300 : dynamicTypeSize >= .xLarge ? 190 : 140
+            return [GridItem(.adaptive(minimum: width), spacing: 10)]
+        }
+        
         let count = dynamicTypeSize.isAccessibilitySize ? 1 : dynamicTypeSize >= .xLarge ? 2 : 3
         return Array(repeating: GridItem(spacing: 10), count: count)
     }
@@ -65,6 +72,7 @@ struct MonsterTile: View {
             Text(verbatim: name)
                 .appFont(.secondaryBold)
                 .multilineTextAlignment(.center)
+                .keepsWordsWhole(in: name)
                 .frame(maxHeight: .infinity)
         }
         .padding(.vertical, 10)

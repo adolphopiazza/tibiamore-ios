@@ -32,9 +32,9 @@ struct TodayView: View {
         NavigationStack(path: $navigationPath) {
             GeometryReader { proxy in
                 ScrollView {
-                    cards(topPadding: topPadding(safeArea: proxy.safeAreaInsets.top))
+                    cards(topPadding: topPadding(safeArea: proxy.safeAreaInsets.top), isWide: proxy.size.width >= .wideContent)
                         .background(alignment: .top) {
-                            scenery(safeArea: proxy.safeAreaInsets.top)
+                            scenery(safeArea: proxy.safeAreaInsets.top, isWide: proxy.size.width >= .wideContent)
                         }
                 }
                 .overlay(alignment: .top) {
@@ -47,7 +47,8 @@ struct TodayView: View {
                     .ignoresSafeArea()
             }
             .navigationTitle("TabBar.Today")
-            .toolbar(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
+            .modifier(RootNavigationBarModifier())
             .refreshable {
                 await viewModel.load(isRefreshing: true)
             }
@@ -65,8 +66,11 @@ struct TodayView: View {
         }
     }
     
-    private func cards(topPadding: CGFloat) -> some View {
-        VStack(spacing: 20) {
+    /// On a wide iPad, Rashid is beside the boosted boss and creature.
+    private func cards(topPadding: CGFloat, isWide: Bool) -> some View {
+        let rashidLayout = isWide ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(spacing: 12))
+        
+        return VStack(spacing: 20) {
             VStack(spacing: 12) {
                 // The countdown, and Rashid's city at the server save
                 TimelineView(.everyMinute) { context in
@@ -77,14 +81,17 @@ struct TodayView: View {
                                 headerTop = $0.minY
                             })
                         
-                        NavigationLink(value: NavigationRoutes.Utils.go(to: .rashid)) {
-                            RashidCardView(today: RashidLocation(date: context.date))
+                        rashidLayout {
+                            NavigationLink(value: NavigationRoutes.Utils.go(to: .rashid)) {
+                                RashidCardView(today: RashidLocation(date: context.date))
+                            }
+                            .buttonStyle(.plain)
+                            
+                            boosted
                         }
-                        .buttonStyle(.plain)
+                        .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                
-                boosted
                 
                 TodayCard(state: viewModel.ticker, retry: viewModel.loadTicker) { news in
                     NewsTickerView(news: news) { url in
@@ -130,7 +137,7 @@ struct TodayView: View {
         .padding(.top, topPadding)
         .padding(.horizontal, 16)
         .padding(.bottom, 16)
-        .frame(maxWidth: 640) // For iPad
+        .frame(maxWidth: isWide ? .wideContent : .content)
         .frame(maxWidth: .infinity)
     }
     
@@ -152,7 +159,6 @@ struct TodayView: View {
                                route: .go(to: .boostedCreature),
                                retry: viewModel.loadCreature)
         }
-        .fixedSize(horizontal: false, vertical: true)
     }
     
     /// The castle needs the same space at the top on every device, also where the clock takes less.
@@ -160,8 +166,8 @@ struct TodayView: View {
         return max(68 - safeArea, 8)
     }
     
-    private func scenery(safeArea: CGFloat) -> some View {
-        TodaySceneryView(showsCastle: !dynamicTypeSize.isAccessibilitySize)
+    private func scenery(safeArea: CGFloat, isWide: Bool) -> some View {
+        TodaySceneryView(showsCastle: !dynamicTypeSize.isAccessibilitySize, maxWidth: isWide ? .wideContent : .content)
             .frame(height: safeArea + topPadding(safeArea: safeArea) + headerHeight + sceneryOverlap)
             .offset(y: -safeArea)
     }

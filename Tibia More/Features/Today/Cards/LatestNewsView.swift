@@ -36,6 +36,8 @@ private struct LatestNewsCardView: View {
     
     let news: NewsInformationModel
     
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    
     private var category: NewsCategory {
         return NewsCategory(name: news.category)
     }
@@ -49,7 +51,7 @@ private struct LatestNewsCardView: View {
                 
                 Text(verbatim: news.news)
                     .appFont(.cardTitle, size: 28)
-                    .lineLimit(2, reservesSpace: true) // So that every card has the same height
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2, reservesSpace: true) // So that every card has the same height
                 
                 HStack(spacing: 6) {
                     Text("News.ReadMore")

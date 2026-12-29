@@ -75,8 +75,10 @@ struct HighscoresView: View {
                 .appFont(.secondary)
                 .foregroundStyle(.themeSecondaryText)
             
-            Text(verbatim: "\(viewModel.filter.category.title): \(player.value.grouped)")
+            let score = "\(viewModel.filter.category.title): \(player.value.grouped)"
+            Text(verbatim: score)
                 .appFont(.secondaryBold)
+                .keepsWordsWhole(in: score) // Some scores have 12 digits
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

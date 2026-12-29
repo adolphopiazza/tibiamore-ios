@@ -55,6 +55,7 @@ struct ResultCardView<Picture: View, Extra: View>: View {
                     
                     detail
                         .appFont(.bodyBold)
+                        .fixedSize(horizontal: false, vertical: true) // Otherwise the largest text sizes cut it
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .combine)
