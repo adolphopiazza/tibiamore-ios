@@ -60,4 +60,4 @@ The third list needs judgement. Names such as Rashid, GitHub and TibiaWiki belon
 
 ## Add a language
 
-Only when the user asks. Add its code to `knownRegions`, then translate every key. Before you start, tell the user that `AppLanguage` sends everyone whose language isn't English to the Portuguese wiki, which must be fixed first for any other language.
+Only when the user asks. Add its code to `knownRegions`, then translate every key. Add a case to `AppLanguage.Languages` too, which puts it in the app's language switch. Before you start, ask the user which wiki it should use, because there are only an English and a Portuguese one.

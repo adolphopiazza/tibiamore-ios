@@ -15,6 +15,7 @@ struct BrowserView: View {
     var body: some View {
         SafariView(url: URL(string: url) ?? .tibiaURL)
             .navigationBarTitleDisplayMode(.inline)
+            .hidesBackButtonTitle()
             .ignoresSafeArea(edges: .bottom)
             .toolbar(.hidden, for: .tabBar)
     }

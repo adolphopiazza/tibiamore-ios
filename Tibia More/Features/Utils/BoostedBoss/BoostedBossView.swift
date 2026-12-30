@@ -12,66 +12,42 @@ struct BoostedBossView: View {
     @State private var viewModel = BoostedBossViewModel()
     
     var body: some View {
-        Form {
-            boostedBossView
-                .padding(.vertical, 16)
-            
-            Section("Boostable Bosses") {
-                ForEach(viewModel.boostedBoss?.boostableBossList ?? [], id: \.name) { boostableBoss in
-                    HStack(spacing: 16) {
-                        AsyncImage(url: URL(string: boostableBoss.imageUrl)!) { image in
-                            image
-                                .resizable()
-                        } placeholder: {
-                            ProgressView()
+        ThemeScreen(title: "Today.BoostedBoss", isWide: true) {
+            TodayCard(state: viewModel.bosses, retry: viewModel.load) { bosses in
+                VStack(spacing: 20) {
+                    MonsterWindow(name: bosses.boosted.name,
+                                  imageUrl: bosses.boostedImageUrl,
+                                  silhouette: .boostedBoss,
+                                  color: .themeRed)
+                    
+                    ThemeSection("Boostable Bosses") {
+                        MonsterGrid(monsters: bosses.boostableBossList, name: \.name) { boss in
+                            MonsterTile(name: boss.name, imageUrl: boss.imageUrl, silhouette: .utilsBoss)
                         }
-                        .frame(width: 50, height: 50, alignment: .center)
-
-                        Text(boostableBoss.name)
-                            .font(.title2)
                     }
                 }
             }
         }
-        .opacity(viewModel.opacity)
-        .fontDesign(.serif)
-        .navigationTitle(viewModel.viewTitle)
-        .overlay {
-            if viewModel.isLoading {
-                ProgressView()
-            }
-            
-            if viewModel.hasError && !viewModel.isLoading {
-                ContentUnavailableView("Networking.Error.Title",
-                                       systemImage: .SFImages.networkSlash)
-            }
+        .task {
+            await viewModel.load()
+        }
+        .refreshable {
+            await viewModel.load(isRefreshing: true)
         }
     }
     
-    private var boostedBossView: some View {
-        HStack {
-            Spacer()
-            
-            VStack(alignment: .center) {
-                Text(viewModel.boostedBoss?.boosted.name ?? "")
-                    .font(.title)
-                
-                if let url = URL(string: viewModel.boostedBoss?.boosted.imageUrl ?? "") {
-                    AsyncImage(url: url, scale: 0.7) { image in
-                        HStack {
-                            image
-                        }
-                    } placeholder: {
-                        ProgressView()
-                    }
-                }
-            }
-            
-            Spacer()
-        }
-    }
 }
 
-#Preview {
-    BoostedBossView()
+#Preview("Light Mode") {
+    NavigationStack {
+        BoostedBossView()
+    }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark Mode") {
+    NavigationStack {
+        BoostedBossView()
+    }
+    .preferredColorScheme(.dark)
 }
